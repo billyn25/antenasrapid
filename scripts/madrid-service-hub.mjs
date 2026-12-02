@@ -14,6 +14,50 @@ const guides=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const stamp='data-madrid-service-hub="1"';
+const guideDetails={
+ 'guia-reparacion-antenas':{
+  heading:'Un registro útil cuando la televisión se corta',
+  steps:[
+   'Fuente de imagen: indica si estás viendo canales sintonizados por antena, una aplicación del televisor o un aparato conectado por HDMI. Anota el mensaje exacto que aparece en pantalla.',
+   'Canales: apunta dos que fallen y, si lo hay, uno que funcione en ese mismo momento. Es más útil que indicar únicamente que la televisión se ve mal.',
+   'Momento del corte: anota la hora aproximada, cuánto dura y si la imagen vuelve sola. Si coincide con lluvia, viento o una actuación en el edificio, coméntalo como observación.'
+  ],
+  questions:[
+   {question:'¿Qué diferencia hay entre un canal que falta en la lista y un mensaje de «sin señal»?',answer:'Indica si el canal sigue guardado pero no muestra imagen, o si desapareció después de buscar canales. Añade si otros canales siguen funcionando. Esa diferencia ayuda a preparar la revisión de la recepción y de la sintonización sin dar por averiada la antena.'},
+   {question:'¿Qué puedo enviar si la avería intermitente ya ha desaparecido?',answer:'Una foto del mensaje durante el corte, el nombre del canal y las horas aproximadas en que ocurrió. Indica también si volvió la imagen sin hacer cambios o después de alguna acción. No hace falta provocar otra vez el fallo para consultar.'}
+  ]
+ },
+ 'guia-antenas-colectivas':{
+  heading:'Organizar una revisión de la comunidad',
+  steps:[
+   'Reúne los avisos en una relación breve por portal o planta, con los canales afectados y desde cuándo fallan. Permite comparar las incidencias sin convertirlas en avisos separados sin contexto.',
+   'Al concertar la visita, facilita una persona de contacto y el acceso acordado a las zonas comunes. Si se necesita comparar tomas, coordina también una vivienda afectada y otra que reciba bien, cuando exista.',
+   'Distingue la reparación de la avería de las mejoras que queráis aprovechar para realizar, como añadir tomas o renovar equipos. Así se puede concretar el alcance de cada actuación.'
+  ],
+  questions:[
+   {question:'¿Qué conviene comprobar con el técnico al terminar la revisión?',answer:'Repasa los canales que motivaron el aviso y las tomas o viviendas incluidas en la intervención. Solicita que se indiquen los elementos revisados y los materiales sustituidos, si los hay. Si el fallo era intermitente, comunica la franja en la que solía aparecer para acordar cómo seguir su evolución.'}
+  ]
+ }
+};
+const guideDetailsStyle='<style id="madrid-guide-details-style">.madrid-guide-detail{margin-top:20px;padding-top:18px;border-top:1px solid #d7dce2}.madrid-guide-detail h4{font-size:18px;line-height:1.35;margin:0 0 12px}.madrid-guide-detail ol{padding-left:22px;line-height:1.65}.madrid-guide-detail li+li{margin-top:10px}.madrid-guide-detail details{margin-top:12px;border-top:1px solid #e4e8ec}.madrid-guide-detail summary{cursor:pointer;min-height:44px;padding:12px 0;font-weight:700;line-height:1.5}.madrid-guide-detail details p{margin:0 0 12px}</style>';
+
+export function enrichMadridGuides(html){
+ for(const [id,detail] of Object.entries(guideDetails)){
+  const pattern=new RegExp(`<article\\b[^>]*id="${id}"[^>]*>[\\s\\S]*?</article>`,'g');
+  const matches=[...html.matchAll(pattern)];
+  assert.equal(matches.length,1,'Guía de Madrid ausente o duplicada: '+id);
+  const original=matches[0][0];
+  if(original.includes('data-guide-detail="20261202"'))continue;
+  const content='<div class="madrid-guide-detail" data-guide-detail="20261202"><h4>'+esc(detail.heading)+'</h4><ol>'+detail.steps.map(step=>'<li>'+esc(step)+'</li>').join('')+'</ol>'+detail.questions.map(item=>'<details><summary>'+esc(item.question)+'</summary><p>'+esc(item.answer)+'</p></details>').join('')+'</div>';
+  html=html.replace(original,()=>original.replace(/<\/article>$/,content+'</article>'));
+ }
+ if(!html.includes('id="madrid-guide-details-style"')){
+  assert(html.includes('</head>'),'Directorio Madrid: falta head para los detalles de las guías');
+  html=html.replace('</head>',guideDetailsStyle+'</head>');
+ }
+ return html;
+}
+
 const casesAnchor = 'reparaciones-reales-madrid';
 const casesLink = `<a href="${rootRoute}#${casesAnchor}">Ver trabajos de antenas, porteros y accesos en Madrid →</a>`;
 const documentedCases = [
@@ -74,6 +118,7 @@ export function applyServiceHub(root='dist'){
   assert(html.includes('<section class="section wrap faq"'),'Directorio Madrid: falta ubicación de guías');
   html=html.replace('<section class="section wrap faq"',section+'<section class="section wrap faq"');
  }
+ html=enrichMadridGuides(html);
  if (!html.includes(`id="${casesAnchor}"`)) {
   const marker = '<section class="section wrap faq"';
   assert.ok(html.includes(marker), 'Directorio Madrid: falta ubicación de los casos reales');

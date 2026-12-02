@@ -17,12 +17,54 @@
     {"id":"control-accesos","service":"accesos","title":"Apertura del portal con llaveros","text":"Instalación de lectores de proximidad para abrir el portal con llaveros. Revisamos el abrepuertas, la alimentación y el espacio disponible, y valoramos si se puede conservar la placa de portero existente."},
     {"id":"mantenimiento-comunidades","service":"mantenimiento","title":"Mantenimiento de instalaciones comunitarias","text":"Consulta la revisión de antenas, cabecera, cableado, porteros y videoporteros de tu edificio. El alcance, la periodicidad y los materiales incluidos se acuerdan según el estado de la instalación y las necesidades de la comunidad."}
   ],
+  "guides": [
+    {
+      "id": "guia-averia-antena-colectiva",
+      "title": "Cómo preparar el diagnóstico de una avería de antena colectiva",
+      "intro": "Un aviso conjunto ayuda a organizar la revisión del edificio. Antes de cambiar ajustes en todos los televisores, reúne estos datos con los vecinos afectados:",
+      "steps": [
+        {"title":"Canales y momento del fallo","text":"Anota qué canales han desaparecido o se pixelan, desde cuándo y si el corte es continuo o intermitente. Comprueba si varios vecinos observan el mismo problema a la misma hora."},
+        {"title":"Viviendas, plantas y tomas afectadas","text":"Distingue si falla todo el edificio, una línea de viviendas o una sola habitación. Incluye también algún punto que siga funcionando: esa comparación permite orientar la revisión de la distribución."},
+        {"title":"Acceso a la instalación común","text":"Facilita una persona de contacto para la cabecera y las zonas comunes. Sirven fotos de equipos visibles y accesibles, sin abrir cajas ni desmontar conexiones."}
+      ],
+      "closing": "Con este parte contrastamos recepción, cabecera y distribución. La revisión tiene en cuenta nivel y calidad de señal; un indicador de potencia alto en la televisión no identifica por sí solo la causa de los cortes."
+    },
+    {
+      "id": "guia-reparar-renovar-portero",
+      "title": "Portero averiado: reparar, ampliar o cambiar a videoportero",
+      "intro": "Conviene separar la función que ha dejado de funcionar de las mejoras que desea la comunidad. Así se puede valorar cada actuación sin dar por hecho que todo el sistema necesita sustituirse.",
+      "steps": [
+        {"title":"Reparar una función concreta","text":"Indica si falla llamada, conversación, imagen o apertura, y en cuántas viviendas. La revisión debe localizar el elemento afectado y comprobar si hay un recambio compatible antes de decidir una renovación."},
+        {"title":"Definir la mejora que necesitáis","text":"Para añadir imagen, llaveros o un acceso adicional, concreta qué debe poder hacer cada vivienda y cada entrada. La elección se estudia con la placa, alimentación y distribución existentes."},
+        {"title":"Precisar qué se conserva","text":"El presupuesto debe distinguir los equipos que permanecen de los que cambian. Poder aprovechar un cable no demuestra que los telefonillos o monitores actuales sean compatibles con el sistema propuesto."}
+      ],
+      "references": [
+        {"file":"control-accesos-llaveros-torrejon-de-ardoz.webp","text":"En Torrejón de Ardoz conservamos la placa Fermax e instalamos debajo un lector de proximidad Golmar para abrir con llaveros.","label":"Ver la ampliación con llaveros en Torrejón de Ardoz"},
+        {"file":"cambio-a-videoportero-llodio-despues.webp","text":"En Llodio están documentados el portero Tegui anterior y el nuevo videoportero Tegui con cámara en el mismo portal.","label":"Ver el antes y el después de Llodio"}
+      ]
+    },
+    {
+      "id": "guia-presupuesto-junta-vecinos",
+      "title": "Cómo comparar presupuestos de portero o videoportero en la junta",
+      "intro": "Para comparar propuestas, pide que todas describan la misma instalación: viviendas, portales, accesos y funciones solicitadas. Una cifra global no permite saber si incluyen el mismo trabajo.",
+      "steps": [
+        {"title":"Equipos y cantidades","text":"Identifica la placa de cada acceso, los telefonillos o monitores por vivienda y los elementos comunes previstos. Si se propone apertura con llaveros, concreta también lectores, llaveros y cómo se gestionarán altas y bajas."},
+        {"title":"Cableado y adaptación","text":"Distingue qué cables y equipos se aprovechan, qué tramos o elementos deben cambiarse y qué adaptación requiere el hueco de la placa. Deja identificadas las comprobaciones pendientes que puedan modificar el alcance."},
+        {"title":"Importe, condiciones y entrega","text":"Pide que se indiquen mano de obra, materiales, desplazamiento, diagnóstico e impuestos, además de cualquier suplemento aplicable. Concreta las pruebas de funcionamiento, la documentación y el soporte posterior incluidos; el mantenimiento debe describirse aparte si se contrata."}
+      ],
+      "closing": "Con la misma relación de unidades e inclusiones, la comunidad puede comparar reparación, ampliación y renovación. La propuesta debe dejar claro qué se hará y qué necesita una valoración adicional antes de autorizarlo."
+    }
+  ],
   "questions": [
     {"question":"¿Atendéis a administradores de fincas y presidentes de comunidad?","answer":"Sí. Puedes consultar una avería o una renovación indicando la localidad, la dirección del edificio, el número de viviendas y quién facilitará el acceso a las zonas comunes."},
     {"question":"¿Hay que cambiar toda la antena si varios vecinos no ven la TV?","answer":"Primero se localiza el fallo. Puede estar en la recepción, una fuente, el amplificador o la distribución. Indica qué canales fallan y si afecta a todo el edificio, a una planta o solo a determinadas viviendas."},
     {"question":"¿Se puede reparar el portero y conservar los telefonillos?","answer":"Lo valoramos tras revisar el sistema y la disponibilidad de componentes compatibles. Si el fallo está en un pulsador, el grupo fónico o la alimentación, se estudia su reparación antes de proponer una renovación completa."},
     {"question":"¿Podemos pasar de telefonillo a videoportero aprovechando los cables?","answer":"Depende del sistema existente, el estado del cableado y el equipo elegido. Antes de preparar la sustitución revisamos la compatibilidad de la placa, la fuente y los terminales de las viviendas."},
     {"question":"¿Qué necesitáis para preparar un presupuesto para la comunidad?","answer":"Localidad y dirección, número de viviendas y portales, avería o mejora solicitada y fotos de la placa o los equipos accesibles. Con esa información concretamos la revisión y el alcance del presupuesto."},
-    {"question":"¿Tenéis servicio de urgencias para comunidades?","answer":"Sí, puedes consultar una urgencia de antena, portero o videoportero. Indica si el fallo afecta a todo el edificio y tu localidad para confirmar disponibilidad y condiciones de la visita."}
+    {"question":"¿Tenéis servicio de urgencias para comunidades?","answer":"Sí, puedes consultar una urgencia de antena, portero o videoportero. Indica si el fallo afecta a todo el edificio y tu localidad para confirmar disponibilidad y condiciones de la visita."},
+    {"question":"¿Conviene resintonizar todos los televisores si desaparecen los mismos canales?","answer":"Antes de cambiar ajustes en todos los equipos, anota los canales y confirma qué viviendas están afectadas. Si coinciden varios vecinos, conviene comprobar primero la señal común. La revisión permitirá decidir si hace falta resintonizar después de resolver la incidencia; repetir búsquedas no sustituye esa comprobación."},
+    {"question":"¿Se puede añadir un lector de llaveros sin sustituir el portero?","answer":"Se estudia según la placa, el abrepuertas, la alimentación y el espacio disponible. En una comunidad de Torrejón de Ardoz conservamos la placa Fermax e instalamos un lector Golmar debajo. El ejemplo se puede ver en la galería; cada instalación necesita su propia comprobación de compatibilidad."},
+    {"question":"¿Podemos renovar el videoportero por portales o por fases?","answer":"Hay que revisar qué componentes comparten los portales y cómo están conectadas las viviendas. Una propuesta por fases debe indicar qué cambia en cada etapa, qué equipos deben seguir funcionando juntos y qué comprobaciones se harán al terminar cada intervención. No se decide únicamente por el número de vecinos."},
+    {"question":"¿Qué debemos comprobar al terminar la instalación del portero o videoportero?","answer":"Conviene acordar la prueba de llamada, conversación, imagen cuando la haya y apertura en los accesos y viviendas incluidos en el trabajo. Si se instalan llaveros, también su funcionamiento y gestión. Pide la relación de equipos instalados y las indicaciones de uso y contacto para incidencias."}
   ]
 }

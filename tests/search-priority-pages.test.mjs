@@ -4,8 +4,8 @@ import {applySearchPriorityPage} from '../scripts/search-priority-pages.mjs';
 
 const route = 'Antenas-Asturias/oviedo.html';
 const question = '¿Cómo preparo la consulta?';
-const replacement = {
-  replaces: question,
+const addition = {
+  after: question,
   question: '¿Qué datos ayudan a revisar una avería?',
   answer: 'Indica qué equipos fallan y si sucede en una vivienda o en varias.',
 };
@@ -79,21 +79,19 @@ test('los metadatos concuerdan con la página y la galería sin alterar la marca
   }
 });
 
-test('la pregunta seleccionada se sustituye manteniendo el resto de preguntas y sin añadir duplicados', () => {
+test('las preguntas nuevas amplían las existentes conservando sus respuestas y sin duplicados', () => {
   const before = fixture();
-  const after = applySearchPriorityPage(before, {path: route, faqReplacements: [replacement]});
+  const after = applySearchPriorityPage(before, {path: route, faqAdditions: [addition, addition]});
   const originalFaq = section(before, 'preguntas');
   const updatedFaq = section(after, 'preguntas');
-  assert.equal(matches(updatedFaq, /<details\b/g).length, matches(originalFaq, /<details\b/g).length);
-  assert(!updatedFaq.includes(question));
-  assert(updatedFaq.includes(`<summary>${replacement.question}</summary>`));
-  assert(updatedFaq.includes(replacement.answer));
+  assert.equal(matches(updatedFaq, /<details\b/g).length, matches(originalFaq, /<details\b/g).length + 1);
+  for (const original of matches(originalFaq, /<details\b[^>]*>[\s\S]*?<\/details>/g)) assert(updatedFaq.includes(original));
+  assert(updatedFaq.includes(`<summary>${addition.question}</summary>`));
+  assert(updatedFaq.includes(addition.answer));
   assert(updatedFaq.includes(unchangedQuestion));
   assert.deepEqual(scripts(after), scripts(before));
-  const reduced = applySearchPriorityPage(before, {path: route, faqReplacements: [{replaces: question}]});
-  assert.equal(matches(section(reduced, 'preguntas'), /<details\b/g).length, 1);
-  assert(section(reduced, 'preguntas').includes(unchangedQuestion));
-  assert.equal(applySearchPriorityPage(reduced, {path: route, faqReplacements: [{replaces: question}]}), reduced);
+  const unmarked = after.replace(/\sdata-search-priority="[^"]*"/, '');
+  assert.equal(applySearchPriorityPage(unmarked, {path: route, faqAdditions: [addition]}), after);
 });
 
 test('reaplicar las mejoras no vuelve a mover ni duplicar contenido', () => {
@@ -102,19 +100,26 @@ test('reaplicar las mejoras no vuelve a mover ni duplicar contenido', () => {
     title: 'Consulta técnica en Prueba',
     description: 'Revisión de señal y accesos en Prueba.',
     section: 'servicios',
-    lead: 'Describe el fallo y <a href="#galeria">consulta el trabajo documentado</a>.',
-    faqReplacements: [replacement],
+    leadAddition: 'Describe el fallo y <a href="#galeria">consulta el trabajo documentado</a>.',
+    faqAdditions: [addition],
     galleryAfter: 'porteros-videoporteros',
     galleryHeading: 'Caso documentado en Prueba',
   };
   const once = applySearchPriorityPage(fixture(), settings);
+  assert(once.includes('<p class="section-lead">Servicios originales.</p>'));
+  assert.equal(once.split(settings.leadAddition).length - 1, 1);
   assert.equal(applySearchPriorityPage(once, settings), once);
+  const unmarked = once.replace(/\sdata-search-priority="[^"]*"/, '');
+  const enrichedAgain = applySearchPriorityPage(unmarked, settings);
+  assert.equal(section(enrichedAgain, 'servicios'), section(once, 'servicios'));
+  assert.equal(enrichedAgain.split(settings.leadAddition).length - 1, 1);
 });
 
 test('una sección, pregunta o galería inexistente impide aplicar un cambio parcial silencioso', () => {
   assert.throws(() => applySearchPriorityPage(fixture(), {path: route, section: 'no-existe', lead: 'Nuevo texto.'}));
+  assert.throws(() => applySearchPriorityPage(fixture(), {path: route, section: 'no-existe', leadAddition: 'Texto añadido.'}));
   assert.throws(() => applySearchPriorityPage(fixture(), {path: route, galleryAfter: 'no-existe'}));
-  assert.throws(() => applySearchPriorityPage(fixture(), {path: route, faqReplacements: [{...replacement, replaces: 'Pregunta inexistente'}]}));
+  assert.throws(() => applySearchPriorityPage(fixture(), {path: route, faqAdditions: [{...addition, after: 'Pregunta inexistente'}]}));
   const withoutGallery = fixture().replace(section(fixture(), 'galeria'), '');
   assert.throws(() => applySearchPriorityPage(withoutGallery, {path: route, galleryAfter: 'servicios'}));
 });
