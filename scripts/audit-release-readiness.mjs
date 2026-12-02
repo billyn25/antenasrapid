@@ -56,14 +56,28 @@ function existsForHref(href) {
 }
 
 const htmlFiles = walk(root).filter(f => f.endsWith('.html'));
+const auxiliaryPages = new Set(['404.html', 'aviso-legal.html', 'privacidad.html', 'cookies.html']);
+const expectedNavLabels = ['Antenas', 'Porteros y videoporteros', 'Cobertura móvil', 'Comunidades', 'Pueblos', 'Contacto'];
 let canonicals = 0;
 let checkedLinks = 0;
+let checkedNavigations = 0;
 const broken = [];
 
 for (const file of htmlFiles) {
   const rel = path.relative(root, file).split(path.sep).join('/');
   const html = fs.readFileSync(file, 'utf8');
   const visible = visibleText(html);
+
+  if (!auxiliaryPages.has(rel)) {
+    const navigations = [...html.matchAll(/<nav id="primary-nav"[\s\S]*?<\/nav>/g)];
+    if (navigations.length !== 1) throw new Error(`${rel}: debe tener un único menú principal`);
+    const primaryNav = navigations[0][0];
+    const labels = [...primaryNav.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/g)].map(match => match[1]);
+    if (JSON.stringify(labels) !== JSON.stringify(expectedNavLabels)) throw new Error(`${rel}: el menú debe conservar las seis entradas comunes y su orden`);
+    if ((primaryNav.match(/href="\/comunidades-de-vecinos\/"/g) || []).length !== 1) throw new Error(`${rel}: debe incluir un único acceso a Comunidades`);
+    if (!html.includes('aria-controls="primary-nav" aria-expanded="false"')) throw new Error(`${rel}: falta el desplegable accesible del menú`);
+    checkedNavigations++;
+  }
 
   for (const pattern of forbiddenVisible) {
     if (pattern.test(visible)) throw new Error(`${rel}: texto técnico/de desarrollo visible detectado: ${pattern}`);
@@ -118,10 +132,7 @@ const css = fs.readFileSync(cssFile, 'utf8');
 if (!css.includes('Cierre móvil sin scroll lateral')) throw new Error('CSS: falta el cierre móvil sin scroll lateral');
 if (!/@media\(max-width:1000px\)[\s\S]*?\.head nav\{[^}]*overflow-x:visible/.test(css)) throw new Error('CSS: el menú móvil sigue dependiendo de scroll horizontal');
 if (!/@media\(max-width:480px\)[\s\S]*?\.strip \.wrap\{[^}]*overflow-x:visible!important/.test(css)) throw new Error('CSS: la tira móvil sigue dependiendo de scroll horizontal');
-const primaryNav = home.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-if ((primaryNav.match(/<a /g) || []).length !== 6 || !home.includes('aria-controls="primary-nav" aria-expanded="false"')) throw new Error('Cabecera: faltan el desplegable accesible o sus seis enlaces');
-if ((primaryNav.match(/href="\/comunidades-de-vecinos\/"/g) || []).length !== 1) throw new Error('Cabecera: debe incluir un único acceso a Comunidades');
 if (!css.includes('.head.menu-ready nav:not(.is-open){display:none}') || !css.includes('.head.menu-ready .menu-toggle{display:inline-flex')) throw new Error('CSS: falta el menú móvil desplegable con alternativa sin JavaScript');
 if (!/@media\(max-width:640px\)[\s\S]*?\.hero \.actions\{display:none!important\}/.test(css)) throw new Error('CSS: el hero móvil sigue duplicando los botones de llamada y WhatsApp');
 
-console.log(`CIERRE PREPRODUCCIÓN OK: ${manifest.length} páginas locales, ${canonicals} canonicals finales, ${checkedLinks} enlaces internos comprobados, 0 rotos, 0 textos técnicos visibles y móvil compacto sin CTA duplicado.`);
+console.log(`CIERRE PREPRODUCCIÓN OK: ${manifest.length} páginas locales, ${checkedNavigations} menús unificados con acceso a Comunidades, ${canonicals} canonicals finales, ${checkedLinks} enlaces internos comprobados, 0 rotos, 0 textos técnicos visibles y móvil compacto sin CTA duplicado.`);
