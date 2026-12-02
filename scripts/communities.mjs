@@ -11,7 +11,7 @@ import {work,renderWorkGallery,galleryStyle,galleryScript} from './real-work-gal
 
 export const COMMUNITY_ROUTE=data.route;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const css='<link rel="stylesheet" href="/assets/communities.css?v=20261202-tdt-urgencias">';
+const css='<link rel="stylesheet" href="/assets/communities.css?v=20261202-guia-tdt">';
 const communityLink=`<p class="community-local-link"><a href="${data.route}">Antenas, porteros y videoporteros para comunidades de vecinos →</a></p>`;
 const selectedPhotos=data.cases.map(item=>{
  const photo=work.localPhotos.find(photo=>photo.file===item.file);
@@ -19,10 +19,14 @@ const selectedPhotos=data.cases.map(item=>{
  return {...photo,title:item.title};
 });
 const provincePages=pages.filter(page=>page.type==='province');
+function renderGuideTables(tables=[]){
+ return tables.map(table=>`<div class="community-guide-table"><table><caption>${esc(table.caption)}</caption><thead><tr>${table.columns.map(column=>`<th scope="col">${esc(column)}</th>`).join('')}</tr></thead><tbody>${table.rows.map(row=>`<tr>${row.map((cell,index)=>index===0?`<th scope="row">${esc(cell)}</th>`:`<td>${esc(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('');
+}
 function renderCommunitySubguides(subguides=[]){
  if(!subguides.length)return '';
  const index=`<nav class="community-guide-index" aria-label="Guías prácticas de recepción TDT"><p><strong>Consulta la guía que necesitas</strong></p><ul>${subguides.map(guide=>`<li><a href="#${esc(guide.id)}">${esc(guide.label)}</a></li>`).join('')}</ul></nav>`;
- const sections=subguides.map(guide=>`<section class="community-subguide" id="${esc(guide.id)}" aria-labelledby="${esc(guide.id)}-title"><h4 id="${esc(guide.id)}-title">${esc(guide.title)}</h4><p>${esc(guide.intro)}</p><ol class="community-preparation">${guide.steps.map(step=>`<li><strong>${esc(step.title)}:</strong> ${esc(step.text)}</li>`).join('')}</ol><p>${esc(guide.closing)}</p><div class="community-guide-sources"><p>Fuentes de esta guía:</p><ul>${guide.sources.map(source=>`<li><a href="${esc(source.url)}">${esc(source.label)}</a></li>`).join('')}</ul></div></section>`).join('');
+ // Las referencias se conservan en los datos para revisión editorial, sin mostrarlas en la web.
+ const sections=subguides.map(guide=>`<section class="community-subguide" id="${esc(guide.id)}" aria-labelledby="${esc(guide.id)}-title"><h4 id="${esc(guide.id)}-title">${esc(guide.title)}</h4><p>${esc(guide.intro)}</p><ol class="community-preparation">${guide.steps.map(step=>`<li><strong>${esc(step.title)}:</strong> ${esc(step.text)}</li>`).join('')}</ol>${renderGuideTables(guide.tables)}<p>${esc(guide.closing)}</p>${(guide.paragraphs||[]).map(paragraph=>`<p>${esc(paragraph)}</p>`).join('')}</section>`).join('');
  return `<div class="community-subguides">${index}${sections}</div>`;
 }
 function renderCommunityGuide(id){

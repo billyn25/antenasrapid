@@ -30,6 +30,54 @@
       "closing": "Con este parte contrastamos recepción, cabecera y distribución. La revisión tiene en cuenta nivel y calidad de señal; un indicador de potencia alto en la televisión no identifica por sí solo la causa de los cortes.",
       "subguides": [
         {
+          "id": "cambios-tdt-noviembre-2026",
+          "label": "Cambios TDT 2026",
+          "title": "Cambios en la TDT de noviembre de 2026: canales UHD y La Séptima",
+          "intro": "La reorganización de noviembre cambió la distribución de algunos canales y la forma de emitir el múltiple RGE2. Si todavía tienes una lista antigua en el televisor, una nueva búsqueda permite localizar las emisiones actuales.",
+          "steps": [
+            {"title":"3 de noviembre de 2026","text":"Clan HD pasó al RGE1. Fue la primera parte de la reorganización, con actuaciones en las emisiones de RTVE."},
+            {"title":"5 de noviembre de 2026","text":"RGE2 pasó a DVB-T2, se incorporaron nuevas emisiones UHD y La Séptima comenzó en HD. La búsqueda de canales se recomendó desde las 08:00, hora peninsular, una vez terminados los cambios de esa madrugada."}
+          ],
+          "tables": [
+            {
+              "caption": "Canales UHD y nuevo canal estatal",
+              "columns": ["Canal", "Qué cambió", "Múltiple"],
+              "rows": [
+                ["La 1 UHD", "Ya existía; pasó a DVB-T2", "RGE2"],
+                ["La 2 UHD", "Nueva emisión UHD", "RGE2"],
+                ["Antena 3 UHD", "Nueva emisión UHD", "RGE2"],
+                ["Telecinco UHD", "Nueva emisión UHD", "RGE2"],
+                ["La Séptima", "Nuevo canal en HD", "MPE5"]
+              ]
+            },
+            {
+              "caption": "Canales HD que cambiaron de múltiple",
+              "columns": ["Canal", "Antes", "Desde noviembre"],
+              "rows": [
+                ["Clan", "RGE2", "RGE1"],
+                ["Atreseries", "MPE5", "MPE2"],
+                ["Be Mad", "MPE5", "MPE3"],
+                ["DKISS", "RGE2", "MPE5"]
+              ]
+            }
+          ],
+          "closing": "Las versiones HD de La 1, La 2, Antena 3 y Telecinco continúan disponibles. Encontrar una versión HD y otra UHD del mismo canal es normal: puedes conservar la que recibe y reproduce correctamente tu equipo.",
+          "paragraphs": [
+            "Un múltiple agrupa varias emisiones en una misma frecuencia. RGE2 o MPE5 identifican ese conjunto, no un número de canal UHF válido para toda España. Para una búsqueda manual, consulta la referencia de tu localidad y el centro emisor que recibe tu antena.",
+            "También se incorpora RNE Accesible: un servicio de radio en televisión con subtítulos, lengua de signos e imagen del estudio para seguir la programación de Radio Nacional.",
+            "Comprueba también Boing al terminar la búsqueda: sigue en MPE4, pero puede necesitar actualizar su posición o sintonización.",
+            "La reorganización no exige por sí sola cambiar la antena, el cableado o la cabecera de la comunidad. Cada vecino debe actualizar la lista de sus equipos. Si después persiste el fallo, compara canales, televisores y viviendas para preparar la revisión de recepción e instalación.",
+            "La segunda fase prevista extenderá DVB-T2 al resto de múltiples estatales, autonómicos y locales. Su fecha y actuaciones deben concretarse mediante una orden ministerial; el cambio de noviembre no significa que toda la TDT haya abandonado DVB-T ni permite dar una fecha de apagado general."
+          ],
+          "sources": [
+            {"label":"CNMC: canales y redistribución","url":"https://blog.cnmc.es/2026/11/03/resintoniza-tu-televisor-que-cambia-en-la-tdt-esta-semana/"},
+            {"label":"Ministerio: aviso y servicios afectados","url":"https://digital.gob.es/comunicacion/notas-prensa/secretaria-estado-telecomunicaciones-e-infraestructuras-digitales/2026/11/a-partir-de-manana-es-necesario-sintonizar-el-televisor-para-dis"},
+            {"label":"RTVE: UHD y RNE Accesible","url":"https://www.rtve.es/rtve/20261005/rtve-prepara-nueva-etapa-tdt-2-ultra-alta-definicion-rne-accesible/17254282.shtml"},
+            {"label":"BOE: calendario de la primera fase","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16750"},
+            {"label":"BOE: artículo 8, segunda fase","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6004"}
+          ]
+        },
+        {
           "id": "guia-tdt-uhd-compatibilidad",
           "label": "UHD y compatibilidad",
           "title": "Por qué no aparecen los canales UHD aunque el televisor sea 4K",
@@ -40,10 +88,29 @@
             {"title":"Contrasta cobertura e instalación","text":"Pregunta si otros vecinos reciben esas emisiones y comprueba la información del centro que da cobertura a la zona. La disponibilidad del servicio y la recepción en el edificio deben revisarse antes de comprar un receptor o proponer cambios en la antena."}
           ],
           "closing": "El cambio tecnológico no obliga por sí solo a sustituir la antena. Si el equipo es compatible, la revisión debe determinar si existe una incidencia de cobertura, cabecera o distribución.",
+          "tables": [
+            {
+              "caption": "El canal aparece, pero no se ve: comprobaciones útiles",
+              "columns": ["Qué ocurre", "Qué comprobar antes de cambiar equipos"],
+              "rows": [
+                ["Aparece el nombre, pero no hay imagen", "El nombre puede proceder de una lista guardada antes del cambio. Tras una reorganización, realiza una búsqueda nueva. Si sigue fallando, anota el mensaje y comprueba otros canales; tener un nombre memorizado no confirma la recepción actual."],
+                ["Se oye el canal, pero la pantalla queda negra", "Comprueba si se ve el menú y si otros canales tienen imagen. Si solo falla esa emisión, revisa el formato de vídeo y la compatibilidad del modelo: puede recibir audio sin decodificar ese vídeo. No demuestra por sí solo que el sintonizador sea viejo o esté averiado."],
+                ["Veo HD, pero no UHD", "La pantalla puede ser 4K. Comprueba DVB-T2, decodificación HEVC/H.265 para UHD y la señal del RGE2. Reproducir vídeos 4K por internet o HDMI no confirma que el sintonizador de antena admita esa emisión."],
+                ["No se ve ni el menú del televisor", "Si tampoco aparece el menú o la barra de volumen, la comprobación debe centrarse en la imagen del propio televisor. Anota si afecta a todas las entradas y consulta el servicio técnico; resintonizar no permite diagnosticar ese fallo."]
+              ]
+            }
+          ],
+          "paragraphs": [
+            "Si antes veías La 1 UHD y dejó de aparecer tras noviembre, recuerda que esa emisión ya existía, pero su transmisión pasó a DVB-T2. Comprueba la compatibilidad completa del receptor y vuelve a localizar la versión HD, que sigue disponible; no des por rota la antena únicamente por perder UHD.",
+            "Cuando se confirma que el receptor interno no admite el formato necesario, puede valorarse un receptor TDT externo compatible con la emisión y con las conexiones de la pantalla. Antes de comprar, comprueba el modelo exacto: un receptor externo no convierte una pantalla HD en una pantalla 4K."
+          ],
           "sources": [
             {"label":"BOE: capacidades de los receptores","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6004"},
             {"label":"RTVE: recepción HD y UHD","url":"https://www.rtve.es/rtve/20261005/rtve-prepara-nueva-etapa-tdt-2-ultra-alta-definicion-rne-accesible/17254282.shtml"},
-            {"label":"BOE: adaptación de centros de cobertura","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16750"}
+            {"label":"BOE: adaptación de centros de cobertura","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16750"},
+            {"label":"Sony: sintonización DVB-T2 y decodificación HEVC son capacidades distintas","url":"https://www.sony.pl/electronics/support/articles/00244603"},
+            {"label":"Samsung: compatibilidad DVB-T2 y HEVC","url":"https://www.samsung.com/pl/tv-av/obraz-4k-co-zmieni-sie-po-wejsciu-DVB-T2/"},
+            {"label":"Sony: comprobaciones cuando hay sonido sin imagen","url":"https://www.sony.es/electronics/support/televisions-projectors-lcd-tvs/kdl-52v5500/articles/00153674"}
           ]
         },
         {
@@ -57,9 +124,29 @@
             {"title":"Si faltan canales, conserva la información del fallo","text":"Anota cuáles aparecen y cuáles no, y compara otra toma o vivienda si es posible. Una ausencia compartida puede necesitar revisión de recepción o cabecera. La búsqueda manual requiere conocer el canal radioeléctrico correcto para el emisor recibido; utiliza la referencia de tu ficha local."}
           ],
           "closing": "No hace falta restaurar de fábrica para una búsqueda normal. Evita modificar la cabecera comunitaria: resintonizar el televisor y ajustar la instalación son actuaciones diferentes. Tampoco se decide cambiar la antena por el resultado de una sola búsqueda.",
+          "tables": [
+            {
+              "caption": "Dónde buscar los canales: rutas orientativas según el modelo",
+              "columns": ["Televisor", "Cómo llegar a la búsqueda automática"],
+              "rows": [
+                ["LG con webOS", "Ajustes → General → Canales → configuración de sintonización → búsqueda automática. En versiones anteriores, Canales puede aparecer directamente en Ajustes."],
+                ["Sony con Google TV", "Ajustes → Canales y entradas → Canales → configuración de canales → sintonía automática digital."],
+                ["Sony con Android TV", "HOME → Ajustes → Ver la televisión o Configuración canales, según el modelo → sintonización automática digital."],
+                ["Otras marcas o menús diferentes", "Busca Canales, Emisión, Instalación o Sintonización dentro de Menú o Ajustes. Elige la búsqueda automática de canales digitales; el nombre exacto figura en el manual del modelo."]
+              ]
+            }
+          ],
+          "paragraphs": [
+            "Para la TDT con la antena conectada directamente al televisor, selecciona TV o televisión en directo como entrada. Cuando la búsqueda pregunte por el origen de la señal, elige Antena o Terrestre y los canales digitales. Cable y Satélite corresponden a otros sistemas de recepción.",
+            "Si utilizas un receptor TDT externo, enciéndelo y selecciona en la televisión la entrada a la que está conectado, normalmente HDMI. La búsqueda se hace desde el mando y el menú del receptor. Resintonizar el televisor no corrige una entrada equivocada ni actualiza la lista del aparato externo.",
+            "Cada televisor o receptor guarda su propia lista: repite la búsqueda en cada equipo de la vivienda. Deja terminar el proceso y confirma o guarda el resultado si se solicita. Una vez comprobadas las imágenes, ordena los canales y recupera tus favoritos; no interrumpas la búsqueda al encontrar el primero."
+          ],
           "sources": [
             {"label":"Ministerio: reorganización y resintonización de 2026","url":"https://digital.gob.es/comunicacion/notas-prensa/secretaria-estado-telecomunicaciones-e-infraestructuras-digitales/2026/11/a-partir-de-manana-es-necesario-sintonizar-el-televisor-para-dis"},
-            {"label":"Ministerio: guía de sintonización","url":"https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_setid/2026/11/2026-11-04/Gu%C3%ADa%20resintonizaci%C3%B3n%20TDT%20UHD_A4.pdf"}
+            {"label":"Ministerio: guía de sintonización","url":"https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_setid/2026/11/2026-11-04/Gu%C3%ADa%20resintonizaci%C3%B3n%20TDT%20UHD_A4.pdf"},
+            {"label":"LG España: sintonizar la televisión","url":"https://www.lg.com/es/soporte/guias-y-soluciones/television/sintonizar-tv/?target=iframe"},
+            {"label":"Sony España: sintonización digital de Google TV y Android TV","url":"https://www.sony.es/electronics/support/televisions-projectors-lcd-tvs/articles/00115215"},
+            {"label":"LG España: selección de entrada y mensaje sin señal","url":"https://www.lg.com/es/soporte/soporte-producto/resolucion-problemas/help-library/cs-CT52002103-20155512848448/"}
           ]
         },
         {

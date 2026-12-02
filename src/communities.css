@@ -10,3 +10,7 @@
 .community-page .contact-top .urgent-24h::before,.community-page .community-urgency strong::before{content:"●";font-size:8px;color:#ffd2d7}
 .community-page .community-urgency{margin:22px 0;font-size:15px;line-height:1.7}
 .community-page .community-urgency strong{padding:8px 12px;font-size:12px;vertical-align:middle;margin:0 4px 4px 0}
+
+.community-page .community-guide-table{margin:22px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}.community-page .community-guide-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.55}.community-page .community-guide-table caption{padding:16px;text-align:left;font-size:17px;font-weight:750;color:inherit}.community-page .community-guide-table th,.community-page .community-guide-table td{padding:12px 14px;text-align:left;vertical-align:top;overflow-wrap:anywhere;border-top:1px solid var(--line)}.community-page .community-guide-table thead th{background:#f3f3f4;font-weight:750}.community-page .community-guide-table tbody th{font-weight:650}.community-page .community-guide-table tbody tr:nth-child(even){background:#fafafa}@media(max-width:600px){.community-page .community-guide-table table{font-size:14px}.community-page .community-guide-table th,.community-page .community-guide-table td{padding:10px 8px}.community-page .community-guide-table caption{padding:14px 10px;font-size:16px}}
+
+.community-page .community-guide-table thead th:first-child{width:32%}
