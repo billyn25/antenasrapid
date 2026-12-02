@@ -27,7 +27,59 @@
         {"title":"Viviendas, plantas y tomas afectadas","text":"Distingue si falla todo el edificio, una línea de viviendas o una sola habitación. Incluye también algún punto que siga funcionando: esa comparación permite orientar la revisión de la distribución."},
         {"title":"Acceso a la instalación común","text":"Facilita una persona de contacto para la cabecera y las zonas comunes. Sirven fotos de equipos visibles y accesibles, sin abrir cajas ni desmontar conexiones."}
       ],
-      "closing": "Con este parte contrastamos recepción, cabecera y distribución. La revisión tiene en cuenta nivel y calidad de señal; un indicador de potencia alto en la televisión no identifica por sí solo la causa de los cortes."
+      "closing": "Con este parte contrastamos recepción, cabecera y distribución. La revisión tiene en cuenta nivel y calidad de señal; un indicador de potencia alto en la televisión no identifica por sí solo la causa de los cortes.",
+      "subguides": [
+        {
+          "id": "guia-tdt-uhd-compatibilidad",
+          "label": "UHD y compatibilidad",
+          "title": "Por qué no aparecen los canales UHD aunque el televisor sea 4K",
+          "intro": "Una pantalla 4K no asegura la recepción de TDT en UHD. Hay que comprobar las prestaciones del receptor, la emisión disponible en la zona y la señal que llega a la vivienda.",
+          "steps": [
+            {"title":"Comprueba el modelo exacto","text":"Busca en la ficha o el manual del fabricante la recepción DVB-T2 y la decodificación HEVC/H.265 para UHD. La resolución de pantalla y la reproducción de vídeo por internet no confirman por sí solas las capacidades del sintonizador. Si utilizas un receptor externo, consulta también sus especificaciones."},
+            {"title":"Compara con la recepción HD","text":"Un equipo puede seguir mostrando las versiones HD aunque no admita las nuevas emisiones UHD. Anota si falta únicamente UHD o si también se han perdido canales que antes funcionaban: son situaciones distintas para preparar el diagnóstico."},
+            {"title":"Contrasta cobertura e instalación","text":"Pregunta si otros vecinos reciben esas emisiones y comprueba la información del centro que da cobertura a la zona. La disponibilidad del servicio y la recepción en el edificio deben revisarse antes de comprar un receptor o proponer cambios en la antena."}
+          ],
+          "closing": "El cambio tecnológico no obliga por sí solo a sustituir la antena. Si el equipo es compatible, la revisión debe determinar si existe una incidencia de cobertura, cabecera o distribución.",
+          "sources": [
+            {"label":"BOE: capacidades de los receptores","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2025-6004"},
+            {"label":"RTVE: recepción HD y UHD","url":"https://www.rtve.es/rtve/20261005/rtve-prepara-nueva-etapa-tdt-2-ultra-alta-definicion-rne-accesible/17254282.shtml"},
+            {"label":"BOE: adaptación de centros de cobertura","url":"https://www.boe.es/buscar/doc.php?id=BOE-A-2026-16750"}
+          ]
+        },
+        {
+          "id": "guia-resintonizar-tdt",
+          "label": "Resintonizar la TDT",
+          "title": "Cuándo resintonizar la TDT y qué revisar si siguen faltando canales",
+          "intro": "La reorganización del 5 de noviembre de 2026 requirió una nueva búsqueda para localizar emisiones. Ese cambio anunciado es distinto de una pérdida repentina de señal: identifica cuál de las dos situaciones tienes.",
+          "steps": [
+            {"title":"Identifica cómo recibes la televisión","text":"Estos pasos corresponden a TDT por antena. Si ves los canales mediante el descodificador de una plataforma, consulta las indicaciones de ese servicio. Comprueba también si el fallo afecta a un televisor o a varios equipos de la comunidad."},
+            {"title":"Haz la búsqueda desde el mando","text":"Entra en ajustes y busca Canales, Emisión o Sintonización, según el modelo. Selecciona la recepción por antena y la búsqueda automática. Espera a que termine, guarda los resultados y revisa la lista completa; después podrás ordenar los canales o rehacer tus favoritos siguiendo el manual."},
+            {"title":"Si faltan canales, conserva la información del fallo","text":"Anota cuáles aparecen y cuáles no, y compara otra toma o vivienda si es posible. Una ausencia compartida puede necesitar revisión de recepción o cabecera. La búsqueda manual requiere conocer el canal radioeléctrico correcto para el emisor recibido; utiliza la referencia de tu ficha local."}
+          ],
+          "closing": "No hace falta restaurar de fábrica para una búsqueda normal. Evita modificar la cabecera comunitaria: resintonizar el televisor y ajustar la instalación son actuaciones diferentes. Tampoco se decide cambiar la antena por el resultado de una sola búsqueda.",
+          "sources": [
+            {"label":"Ministerio: reorganización y resintonización de 2026","url":"https://digital.gob.es/comunicacion/notas-prensa/secretaria-estado-telecomunicaciones-e-infraestructuras-digitales/2026/11/a-partir-de-manana-es-necesario-sintonizar-el-televisor-para-dis"},
+            {"label":"Ministerio: guía de sintonización","url":"https://digital.gob.es/content/dam/portal-mtdfp/comunicacion/comunicacion_setid/2026/11/2026-11-04/Gu%C3%ADa%20resintonizaci%C3%B3n%20TDT%20UHD_A4.pdf"}
+          ]
+        },
+        {
+          "id": "guia-cortes-senal-propagacion",
+          "label": "Cortes de señal y fading",
+          "title": "Cortes de TDT por horas: fading, propagación y otras posibles causas",
+          "intro": "El fading o desvanecimiento describe variaciones de la intensidad de la señal recibida. No identifica, por sí solo, la causa de un corte. Que la imagen falle con calor o a determinada hora tampoco demuestra que la instalación esté bien ni que exista una avería en el repetidor.",
+          "steps": [
+            {"title":"Qué puede cambiar en la propagación","text":"Ciertas condiciones atmosféricas alteran el recorrido de las ondas y permiten que señales lejanas lleguen más allá de su alcance habitual. Si coinciden con emisores que utilizan el mismo canal radioeléctrico, pueden interferir en la recepción. Es un mecanismo posible, no un diagnóstico para todas las pixelaciones."},
+            {"title":"Compara el corte con un momento de buena recepción","text":"Registra hora, duración, canales afectados y si ocurre a la vez en otras viviendas. Si el televisor muestra indicadores de nivel y calidad, anota ambos sin modificar la instalación. Una comparación tomada durante el fallo aporta más información que una comprobación hecha solo cuando todo funciona."},
+            {"title":"Distingue recepción e instalación","text":"La revisión contrasta potencia, calidad y errores de señal en distintos puntos, además de alimentación, cableado y conexiones. Un nivel alto puede coexistir con errores, interferencias o saturación; aumentar la amplificación no garantiza corregir el problema."}
+          ],
+          "closing": "El registro de síntomas orienta la visita; las medidas determinan qué actuación tiene sentido. No atribuyas automáticamente el corte al tiempo o a una antena antigua.",
+          "sources": [
+            {"label":"Televés: definición de fading","url":"https://blogcorporation.televes.com/consejos-para-evitar-el-efecto-fading-en-la-recepci%C3%B3n-de-se%C3%B1al-de-tv"},
+            {"label":"BBC R&D: propagación e interferencias","url":"https://downloads.bbc.co.uk/rd/pubs/whp/whp-pdf-files/WHP002.pdf#page=5"},
+            {"label":"Televés: medición de potencia y calidad","url":"https://www.televes.com/es/5935xx-medidores-h30evo-medidor-de-campo-h30evolution.html"}
+          ]
+        }
+      ]
     },
     {
       "id": "guia-reparar-renovar-portero",
