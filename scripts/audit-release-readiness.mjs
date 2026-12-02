@@ -119,7 +119,8 @@ if (!css.includes('Cierre móvil sin scroll lateral')) throw new Error('CSS: fal
 if (!/@media\(max-width:1000px\)[\s\S]*?\.head nav\{[^}]*overflow-x:visible/.test(css)) throw new Error('CSS: el menú móvil sigue dependiendo de scroll horizontal');
 if (!/@media\(max-width:480px\)[\s\S]*?\.strip \.wrap\{[^}]*overflow-x:visible!important/.test(css)) throw new Error('CSS: la tira móvil sigue dependiendo de scroll horizontal');
 const primaryNav = home.match(/<nav id="primary-nav"[\s\S]*?<\/nav>/)?.[0] || '';
-if ((primaryNav.match(/<a /g) || []).length !== 5 || !home.includes('aria-controls="primary-nav" aria-expanded="false"')) throw new Error('Cabecera: faltan el desplegable accesible o sus cinco enlaces');
+if ((primaryNav.match(/<a /g) || []).length !== 6 || !home.includes('aria-controls="primary-nav" aria-expanded="false"')) throw new Error('Cabecera: faltan el desplegable accesible o sus seis enlaces');
+if ((primaryNav.match(/href="\/comunidades-de-vecinos\/"/g) || []).length !== 1) throw new Error('Cabecera: debe incluir un único acceso a Comunidades');
 if (!css.includes('.head.menu-ready nav:not(.is-open){display:none}') || !css.includes('.head.menu-ready .menu-toggle{display:inline-flex')) throw new Error('CSS: falta el menú móvil desplegable con alternativa sin JavaScript');
 if (!/@media\(max-width:640px\)[\s\S]*?\.hero \.actions\{display:none!important\}/.test(css)) throw new Error('CSS: el hero móvil sigue duplicando los botones de llamada y WhatsApp');
 
