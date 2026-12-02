@@ -2,58 +2,250 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Pages selected from the November 2026 Search Console export.
-const pages = [
+// Focused changes from the November and December 2026 Search Console exports.
+// Reuse existing sections, URLs and documented work; do not generate extra pages.
+export const searchPriorityPages = [
   {
-    path: 'Antenas-Madrid/madrid.html',
-    title: 'Antenista en Madrid | Reparación de TDT y antenas colectivas',
-    description: 'Reparación e instalación de antenas TDT en Madrid capital. Revisamos cabeceras de comunidades, amplificadores y pérdida de señal. Llama al 614 78 99 45.',
-    section: 'servicios',
-    lead: 'Reparamos antenas TDT, parabólicas y sistemas colectivos en Madrid capital. Si varias viviendas pierden los mismos canales, <a href="#antenas-colectivas-madrid">consulta cómo orientamos la revisión de la antena comunitaria</a>.',
+    "path": "Antenas-Madrid/madrid.html",
+    "title": "Antenista en Madrid | Reparación de TDT y antenas colectivas",
+    "description": "Reparación e instalación de antenas TDT en Madrid capital. Revisamos cabeceras de comunidades, amplificadores y pérdida de señal. Llama al 614 78 99 45.",
+    "section": "servicios",
+    "lead": "Reparamos antenas TDT, parabólicas y sistemas colectivos en Madrid capital. Si varias viviendas pierden los mismos canales, <a href=\"#antenas-colectivas-madrid\">consulta cómo orientamos la revisión de la antena comunitaria</a>."
   },
   {
-    path: 'Antenas-Bizkaia/bilbao.html',
-    title: 'Antenista en Bilbao | Reparación de TDT y antenas colectivas',
-    description: 'Antenista en Bilbao para averías de TDT, parabólicas y antenas colectivas. Revisamos cabeceras y amplificadores. Llama al 641 589 394.',
-    section: 'servicios',
-    lead: 'Atendemos averías de antena en viviendas y comunidades de Bilbao. Si el corte de TDT afecta a varios vecinos, revisamos la alimentación, la central y la distribución común. En <a href="/Antenas-Bizkaia/barakaldo.html#galeria">una comunidad de Barakaldo sustituimos una central Triax por una Rover Digineo</a> tras perder la señal.',
+    "path": "Antenas-Bizkaia/bilbao.html",
+    "title": "Antenista en Bilbao | Reparación de TDT y antenas colectivas",
+    "description": "Antenista en Bilbao para averías de TDT, parabólicas y antenas colectivas. Revisamos cabeceras y amplificadores. Llama al 641 589 394.",
+    "section": "servicios",
+    "lead": "Atendemos averías de antena en viviendas y comunidades de Bilbao. Si el corte de TDT afecta a varios vecinos, revisamos la alimentación, la central y la distribución común. En <a href=\"/Antenas-Bizkaia/barakaldo.html#galeria\">una comunidad de Barakaldo sustituimos una central Triax por una Rover Digineo</a> tras perder la señal."
   },
   {
-    path: 'Antenas-Salamanca/index.html',
-    title: 'Antenistas en Salamanca | Antenas TDT y videoporteros',
-    description: 'Instalación y reparación de antenas TDT y videoporteros en Salamanca. Revisamos pérdidas de señal, centrales programables y porteros de comunidades.',
-    section: 'servicios',
-    lead: 'Si se corta la TDT en varias viviendas a la vez, conviene revisar primero la cabecera comunitaria. En Salamanca sustituimos una central programable que había dejado de dar señal. <a href="#galeria">Ver el trabajo con la central Rover Digineo</a>.',
+    "path": "Antenas-Salamanca/index.html",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Trabajos de antenas y porteros en Salamanca",
+    "title": "Antenistas en Salamanca | Antenas TDT y videoporteros",
+    "description": "Instalación y reparación de antenas TDT y videoporteros en Salamanca. Revisamos pérdidas de señal, centrales programables y porteros de comunidades.",
+    "section": "servicios",
+    "lead": "Si se corta la TDT en varias viviendas a la vez, conviene revisar primero la cabecera comunitaria. En Salamanca sustituimos una central programable que había dejado de dar señal. <a href=\"#galeria\">Ver el trabajo con la central Rover Digineo</a>."
   },
   {
-    path: 'Antenas-Asturias/oviedo.html',
-    title: 'Antenista en Oviedo | Reparación TDT y videoporteros',
-    description: 'Antenista en Oviedo para averías de TDT, antenas colectivas y parabólicas. Instalación y reparación de porteros y videoporteros. Llama al 641 589 394.',
-    section: 'porteros-videoporteros',
-    lead: 'Si el videoportero llama pero no da imagen, dinos si también les ocurre a otros vecinos. Una avería en un solo piso puede requerir revisar su monitor o derivación. Si afecta a varios pisos, conviene comprobar la placa y la instalación común antes de valorar un recambio. <a href="#galeria">Ver una instalación en la calle Francisco Grande Covián</a>.',
+    "path": "Antenas-Asturias/oviedo.html",
+    "galleryAfter": "porteros-videoporteros",
+    "galleryHeading": "Instalación de videoportero en Oviedo",
+    "faqReplacements": [
+      {
+        "replaces": "¿Una parabólica de televisión mejora la cobertura del móvil?",
+        "question": "¿Qué necesita la comunidad para pedir un presupuesto de videoportero?",
+        "answer": "Indica el número de viviendas y accesos, la marca de la placa o del terminal y si se busca reparar una avería o renovar el sistema. Las fotos del equipo ayudan a preparar la consulta. Antes de elegir monitores o placas se comprueba la compatibilidad con el cableado de la comunidad."
+      }
+    ],
+    "title": "Antenista en Oviedo | Reparación TDT y videoporteros",
+    "description": "Antenista en Oviedo para averías de TDT, antenas colectivas y parabólicas. Instalación y reparación de porteros y videoporteros. Llama al 641 589 394.",
+    "section": "porteros-videoporteros",
+    "lead": "Si el videoportero llama pero no da imagen, dinos si también les ocurre a otros vecinos. Una avería en un solo piso puede requerir revisar su monitor o derivación. Si afecta a varios pisos, conviene comprobar la placa y la instalación común antes de valorar un recambio. <a href=\"#galeria\">Ver una instalación en la calle Francisco Grande Covián</a>."
   },
   {
-    path: 'Antenas-Madrid/galapagar.html',
-    title: 'Antenista urgente en Galapagar | Reparación TDT 24 h',
-    description: '¿Te has quedado sin señal de TV en Galapagar? Atención 24 h para averías de antena TDT, parabólica y amplificador. Llama al 614 78 99 45.',
-    section: 'servicios',
-    lead: 'Si te has quedado sin señal de TV en Galapagar, indica al llamar si ocurre en una sola toma, en todos los televisores o también en otras viviendas. Si se ve la imagen a ratos, anota qué canales fallan. <a href="tel:+34614789945">Llamar para una avería urgente</a>.',
+    "path": "Antenas-Madrid/galapagar.html",
+    "title": "Antenista urgente en Galapagar | Reparación TDT 24 h",
+    "description": "¿Te has quedado sin señal de TV en Galapagar? Atención 24 h para averías de antena TDT, parabólica y amplificador. Llama al 614 78 99 45.",
+    "section": "servicios",
+    "lead": "Si te has quedado sin señal de TV en Galapagar, indica si ocurre en una toma, en todos los televisores o también en otras viviendas. Si la imagen se corta, anota qué canales fallan y desde cuándo. <a href=\"#contacto\">Preparar el aviso por WhatsApp</a>.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Revisáis un reemisor municipal sin avisar al titular?"
+      }
+    ]
   },
+  {
+    "path": "Antenas-Madrid/pinto.html",
+    "title": "Antenista en Pinto | Reparación TDT y antenas colectivas",
+    "description": "Reparación de antenas en Pinto: cortes de TDT, pérdida de canales y averías en comunidades. Consulta disponibilidad y condiciones en el 614 78 99 45.",
+    "section": "servicios",
+    "lead": "En Pinto revisamos antenas individuales y colectivas cuando faltan canales, la imagen se congela o se pierde la señal. Indica si el fallo afecta a todo el edificio o a una sola toma. Antes de organizar la visita, <a href=\"#contacto\">consulta la disponibilidad y las condiciones de la revisión</a>."
+  },
+  {
+    "path": "Antenas-Madrid/villanueva-de-la-canada.html",
+    "title": "Antenista en Villanueva de la Cañada | TDT y averías",
+    "description": "Instalación y reparación de antenas TDT y parabólicas en Villanueva de la Cañada. Revisamos señal, amplificadores y tomas. Madrid: 614 78 99 45.",
+    "section": "servicios",
+    "lead": "Si una televisión se ve bien y otra no, conviene revisar la toma y el recorrido del cable antes de sustituir la antena. Para una instalación nueva en Villanueva de la Cañada, concreta cuántas tomas necesitas y si recibirán TDT, satélite o ambos. <a href=\"#contacto\">Consultar la instalación o avería</a>.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Revisáis un reemisor municipal sin avisar al titular?"
+      }
+    ]
+  },
+  {
+    "path": "Antenas-Madrid/mostoles.html",
+    "title": "Antenista en Móstoles | Averías de TDT y comunidades",
+    "description": "Antenista en Móstoles para cortes de señal, antenas colectivas y parabólicas. Revisión de cabecera y distribución de TV. Consulta en el 614 78 99 45.",
+    "section": "servicios",
+    "lead": "Para una avería de antena comunitaria en Móstoles, indica qué viviendas o plantas han perdido la señal y si ocurre a la vez. Comprobamos la cabecera y la distribución para localizar el tramo afectado antes de proponer cambios de equipos. <a href=\"#contacto\">Consultar una revisión para la comunidad</a>.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Hay que cambiar el diferencial si salta?"
+      },
+      {
+        "replaces": "¿Una mirilla Wi-Fi funciona con cualquier red?"
+      }
+    ]
+  },
+  {
+    "path": "Antenas-Salamanca/ciudad-rodrigo.html",
+    "title": "Antenistas en Ciudad Rodrigo | TDT y antenas colectivas",
+    "description": "Instalación y reparación de antenas TDT y parabólicas en Ciudad Rodrigo. Atención a viviendas y comunidades. Consulta la revisión en el 641 589 394.",
+    "section": "servicios",
+    "lead": "Instalación y reparación de antenas TDT y parabólicas en Ciudad Rodrigo, tanto para viviendas como para comunidades. Al renovar una instalación, se valora qué elementos pueden aprovecharse y qué materiales y trabajos necesita el nuevo montaje.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Un repetidor Wi-Fi arregla una conexión a Internet lenta?",
+        "question": "¿Qué información ayuda a presupuestar una instalación nueva de antena?",
+        "answer": "Indica si se trata de una vivienda o comunidad, cuántas tomas quieres utilizar y si ya hay antena o cableado instalado. Si buscas televisión por satélite, concreta el servicio que quieres recibir. Con esos datos se prepara la valoración del montaje y de los materiales necesarios."
+      }
+    ]
+  },
+  {
+    "path": "Antenas-Palencia/index.html",
+    "title": "Antenistas en Palencia | Reparación TDT y antenas colectivas",
+    "description": "Instalación y reparación de antenas TDT, parabólicas y antenas colectivas en Palencia y provincia. Consulta tu localidad y el trabajo en el 641 589 394.",
+    "section": "servicios",
+    "lead": "Servicio de antenas en Palencia y sus municipios para viviendas y comunidades. Puedes solicitar una reparación puntual, renovar la instalación o consultar su mantenimiento. En cada caso conviene definir qué elementos y tomas se revisan y qué trabajos se presupuestan por separado.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Se puede cambiar el telefonillo por un videoportero?",
+        "question": "¿Qué debe incluir el presupuesto de una antena comunitaria?",
+        "answer": "Conviene detallar los elementos que se revisarán o sustituirán, la mano de obra, los materiales y las comprobaciones previstas al terminar. Si la comunidad solicita mantenimiento, concreta también la periodicidad y qué avisos o reparaciones quedan fuera. Así se pueden comparar propuestas con el mismo alcance."
+      }
+    ]
+  },
+  {
+    "path": "Antenas-Guipuzcoa/donostia-san-sebastian.html",
+    "title": "Antenista en Donostia/San Sebastián · Urgencias 24h | 641 589 394",
+    "description": "Antenista en Donostia/San Sebastián, Gipuzkoa. Urgencias 24h: 641 589 394. TDT, parabólicas, amplificación, porteros automáticos y videoporteros.",
+    "section": "servicios",
+    "lead": "Atendemos antenas de viviendas y comunidades en Donostia/San Sebastián. Al renovar una instalación compartida, conviene separar el trabajo en la cabecera y el cableado común de las posibles actuaciones dentro de cada vivienda, para definir el alcance del presupuesto.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Cada televisor podrá elegir un contenido diferente?",
+        "question": "¿Puede el administrador gestionar la reparación de la antena de la comunidad?",
+        "answer": "Sí. Puede centralizar el aviso, facilitar un contacto del edificio y coordinar el acceso a la instalación común. Antes de la visita, conviene concretar si se podrán comprobar tomas dentro de alguna vivienda y quién recibirá la valoración del trabajo."
+      }
+    ]
+  },
+  {
+    "path": "Antenas-Bizkaia/portugalete.html",
+    "title": "Antenista en Portugalete | Reparación de antenas TDT",
+    "description": "Reparación e instalación de antenas TDT y parabólicas en Portugalete. Antenas colectivas, amplificadores y tomas de TV. Consulta en el 641 589 394.",
+    "section": "servicios",
+    "lead": "Instalación y reparación de antenas individuales y colectivas en Portugalete. También puedes solicitar nuevas tomas de televisión: indica las habitaciones donde las necesitas y si se aprovechará cableado existente, para concretar el recorrido y el material del presupuesto.",
+    "faqReplacements": [
+      {
+        "replaces": "¿Revisáis un reemisor municipal sin avisar al titular?",
+        "question": "¿El aviso de avería incluye cambiar la antena?",
+        "answer": "La reparación se decide después de revisar la instalación. Al pedir la visita, consulta las condiciones del desplazamiento y del diagnóstico, y cómo se presupuestará una posible sustitución de equipos. Así puedes valorar el trabajo propuesto antes de aprobarlo."
+      }
+    ]
+  }
 ];
 
-export function applySearchPriorityPages(root) {
-  for (const page of pages) {
-    const file = join(root, page.path);
-    let html = readFileSync(file, 'utf8');
-    const section = new RegExp(`(<section\\b[^>]*id="${page.section}"[^>]*>[\\s\\S]*?<p class="section-lead">)[\\s\\S]*?(</p>)`);
-    assert.match(html, section, page.path);
-    html = html
-      .replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`)
-      .replace(/(<meta name="description" content=")[^"]*(")/, `$1${page.description}$2`)
-      .replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${page.title}$2`)
-      .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${page.description}$2`)
-      .replace(section, (_, start, end) => start + page.lead + end);
-    assert.ok(html.includes(page.title) && html.includes(page.description), page.path);
-    writeFileSync(file, html);
+const release = '20261202';
+const esc = value => String(value).replace(/[&<>"']/g, char => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+})[char]);
+const sectionPattern = id => {
+  assert.match(id, /^[a-z][a-z0-9-]*$/);
+  return new RegExp(`<section\\b(?=[^>]*\\sid="${id}")[^>]*>[\\s\\S]*?</section>`, 'g');
+};
+
+function existingSection(html, id, label) {
+  const matches = [...html.matchAll(sectionPattern(id))];
+  assert.equal(matches.length, 1, label + ': debe existir una sola sección ' + id);
+  return matches[0][0];
+}
+
+function promoteGallery(html, page) {
+  assert(['servicios', 'porteros-videoporteros'].includes(page.galleryAfter), page.path + ': destino de galería desconocido');
+  const gallery = existingSection(html, 'galeria', page.path);
+  const dialogs = [...html.matchAll(/<dialog\b(?=[^>]*\sid="gallery-lightbox")[^>]*>[\s\S]*?<\/dialog>/g)];
+  assert.equal(dialogs.length, 1, page.path + ': debe existir un solo visor de galería');
+  const dialog = dialogs[0][0];
+  const mark = node => node.replace(/^<[^>]+>/, opening => opening
+    .replace(/\sdata-work-after="[^"]*"/, '').slice(0, -1) + ` data-work-after="${page.galleryAfter}">`);
+  let promoted = mark(gallery);
+  if (page.galleryHeading) {
+    assert.match(promoted, /<h2\b[^>]*>[\s\S]*?<\/h2>/, page.path + ': falta título de galería');
+    promoted = promoted.replace(/(<h2\b[^>]*>)[\s\S]*?(<\/h2>)/, (_, start, end) => start + esc(page.galleryHeading) + end);
   }
+  html = html.replace(gallery, '').replace(dialog, '');
+  const target = existingSection(html, page.galleryAfter, page.path);
+  return html.replace(target, () => target + '\n' + promoted + '\n' + mark(dialog));
+}
+
+function replaceQuestions(html, page) {
+  const original = existingSection(html, 'preguntas', page.path);
+  let updated = original;
+  for (const change of page.faqReplacements) {
+    const matches = [...updated.matchAll(/<details\b[^>]*>[\s\S]*?<\/details>/g)]
+      .filter(match => match[0].includes(`<summary>${esc(change.replaces)}</summary>`));
+    assert.equal(matches.length, 1, page.path + ': pregunta de origen no encontrada una sola vez: ' + change.replaces);
+    const replacement = change.question
+      ? `<details><summary>${esc(change.question)}</summary><p>${esc(change.answer)}</p></details>`
+      : '';
+    if (change.question) assert(change.answer, page.path + ': respuesta vacía');
+    updated = updated.replace(matches[0][0], () => replacement);
+  }
+  return html.replace(original, () => updated);
+}
+
+function synchronizePageMetadata(html, page) {
+  return html.replace(/(<script\b[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (_, start, raw, end) => {
+    const data = JSON.parse(raw);
+    function visit(node) {
+      if (!node || typeof node !== 'object') return;
+      const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+      if (types.some(type => ['WebPage', 'CollectionPage'].includes(type))) {
+        if (page.title) node.name = page.title;
+        if (page.description) node.description = page.description;
+      }
+      if (types.includes('ImageGallery') && page.galleryHeading) node.name = page.galleryHeading;
+      Object.values(node).forEach(visit);
+    }
+    visit(data);
+    return start + JSON.stringify(data).replace(/</g, '\\u003c') + end;
+  });
+}
+
+export function applySearchPriorityPage(html, page) {
+  if (html.includes(`data-search-priority="${release}"`)) return html;
+  assert.match(html, /<main\b[^>]*>/, page.path + ': falta main');
+  if (page.title) {
+    assert.match(html, /<title>[^<]*<\/title>/, page.path + ': falta title');
+    html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(page.title)}</title>`)
+      .replace(/(<meta property="og:title" content=")[^"]*(")/, (_, start, end) => start + esc(page.title) + end);
+  }
+  if (page.description) {
+    assert.match(html, /<meta name="description" content="[^"]*"/, page.path + ': falta description');
+    html = html.replace(/(<meta name="description" content=")[^"]*(")/, (_, start, end) => start + esc(page.description) + end)
+      .replace(/(<meta property="og:description" content=")[^"]*(")/, (_, start, end) => start + esc(page.description) + end);
+  }
+  if (page.lead) {
+    const original = existingSection(html, page.section, page.path);
+    assert.match(original, /<p class="section-lead">[\s\S]*?<\/p>/, page.path + ': falta introducción de servicio');
+    const updated = original.replace(/(<p class="section-lead">)[\s\S]*?(<\/p>)/, (_, start, end) => start + page.lead + end);
+    html = html.replace(original, () => updated);
+  }
+  if (page.faqReplacements?.length) html = replaceQuestions(html, page);
+  if (page.galleryAfter) html = promoteGallery(html, page);
+  html = synchronizePageMetadata(html, page);
+  return html.replace(/<main\b[^>]*>/, opening => opening
+    .replace(/\sdata-search-priority="[^"]*"/, '').slice(0, -1) + ` data-search-priority="${release}">`);
+}
+
+export function applySearchPriorityPages(root) {
+  for (const page of searchPriorityPages) {
+    const file = join(root, page.path);
+    const html = readFileSync(file, 'utf8');
+    writeFileSync(file, applySearchPriorityPage(html, page));
+  }
+  console.log(`PÁGINAS PRIORITARIAS OK: ${searchPriorityPages.length} páginas existentes; metadatos coherentes y mejoras locales sin crear URLs.`);
 }

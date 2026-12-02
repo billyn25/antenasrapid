@@ -36,7 +36,13 @@ function children(html){
 const ranks={servicios:10,'problemas-tdt':20,comunidades:29,'porteros-videoporteros':30,'cobertura-movil':40,'soluciones-tecnicas':50,'servicio-local':60,experiencia:70,galeria:80,'gallery-lightbox':81,'contexto-municipal':90,'codigos-postales':91,'distritos-madrid':92,preguntas:100,contacto:110,zonas:120,'sintonizar-tdt':125,'pueblos-cercanos':130};
 function nodeRank(node,label){
  const classes=classOf(node),id=idOf(node);let rank;
- if(/^<style\b/.test(node))rank=5; // Keep all original styles in their original cascade order.
+ const workAfter=opening(node).match(/\bdata-work-after="([^"]+)"/)?.[1];
+ if(workAfter){
+  assert(['galeria','gallery-lightbox'].includes(id),label+': posición de trabajo fuera de su galería');
+  assert(['servicios','porteros-videoporteros'].includes(workAfter),label+': destino de galería desconocido');
+  rank=ranks[workAfter]+(id==='galeria'?0.5:0.6);
+ }
+ else if(/^<style\b/.test(node))rank=5; // Keep all original styles in their original cascade order.
  else if(classes.includes('breadcrumb'))rank=-10;
  else if(classes.includes('hero'))rank=0;
  else if(classes.includes('strip'))rank=1;

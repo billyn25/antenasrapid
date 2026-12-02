@@ -18,3 +18,23 @@ test('la agrupación conserva diagnóstico, formulario, foto y cobertura; retira
 test('un diagnóstico dentro de un bloque mal cerrado no se publica',()=>{
  assert.throws(()=>orderTownSections(fixture().replace('</details>',''),page));
 });
+
+test('el ordenador final respeta la galería destacada sin cambiar el orden de las galerías generales',()=>{
+ const gallery=marked=>`<section class="gallery-section" id="galeria"${marked?' data-work-after="porteros-videoporteros"':''}><h2>Trabajo documentado</h2><button class="gallery-open" data-src="/caso.webp"><img src="/caso-mini.webp" alt="Caso existente"></button><a href="#galeria">Ver caso</a></section><dialog class="gallery-lightbox" id="gallery-lightbox"${marked?' data-work-after="porteros-videoporteros"':''}><button type="button">Cerrar</button><img src="" alt=""></dialog>`;
+ for(const marked of [false,true]){
+  const before=fixture().replace(section('preguntas'),gallery(marked)+section('preguntas'));
+  const after=orderTownSections(before,page);assertTownOrder(after,page);
+  const at=id=>after.indexOf(`id="${id}"`);
+  assert(at('galeria')<at('gallery-lightbox'));
+  if(marked){
+   assert(at('porteros-videoporteros')<at('galeria'));
+   assert(at('gallery-lightbox')<at('cobertura-movil'));
+  }else{
+   assert(at('experiencia')<at('galeria'));
+   assert(at('gallery-lightbox')<at('codigos-postales'));
+  }
+  for(const id of ['galeria','gallery-lightbox'])assert.equal((after.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
+  for(const re of [/<img\b[^>]*>/g,/<form\b[\s\S]*?<\/form>/g])assert.deepEqual([...after.matchAll(re)].map(m=>m[0]).sort(),[...before.matchAll(re)].map(m=>m[0]).sort());
+  assert.equal(orderTownSections(after,page),after);
+ }
+});
