@@ -330,6 +330,23 @@
   ],
   "localPhotos": [
     {
+      "file": "antena-rover-previo-quintana-martin-galindez.webp",
+      "thumbnail": "antena-rover-previo-quintana-martin-galindez-mini.webp",
+      "title": "Instalación de antena Rover con previo de mástil en Quintana Martín Galíndez",
+      "alt": "Antena Rover TDT y amplificador de mástil en Quintana Martín Galíndez, Valle de Tobalina, Burgos",
+      "caption": "Instalación de una antena Rover y previo de mástil en Quintana Martín Galíndez, en el Valle de Tobalina. En viviendas de esta zona, las laderas pueden condicionar la recepción; conviene valorar la señal captada y las pérdidas de cable antes de elegir la amplificación.",
+      "width": 864,
+      "height": 1536,
+      "original": "1195D915-0916-443C-AE7D-158460358657.jpg",
+      "sha256": "f2001457d73767ad364ea0330150bdb27378f0dfe265bbf6aaf8e89921af8441",
+      "town": "Valle de Tobalina",
+      "locality": "Quintana Martín Galíndez",
+      "nearbyRadiusKm": 20,
+      "townPath": "/Antenas-Burgos/valle-de-tobalina.html",
+      "provincePath": "/Antenas-Burgos/",
+      "publishedOn": "2026-12-04"
+    },
+    {
       "file": "renovacion-antena-previo-fuente-ciudad-rodrigo.webp",
       "thumbnail": "renovacion-antena-previo-fuente-ciudad-rodrigo-mini.webp",
       "title": "Cambio de antena TDT, previo y fuente de alimentación en Ciudad Rodrigo",

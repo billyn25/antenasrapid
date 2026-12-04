@@ -103,7 +103,7 @@ export function renderWorkGallery({home=false,photos=work.photos,route='/',town=
 }
 
 const serviceExamples = {
-  tdt: [['antena-mastil-puebla-de-sanabria.webp', 'Cambio de antena y mástil en Puebla de Sanabria'],['renovacion-antena-previo-fuente-ciudad-rodrigo.webp','Renovación de TDT en Ciudad Rodrigo']],
+  tdt: [['antena-mastil-puebla-de-sanabria.webp', 'Cambio de antena y mástil en Puebla de Sanabria'],['renovacion-antena-previo-fuente-ciudad-rodrigo.webp','Renovación de TDT en Ciudad Rodrigo'],['antena-rover-previo-quintana-martin-galindez.webp','Instalación de antena en Quintana Martín Galíndez']],
   porteros: [
     ['reparacion-grupo-fonico-tegui-375091-elciego.webp', 'Grupo fónico Tegui en Elciego'],
     ['reparacion-grupo-fonico-tegui-logrono.webp', 'Reparación de portero en Logroño']
@@ -210,7 +210,7 @@ export function applyLocalWork(root='dist') {
       : photo.examplePath === target.route);
     const featuredCase = ['/Antenas-Madrid/san-fernando-de-henares.html', '/Antenas-Madrid/valdilecha.html', '/Antenas-Madrid/loeches.html', '/Antenas-Madrid/alcala-de-henares.html', '/Antenas-Madrid/colmenar-de-oreja.html', '/Antenas-Madrid/aranjuez.html', '/Antenas-Madrid/alcobendas.html', '/Antenas-Madrid/colmenarejo.html', '/Antenas-Madrid/torrejon-de-ardoz.html'].includes(target.route);
     const otherPhotos = featuredCase ? photos.slice(townPhotos.length) : [];
-    const gallery=renderWorkGallery({photos:target.pendingPhoto ? [target.pendingPhoto] : featuredCase ? townPhotos : photos,route:target.route,town:target.town,regional,otherPhotos,pending: Boolean(target.pendingPhoto),townLinks:target.coverage,portraitCase:['/Antenas-Palencia/santibanez-de-la-pena.html','/Antenas-Burgos/cubillo-del-campo.html','/Antenas-Madrid/torrejon-de-ardoz.html','/Antenas-Palencia/pina-de-campos.html','/Antenas-Salamanca/ciudad-rodrigo.html'].includes(target.route)}).replace(/<script type="application\/ld\+json" id="real-work-schema">([\s\S]*?)<\/script>/,(_,json)=>{html=html.replace('</head>',`<script type="application/ld+json" id="real-work-schema">${json}</script></head>`);return '';});
+    const gallery=renderWorkGallery({photos:target.pendingPhoto ? [target.pendingPhoto] : featuredCase ? townPhotos : photos,route:target.route,town:target.town,regional,otherPhotos,pending: Boolean(target.pendingPhoto),townLinks:target.coverage,portraitCase:['/Antenas-Palencia/santibanez-de-la-pena.html','/Antenas-Burgos/cubillo-del-campo.html','/Antenas-Madrid/torrejon-de-ardoz.html','/Antenas-Palencia/pina-de-campos.html','/Antenas-Salamanca/ciudad-rodrigo.html','/Antenas-Burgos/valle-de-tobalina.html'].includes(target.route)}).replace(/<script type="application\/ld\+json" id="real-work-schema">([\s\S]*?)<\/script>/,(_,json)=>{html=html.replace('</head>',`<script type="application/ld+json" id="real-work-schema">${json}</script></head>`);return '';});
     const marker=html.match(/<section\b[^>]*id="preguntas"[^>]*>/)?.[0];
     if(!marker)throw new Error(target.path+': falta el punto de inserción');
     html=html.replace(marker,gallery+marker).replace('</head>',galleryStyle+'</head>').replace('</body>',galleryScript+'</body>');
