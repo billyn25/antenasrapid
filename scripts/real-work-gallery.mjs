@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
+import {municipality,distanceKm} from './municipal-context.mjs';
 import {renderWorkDate} from './work-publication.mjs';
 
 export const work = JSON.parse(fs.readFileSync(new URL('../content/trabajos-reales.json', import.meta.url), 'utf8'));
@@ -28,10 +29,20 @@ const nearbyWorkExamples = [
   },
 ];
 
+export function geographicWorkExamples(manifest,photo,radius=20){
+  const origin=manifest.find(p=>p.path===photo.townPath);
+  if(!origin)throw new Error('Trabajo sin municipio de origen: '+photo.townPath);
+  const coord=municipality(origin);
+  return manifest.filter(p=>p.path!==origin.path).map(p=>({p,km:distanceKm(coord,municipality(p))}))
+    .filter(({km})=>km<=radius).sort((a,b)=>a.km-b.km)
+    .map(({p,km})=>({source:p.path,photo:photo.file,title:photo.title,summary:photo.caption,km}));
+}
+
 function addNearbyWorkCases(root, manifest, localTowns) {
   const routes = new Set(manifest.map(page => page.path));
   const ownWork = new Set(localTowns.map(page => page.path));
-  for (const example of nearbyWorkExamples) {
+  const dynamic=localPhotos.filter(p=>p.nearbyRadiusKm).flatMap(p=>geographicWorkExamples(manifest,p,p.nearbyRadiusKm));
+  for (const example of [...nearbyWorkExamples,...dynamic]) {
     const photo = localPhotos.find(item => item.file === example.photo);
     if (!routes.has(example.source) || !ownWork.has(photo?.townPath)) {
       throw new Error('Referencia a trabajo cercano no válida: ' + example.source);
@@ -39,8 +50,9 @@ function addNearbyWorkCases(root, manifest, localTowns) {
     const file = path.join(root, example.source.slice(1));
     const html = fs.readFileSync(file, 'utf8');
     const marker = html.match(/<section\b[^>]*id="preguntas"[^>]*>/)?.[0];
-    if (!marker || html.includes('id="galeria"')) throw new Error('No se puede insertar el caso cercano en ' + example.source);
-    const gallery = `<section class="gallery-section" id="galeria" data-real-work="20261106" data-nearby-work="1"><div class="wrap"><div class="gallery-head"><div><p>Trabajo real en un municipio cercano</p><h2>${esc(example.title)}</h2></div></div><div class="gallery-grid" style="grid-template-columns:minmax(0,500px)"><figure><a href="${esc(photo.townPath)}#galeria" aria-label="Ver el trabajo original en ${esc(photo.town)}"><img src="${asset(photo.thumbnail)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" style="height:auto;max-height:480px;object-fit:contain"></a><figcaption>${renderWorkDate(photo)}<p>${esc(example.summary)}</p><a href="${esc(photo.townPath)}#galeria">Ver el trabajo en ${esc(photo.town)}</a></figcaption></figure></div></div></section>`;
+    if (!marker) throw new Error('No se puede insertar el caso cercano en ' + example.source);
+    if(html.includes('id="galeria"')) {if(example.km!==undefined)continue; throw new Error('Galería anterior en '+example.source);}
+    const gallery = `<section class="gallery-section" id="galeria" data-real-work="20261106" data-nearby-work="1"><div class="wrap"><div class="gallery-head"><div><p>Trabajo real en un municipio cercano${example.km!==undefined?' · '+Math.round(example.km)+' km aprox. en línea recta':''}</p><h2>${esc(example.title)}</h2></div></div><div class="gallery-grid" style="grid-template-columns:minmax(0,500px)"><figure><a href="${esc(photo.townPath)}#galeria" aria-label="Ver el trabajo original en ${esc(photo.town)}"><img src="${asset(photo.thumbnail)}" alt="${esc(photo.alt)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" style="height:auto;max-height:480px;object-fit:contain"></a><figcaption>${renderWorkDate(photo)}<p>${esc(example.summary)}</p><a href="${esc(photo.townPath)}#galeria">Ver el trabajo en ${esc(photo.town)}</a></figcaption></figure></div></div></section>`;
     fs.writeFileSync(file, html.replace(marker, () => gallery + marker).replace('</head>', galleryStyle + '</head>'));
   }
 }
@@ -91,7 +103,7 @@ export function renderWorkGallery({home=false,photos=work.photos,route='/',town=
 }
 
 const serviceExamples = {
-  tdt: [['antena-mastil-puebla-de-sanabria.webp', 'Cambio de antena y mástil en Puebla de Sanabria']],
+  tdt: [['antena-mastil-puebla-de-sanabria.webp', 'Cambio de antena y mástil en Puebla de Sanabria'],['renovacion-antena-previo-fuente-ciudad-rodrigo.webp','Renovación de TDT en Ciudad Rodrigo']],
   porteros: [
     ['reparacion-grupo-fonico-tegui-375091-elciego.webp', 'Grupo fónico Tegui en Elciego'],
     ['reparacion-grupo-fonico-tegui-logrono.webp', 'Reparación de portero en Logroño']
@@ -198,7 +210,7 @@ export function applyLocalWork(root='dist') {
       : photo.examplePath === target.route);
     const featuredCase = ['/Antenas-Madrid/san-fernando-de-henares.html', '/Antenas-Madrid/valdilecha.html', '/Antenas-Madrid/loeches.html', '/Antenas-Madrid/alcala-de-henares.html', '/Antenas-Madrid/colmenar-de-oreja.html', '/Antenas-Madrid/aranjuez.html', '/Antenas-Madrid/alcobendas.html', '/Antenas-Madrid/colmenarejo.html', '/Antenas-Madrid/torrejon-de-ardoz.html'].includes(target.route);
     const otherPhotos = featuredCase ? photos.slice(townPhotos.length) : [];
-    const gallery=renderWorkGallery({photos:target.pendingPhoto ? [target.pendingPhoto] : featuredCase ? townPhotos : photos,route:target.route,town:target.town,regional,otherPhotos,pending: Boolean(target.pendingPhoto),townLinks:target.coverage,portraitCase:['/Antenas-Palencia/santibanez-de-la-pena.html','/Antenas-Burgos/cubillo-del-campo.html','/Antenas-Madrid/torrejon-de-ardoz.html','/Antenas-Palencia/pina-de-campos.html'].includes(target.route)}).replace(/<script type="application\/ld\+json" id="real-work-schema">([\s\S]*?)<\/script>/,(_,json)=>{html=html.replace('</head>',`<script type="application/ld+json" id="real-work-schema">${json}</script></head>`);return '';});
+    const gallery=renderWorkGallery({photos:target.pendingPhoto ? [target.pendingPhoto] : featuredCase ? townPhotos : photos,route:target.route,town:target.town,regional,otherPhotos,pending: Boolean(target.pendingPhoto),townLinks:target.coverage,portraitCase:['/Antenas-Palencia/santibanez-de-la-pena.html','/Antenas-Burgos/cubillo-del-campo.html','/Antenas-Madrid/torrejon-de-ardoz.html','/Antenas-Palencia/pina-de-campos.html','/Antenas-Salamanca/ciudad-rodrigo.html'].includes(target.route)}).replace(/<script type="application\/ld\+json" id="real-work-schema">([\s\S]*?)<\/script>/,(_,json)=>{html=html.replace('</head>',`<script type="application/ld+json" id="real-work-schema">${json}</script></head>`);return '';});
     const marker=html.match(/<section\b[^>]*id="preguntas"[^>]*>/)?.[0];
     if(!marker)throw new Error(target.path+': falta el punto de inserción');
     html=html.replace(marker,gallery+marker).replace('</head>',galleryStyle+'</head>').replace('</body>',galleryScript+'</body>');

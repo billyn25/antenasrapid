@@ -330,6 +330,22 @@
   ],
   "localPhotos": [
     {
+      "file": "renovacion-antena-previo-fuente-ciudad-rodrigo.webp",
+      "thumbnail": "renovacion-antena-previo-fuente-ciudad-rodrigo-mini.webp",
+      "title": "Cambio de antena TDT, previo y fuente de alimentación en Ciudad Rodrigo",
+      "alt": "Antena de televisión y amplificador de mástil instalados sobre una cubierta en Ciudad Rodrigo, Salamanca",
+      "caption": "Renovación de una instalación de TDT en Ciudad Rodrigo: sustituimos la antena, el previo de mástil y la fuente de alimentación. Si faltan canales o la imagen se pixela, conviene comprobar los tres componentes y la calidad de señal antes de resintonizar.",
+      "width": 864,
+      "height": 1536,
+      "original": "CF36E378-20A1-4AAD-BC69-CDC726115A06.jpg",
+      "sha256": "5a38f170b9538dcc85f2b612cc8497b89165a9a7ad3eb098fed3d8c91230a3a9",
+      "town": "Ciudad Rodrigo",
+      "nearbyRadiusKm": 20,
+      "townPath": "/Antenas-Salamanca/ciudad-rodrigo.html",
+      "provincePath": "/Antenas-Salamanca/",
+      "publishedOn": "2026-12-04"
+    },
+    {
       "file": "antena-ellipse-santibanez-de-la-pena-2026-11-17.webp",
       "thumbnail": "antena-ellipse-santibanez-de-la-pena-2026-11-17-mini.webp",
       "title": "Antena Ellipse con previo de mástil en Santibáñez de la Peña",
