@@ -4,10 +4,37 @@
   const allowedHosts = new Set(['www.antenasrapid.com','antenasrapid.com']);
   if (!config || !allowedHosts.has(location.hostname) || location.protocol !== 'https:') return;
   const prefKey='rapid-analytics-choice-v1', visitKey='rapid-analytics-visit-v1';
+  const preferenceCookie='rapid_privacy_choice_v1', preferenceLifetime=180*86400000;
   const banner=document.querySelector('[data-rapid-consent]');
-  let preference=null, pageRecorded=false, memoryVisit=null;
-  const readPreference=()=>{try{const p=JSON.parse(localStorage.getItem(prefKey));return p && (p.choice==='allow'||p.choice==='deny') && Date.now()-p.at<180*86400000 ? p.choice:null;}catch{return null;}};
-  preference=readPreference();
+  let preference=null, preferenceRecord=null, persisted=false, pageRecorded=false, memoryVisit=null;
+  const validRecord=p=>p && (p.choice==='allow'||p.choice==='deny') && Number.isFinite(p.at) &&
+    p.at<=Date.now()+60000 && Date.now()-p.at<preferenceLifetime ? p:null;
+  const readLocal=()=>{try{return validRecord(JSON.parse(localStorage.getItem(prefKey)));}catch{return null;}};
+  const readCookie=()=>{try{const row=String(document.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(preferenceCookie+'='));
+    return row?validRecord(JSON.parse(decodeURIComponent(row.slice(preferenceCookie.length+1)))):null;}catch{return null;}};
+  const newest=(a,b)=>!a?b:!b?a:a.at===b.at?(a.choice==='deny'?a:b):a.at>b.at?a:b;
+  const readPreference=()=>newest(readLocal(),readCookie());
+  const remember=p=>{
+    if(!validRecord(p))return;
+    try{localStorage.setItem(prefKey,JSON.stringify(p));}catch{}
+    // Essential preference only; no visit ID or analytics payload. Keep the original expiry.
+    const seconds=Math.max(0,Math.floor((preferenceLifetime-(Date.now()-p.at))/1000));
+    try{document.cookie=preferenceCookie+'='+encodeURIComponent(JSON.stringify(p))+'; Max-Age='+seconds+'; Path=/; Domain=antenasrapid.com; SameSite=Lax; Secure';}catch{}
+    const actual=readPreference();persisted=actual?.choice===p.choice&&actual?.at===p.at;
+  };
+  const clearVisit=()=>{memoryVisit=null;pageRecorded=false;try{sessionStorage.removeItem(visitKey);}catch{}};
+  const refreshPreference=()=>{
+    const fromStorage=readPreference();
+    const saved=fromStorage?newest(fromStorage,validRecord(preferenceRecord)):persisted?null:validRecord(preferenceRecord), before=preference;
+    if(fromStorage)persisted=true;
+    preferenceRecord=saved;preference=saved?.choice||null;
+    if(preference!=='allow'&&before==='allow')clearVisit();
+    if(banner&&before!==preference)banner.hidden=preference!==null;
+    return preference;
+  };
+  preferenceRecord=readPreference();persisted=!!preferenceRecord;preference=preferenceRecord?.choice||null;
+  // Existing explicit accept/reject choices survive the update; do not renew their lifetime.
+  if(preferenceRecord&&!readCookie())remember(preferenceRecord);
   const canonicalPath=()=>{
     try{ const u=new URL(document.querySelector('link[rel="canonical"]').href);return allowedHosts.has(u.hostname) ? u.pathname:null; }catch{return null;}
   };
@@ -35,14 +62,14 @@
     body:JSON.stringify({p}),keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'
   }).then(r=>r.ok?r.json():false).then(x=>x===true).catch(()=>false);
   const track=kind=>{
-    if(preference!=='allow'||!canonicalPath()||typeof crypto.randomUUID!=='function')return Promise.resolve(false);
+    if(refreshPreference()!=='allow'||!canonicalPath()||typeof crypto.randomUUID!=='function')return Promise.resolve(false);
     const visitId=visit();if(!visitId)return Promise.resolve(false);
     return rpc('rapid_record_event',{event_id:crypto.randomUUID(),visit_id:visitId,kind,path:canonicalPath(),source:source()});
   };
   const recordPage=()=>{if(!pageRecorded&&preference==='allow'){pageRecorded=true;void track('page_view');}};
   const choose=choice=>{
-    preference=choice;try{localStorage.setItem(prefKey,JSON.stringify({choice,at:Date.now()}));}catch{}
-    if(choice==='deny'){memoryVisit=null;pageRecorded=false;try{sessionStorage.removeItem(visitKey);}catch{}}
+    preference=choice;preferenceRecord={choice,at:Date.now()};remember(preferenceRecord);
+    if(choice==='deny')clearVisit();
     if(banner)banner.hidden=true;
     if(choice==='allow')recordPage();
   };
@@ -53,8 +80,9 @@
   }
   for(const el of document.querySelectorAll('[data-rapid-settings]'))el.addEventListener('click',()=>{if(banner){banner.hidden=false;banner.querySelector('[data-rapid-reject]')?.focus();}});
   recordPage();
+  window.addEventListener?.('storage',event=>{if(event.key===prefKey||event.key===null){refreshPreference();recordPage();}});
   document.addEventListener('click',ev=>{
-    if(preference!=='allow'||!ev.isTrusted)return;
+    if(refreshPreference()!=='allow'||!ev.isTrusted)return;
     const a=ev.target.closest?.('a[href]');if(!a)return;
     const href=a.getAttribute('href')||'';
     if(href.startsWith('tel:')){void track('phone');return;}

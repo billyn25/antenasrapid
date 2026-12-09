@@ -134,7 +134,7 @@ fs.writeFileSync(path.join(root, 'cookies.html'), page({
 <h2>Situación actual</h2>
 <p>Antenas Rapid no usa publicidad personalizada ni perfiles. Las estadísticas de visitas y clics solo se activan cuando aceptas expresamente; si las rechazas, la web y los formularios funcionan normalmente.</p>
 <h2>Almacenamiento técnico del aviso</h2>
-<p>Guardamos tu decisión de aceptar o rechazar las estadísticas en el navegador durante 180 días (clave <code>rapid-analytics-choice-v1</code>). Solo si aceptas, se crea un identificador aleatorio en el almacenamiento de sesión (clave <code>rapid-analytics-visit-v1</code>), que se renueva tras 30 minutos de inactividad. Sirve para contar visitas, no para identificar a personas. Los eventos se eliminan a los 90 días.</p>
+<p>Guardamos tu decisión de aceptar o rechazar las estadísticas durante 180 días, en el almacenamiento local (clave <code>rapid-analytics-choice-v1</code>) y en la cookie técnica de preferencias <code>rapid_privacy_choice_v1</code>. Solo recuerdan tu elección, sin identificar visitas ni guardar datos del formulario. Solo si aceptas, se crea un identificador aleatorio en el almacenamiento de sesión (clave <code>rapid-analytics-visit-v1</code>), que se renueva tras 30 minutos de inactividad. Sirve para contar visitas, no para identificar a personas. Los eventos se eliminan a los 90 días.</p>
 <h2>Servicios externos</h2>
 <p>La web contiene enlaces a servicios externos, como WhatsApp. Las cookies o tecnologías que esos proveedores utilicen cuando accedes a sus plataformas dependen de sus propias políticas.</p>
 <h2>Gestión desde el navegador</h2>

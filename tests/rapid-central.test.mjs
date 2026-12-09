@@ -8,15 +8,17 @@ const tracker=fs.readFileSync('src/rapid-central/tracker.js','utf8');
 const panel=fs.readFileSync('src/rapid-central/panel.js','utf8');
 function storage(initial={}){const m=new Map(Object.entries(initial));return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),has:k=>m.has(k)};}
 function node(tag='div'){return {tag,hidden:false,disabled:false,textContent:'',value:'',dataset:{},children:[],handlers:{},classList:{toggle(){}},append(...xs){this.children.push(...xs)},replaceChildren(){this.children=[];this.textContent=''},addEventListener(k,h){this.handlers[k]=h},setAttribute(){},querySelectorAll(){return this.children.filter(x=>x.tag==='button')},focus(){},click(){this.handlers.click?.({preventDefault(){}})}};}
-function trackerFixture(choice=null) {
+function trackerFixture(choice=null, options={}) {
  const accept=node('button'),reject=node('button'),settings=node('button'),banner=node(),events=[],handlers={};
  banner.querySelector=s=>s.includes('accept')?accept:reject;
- const localStorage=storage(choice?{'rapid-analytics-choice-v1':JSON.stringify({choice,at:Date.now()})}:{});
- const sessionStorage=storage(),location={hostname:'www.antenasrapid.com',protocol:'https:',href:'https://www.antenasrapid.com/antenas-madrid/alcala-de-henares?private=secret'};
+ const localStorage=options.localStorage||storage(choice?{'rapid-analytics-choice-v1':JSON.stringify({choice,at:Date.now()})}:{});
+ const sessionStorage=options.sessionStorage||storage(),hostname=options.hostname||'www.antenasrapid.com',location={hostname,protocol:'https:',href:'https://'+hostname+'/antenas-madrid/alcala-de-henares?private=secret'};
  const document={referrer:'https://unknown.person.example/page?x=private',querySelector:s=>s.includes('canonical')?{href:'https://www.antenasrapid.com/antenas-madrid/alcala-de-henares'}:banner,querySelectorAll:()=>[settings],addEventListener:(k,h)=>handlers[k]=h};
- const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'}};const fetch=(url,opts)=>{events.push({url,opts,p:JSON.parse(opts.body).p});return Promise.resolve({ok:true,json:()=>Promise.resolve(true)});};
+ const cookieJar=options.cookieJar||{value:''};
+ Object.defineProperty(document,'cookie',{get:()=>cookieJar.value,set:s=>{cookieJar.value=s.split(';')[0];}});
+ const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},addEventListener:(k,h)=>handlers[k]=h};const fetch=(url,opts)=>{events.push({url,opts,p:JSON.parse(opts.body).p});return Promise.resolve({ok:true,json:()=>Promise.resolve(true)});};
  vm.runInNewContext(tracker,{window,location,document,localStorage,sessionStorage,crypto:{randomUUID},fetch,URL});
- return {window,accept,reject,settings,banner,events,handlers,sessionStorage};
+ return {window,accept,reject,settings,banner,events,handlers,sessionStorage,localStorage,cookieJar};
 }
 test('no almacena sesión ni envía eventos sin aceptación; rechazo mantiene funcionamiento',()=>{
  const f=trackerFixture();assert.equal(f.events.length,0);assert.equal(f.sessionStorage.has('rapid-analytics-visit-v1'),false);
@@ -81,4 +83,35 @@ test('el periodo personalizado pide el intervalo seleccionado, sin persistir cre
 test('vaciar el campo de fecha no lanza excepción ni envía consulta',async()=>{
  const f=await panelFixture();const count=f.requests.length;f.get('end-date').value='';f.get('end-date').handlers.change();
  await new Promise(resolve=>setImmediate(resolve));assert.equal(f.requests.length,count);assert.ok(f.get('load-status').textContent.includes('intervalo válido'));
+});
+
+test('aceptar y rechazar se recuerdan al recargar y navegar sin nuevos avisos',()=>{
+ for(const choice of ['allow','deny']){
+  const first=trackerFixture();assert.equal(first.banner.hidden,false);(choice==='allow'?first.accept:first.reject).click();assert.equal(first.banner.hidden,true);
+  const existing={localStorage:first.localStorage,cookieJar:first.cookieJar,sessionStorage:first.sessionStorage};
+  for(const hostname of ['www.antenasrapid.com','antenasrapid.com','www.antenasrapid.com']){
+   const fresh=trackerFixture(null,{...existing,hostname});assert.equal(fresh.banner.hidden,true);assert.equal(fresh.events.length,choice==='allow'?1:0);
+  }
+ }
+});
+test('la cookie técnica conserva ambas elecciones incluso si localStorage está bloqueado',()=>{
+ const blocked={getItem(){throw Error('blocked')},setItem(){throw Error('blocked')},removeItem(){throw Error('blocked')}};
+ for(const choice of ['allow','deny']){
+  const first=trackerFixture(null,{localStorage:blocked});(choice==='allow'?first.accept:first.reject).click();
+  assert.match(first.cookieJar.value,/^rapid_privacy_choice_v1=/);
+  const parsed=JSON.parse(decodeURIComponent(first.cookieJar.value.split('=')[1]));
+  assert.deepEqual(Object.keys(parsed).sort(),['at','choice']);assert.equal(parsed.choice,choice);
+  const fresh=trackerFixture(null,{localStorage:blocked,cookieJar:first.cookieJar,hostname:'antenasrapid.com'});
+  assert.equal(fresh.banner.hidden,true);assert.equal(fresh.events.length,choice==='allow'?1:0);
+ }
+});
+test('la antigua elección informativa no activa medición; vencimiento devuelve una única elección',()=>{
+ const old=storage({'antenasrapid-cookie-info-v1':'hidden','rapid-analytics-choice-v1':JSON.stringify({choice:'allow',at:Date.now()-181*86400000})});
+ const f=trackerFixture(null,{localStorage:old});assert.equal(f.banner.hidden,false);assert.equal(f.events.length,0);
+});
+test('revocar en otra pestaña interrumpe medición sin pedir consentimiento otra vez',()=>{
+ const first=trackerFixture('allow'), second=trackerFixture(null,{localStorage:first.localStorage,cookieJar:first.cookieJar});
+ second.reject.click();first.handlers.storage({key:'rapid-analytics-choice-v1'});
+ const count=first.events.length;first.handlers.click({isTrusted:true,target:{closest:()=>({getAttribute:()=> 'tel:000000000'})}});
+ assert.equal(first.events.length,count);assert.equal(first.banner.hidden,true);assert.equal(first.sessionStorage.has('rapid-analytics-visit-v1'),false);
 });

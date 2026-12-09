@@ -3,3 +3,8 @@
 .rapid-privacy-link{max-width:1240px;margin:0 auto;padding:9px 20px;text-align:center}
 .rapid-privacy-link button,[data-rapid-settings]{font:inherit;font-size:12px;color:inherit;background:transparent;border:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 @media(max-width:540px){.rapid-consent .cookie-notice-actions{display:flex;flex-wrap:wrap;justify-content:flex-start}.rapid-consent .cookie-notice-actions button{flex:1}.rapid-consent .cookie-notice-actions a{width:100%;font-size:12px}}
+
+.rapid-consent{gap:12px;padding:14px 18px}
+.rapid-consent .cookie-notice-copy p{margin:3px 0 0}
+.rapid-consent .cookie-notice-actions{gap:8px}
+@media(max-width:540px){.rapid-consent{padding:13px;gap:9px}.rapid-consent .cookie-notice-actions button{min-height:38px}}

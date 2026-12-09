@@ -3,9 +3,9 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 const root=path.resolve('dist'), src=path.resolve('src/rapid-central');
 const dashboard=path.join(root,'central-avisos');
-const banner='<aside class="cookie-notice rapid-consent" data-rapid-consent hidden aria-label="Preferencias de privacidad"><div class="cookie-notice-copy"><strong>Estadísticas opcionales</strong><p>Con tu permiso, medimos visitas y clics de contacto para mejorar Antenas Rapid. Sin publicidad ni perfiles. Puedes seguir usando la web aunque rechaces.</p></div><div class="cookie-notice-actions"><a href="/cookies.html">Más información</a><button type="button" data-rapid-reject>Rechazar</button><button type="button" data-rapid-accept>Aceptar</button></div></aside>';
+const banner='<aside class="cookie-notice rapid-consent" data-rapid-consent hidden aria-label="Preferencias de privacidad"><div class="cookie-notice-copy"><strong>Cookies y privacidad</strong><p>Solo con tu permiso medimos visitas y clics de contacto, sin publicidad ni perfiles.</p></div><div class="cookie-notice-actions"><a href="/cookies.html">Política de cookies</a><button type="button" data-rapid-reject>Rechazar</button><button type="button" data-rapid-accept>Aceptar</button></div></aside>';
 const settings='<div class="rapid-privacy-link"><button type="button" data-rapid-settings>Preferencias de privacidad</button></div>';
-const assets='<link rel="stylesheet" href="/assets/rapid-central-public.css?v=20261209"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/assets/rapid-central-tracker.js?v=20261209"></script>';
+const assets='<link rel="stylesheet" href="/assets/rapid-central-public.css?v=20261209-consent2"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/assets/rapid-central-tracker.js?v=20261209-consent2"></script>';
 const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
 let pages=0,forms=0;
 for(const file of walk(root).filter(f=>f.endsWith('.html')&&!f.startsWith(dashboard+path.sep)&&path.basename(f)!=='404.html')){
