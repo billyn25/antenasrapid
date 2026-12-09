@@ -1,6 +1,6 @@
 # Producción Antenas Rapid: genera, prepara y audita el paquete indexable antes de publicar.
 [build]
-  command = "npm run build:production"
+  command = "npm run build:production && node scripts/rapid-central.mjs"
   publish = "dist"
 [build.environment]
   NODE_VERSION = "22"

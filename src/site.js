@@ -166,7 +166,9 @@
         });
       }
 
+      let navigating = false;
       contactForm.addEventListener('submit', event => {
+        if (navigating) { event.preventDefault(); return; }
         event.preventDefault();
         validateLocality();
         validatePhone();
@@ -212,7 +214,18 @@
         ];
         destination.searchParams.set('text', lines.join('\n'));
         setStatus('Abriendo WhatsApp con tu consulta preparada…');
-        window.location.assign(destination.href);
+        // Preserve the original WhatsApp path even when the optional enquiry archive is unavailable.
+        const capture=window.RapidCentral?.submitLead;
+        if (!capture) { window.location.assign(destination.href); return; }
+        navigating=true;
+        let recording;
+        try {
+          recording=capture({province:province.value,locality:locality.value.trim(),phone:phone?.value.trim()||'',service:service.value,
+            details,channels:affectedChannels,timing:receptionTiming||'',issue:issue||'',scope:scope||''});
+        } catch { recording=false; }
+        Promise.race([Promise.resolve(recording).catch(()=>false),new Promise(resolve=>setTimeout(resolve,600))])
+          .finally(()=>{navigating=false;window.location.assign(destination.href);});
+
       });
       validateLocality();
       updateReceptionFields();

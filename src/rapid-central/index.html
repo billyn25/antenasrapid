@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bgfeovsljmuckkxbvugu.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Central de avisos y estadísticas · Antenas Rapid</title>
+<link rel="stylesheet" href="/central-avisos/panel.css?v=20261209"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/panel.js?v=20261209"></script></head>
+<body><header class="top"><div class="top-inner"><a href="/"><span class="brand">ANTENAS <b>RAPID</b></span><span class="brand-note">Área privada</span></a><button type="button" id="logout" hidden>Cerrar sesión</button></div></header>
+<main class="wrap">
+ <section id="login" class="login card"><span class="eyebrow">Solo acceso autorizado</span><h1>Central de avisos y estadísticas</h1><p>Consulta los avisos, las visitas y los contactos de Antenas Rapid. Tus datos están protegidos.</p><form id="login-form"><label for="email">Correo electrónico</label><input type="email" id="email" autocomplete="username" required><label for="password">Contraseña</label><div class="password"><input type="password" id="password" autocomplete="current-password" required><button type="button" id="toggle-password">Mostrar</button></div><button type="submit" class="primary">Iniciar sesión</button><p id="login-status" class="status" role="status"></p></form><p class="fine">Usa tu cuenta autorizada de Supabase. La sesión de esta central es independiente de Parte Digital.</p></section>
+ <section id="panel" hidden>
+  <div class="heading"><div><span class="eyebrow">Central privada</span><h1>Avisos y estadísticas</h1><p>Qué funciona, qué se consulta y desde dónde llegan los clientes.</p></div><div class="heading-actions"><button type="button" id="refresh" class="secondary">Actualizar</button><button type="button" id="report-button" class="secondary">Informe PDF</button></div></div>
+  <div class="filter card"><label for="end-date">Hasta el día</label><input id="end-date" type="date"><label for="period">Periodo</label><select id="period"><option value="1">Día</option><option value="7" selected>7 días</option><option value="30">30 días</option><option value="custom">Personalizado</option></select><label for="start-date" id="start-label" hidden>Desde</label><input id="start-date" type="date" hidden><span id="capture" class="capture"></span></div>
+  <p id="load-status" class="status" role="status" aria-live="polite"></p>
+  <p class="section-note">Estadísticas de usuarios que han dado permiso. Las consultas guardadas se cuentan aparte. Los clics no acreditan llamadas realizadas ni mensajes enviados.</p>
+  <div id="metrics" class="metrics" aria-label="Totales y comparación con periodo anterior"></div>
+  <section class="card section"><div class="section-head"><h2>Carpetas por día</h2><span>Selecciona un día para ver sus avisos.</span></div><div id="daily" class="daily"></div></section>
+  <section id="leads-section" class="card section"><div class="section-head"><h2 id="leads-title">Avisos del día</h2><span>Consulta preparada para WhatsApp, no envío confirmado.</span></div><div id="leads"></div><button type="button" id="more-leads" class="secondary" hidden>Ver avisos anteriores</button></section>
+  <div class="grid">
+   <section class="card section"><h2>Páginas más vistas</h2><div id="pages"></div></section>
+   <section class="card section"><h2>Páginas de entrada</h2><p class="fine">Primera vista registrada de cada sesión en el intervalo.</p><div id="entries"></div></section>
+   <section class="card section"><h2>Procedencia de las visitas</h2><div id="sources"></div><p class="fine">Otros agrupa orígenes que no se identifican por privacidad.</p></section>
+   <section class="card section"><h2>Localidades</h2><div class="table-scroll" id="localities"></div></section>
+  </div>
+  <p class="fine">Zona horaria: España peninsular. Retención: 90 días. Las comparaciones solo incluyen datos disponibles durante ese periodo.</p>
+ </section>
+</main><footer>Antenas Rapid · Panel de uso interno</footer>
+<section id="report-preview" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
+<div class="report-toolbar"><button type="button" id="close-report" class="secondary">Cerrar</button><button type="button" id="print-report" class="primary">Guardar como PDF</button><span>Selecciona «Guardar como PDF» en el diálogo de impresión.</span></div>
+<div id="report-content" class="report-paper"></div></section></body></html>

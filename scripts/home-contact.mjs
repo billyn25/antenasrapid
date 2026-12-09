@@ -38,7 +38,7 @@ export function renderHomeContact(provinces, services, esc, { provincePath = '',
 <div class="whatsapp-field whatsapp-field-wide"><label for="contact-message">Cuéntanos qué ocurre <span>(opcional)</span></label><textarea id="contact-message" name="message" maxlength="800" rows="4" placeholder="Qué falla, desde cuándo o qué instalación necesitas"></textarea></div>
 </div>
 <p class="whatsapp-status" data-contact-status role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="whatsapp-note" id="contact-privacy-note">Al continuar, podremos guardar tu consulta y teléfono para organizar el aviso. Se abrirá WhatsApp y podrás revisar el mensaje antes de enviarlo. <a href="/privacidad.html">Privacidad y protección de datos</a>.</p>
 <button class="btn wa whatsapp-submit" type="submit">${whatsappIcon}<span>Continuar en WhatsApp</span></button>
-<p class="whatsapp-note" id="contact-privacy-note">Se abrirá WhatsApp con tu consulta preparada. Podrás revisarla antes de enviarla. <a href="/privacidad.html">Privacidad y protección de datos</a>.</p>
 </form></div></section>`;
 }

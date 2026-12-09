@@ -108,39 +108,39 @@ fs.writeFileSync(path.join(root, 'privacidad.html'), page({
   <div><dt>WhatsApp</dt><dd><a href="https://wa.me/${whatsapp}">Abrir conversación</a></dd></div>
 </dl>
 <h2>Qué datos podemos tratar</h2>
-<p>Los formularios de consulta preparan en tu navegador un mensaje con la provincia, localidad, teléfono de contacto, servicio y detalles que indiques. Al continuar se abre WhatsApp, donde puedes revisar el mensaje y decidir si lo envías. La web no recibe ni guarda los campos del formulario.</p><p>Si llamas, escribes por correo electrónico o envías un mensaje por WhatsApp, podremos tratar los datos que facilites voluntariamente para entender y atender tu solicitud: por ejemplo nombre, teléfono, localidad o dirección del servicio, tipo de inmueble y detalles de la avería o instalación.</p>
+<p>Los formularios de consulta preparan en tu navegador un mensaje con la provincia, localidad, teléfono de contacto, servicio y detalles que indiques. Al continuar se abre WhatsApp, donde puedes revisar el mensaje y decidir si lo envías. Al pulsar Continuar en WhatsApp, la consulta y el teléfono podrán guardarse en una central privada de avisos para organizar la atención, aunque finalmente no envíes el mensaje. No guardamos datos mientras escribes. Los avisos se conservan un máximo de 90 días en esta central.</p><p>Si llamas, escribes por correo electrónico o envías un mensaje por WhatsApp, podremos tratar los datos que facilites voluntariamente para entender y atender tu solicitud: por ejemplo nombre, teléfono, localidad o dirección del servicio, tipo de inmueble y detalles de la avería o instalación.</p>
 <h2>Finalidades</h2>
 <ul><li>Responder consultas y solicitudes de presupuesto.</li><li>Organizar avisos, visitas, instalaciones y reparaciones.</li><li>Mantener las comunicaciones necesarias durante la prestación del servicio.</li><li>Cumplir obligaciones administrativas o legales cuando correspondan.</li></ul>
 <h2>Base jurídica</h2>
 <p>El tratamiento se basa, según el caso, en las medidas solicitadas por la persona interesada antes de contratar, en la ejecución de la relación de servicio y en el cumplimiento de obligaciones legales.</p>
 <h2>Destinatarios</h2>
-<p>No se prevén cesiones de datos salvo obligación legal o cuando sean necesarias para prestar el servicio solicitado. Si eliges WhatsApp, la comunicación se realiza mediante una plataforma externa y queda sujeta también a sus condiciones y política de privacidad.</p>
+<p>No se prevén cesiones de datos salvo obligación legal o cuando sean necesarias para prestar el servicio solicitado. La central privada usa alojamiento de datos de Supabase en la Unión Europea; solo accede el responsable autorizado. Cuando sea necesario para atender el aviso, se comparten los datos de contacto con el técnico correspondiente. Si eliges WhatsApp, la comunicación se realiza mediante una plataforma externa y queda sujeta también a sus condiciones y política de privacidad.</p>
 <h2>Conservación</h2>
 <p>Los datos se conservarán durante el tiempo necesario para atender la consulta o prestar el servicio y, posteriormente, durante los plazos exigibles para atender obligaciones legales y posibles responsabilidades.</p>
 <h2>Derechos</h2>
 <p>Puedes solicitar acceso, rectificación, supresión, oposición, limitación y, cuando corresponda, portabilidad de tus datos. Puedes iniciar la solicitud escribiendo a <a class="email-link" href="mailto:${email}">${email}</a> o a través de los demás medios de contacto publicados en esta web. Podrá pedirse información adicional para verificar la identidad de quien ejerce el derecho.</p>
 <p>Si consideras que el tratamiento no se ajusta a la normativa, puedes presentar una reclamación ante la <a href="https://www.aepd.es/" rel="noopener noreferrer">Agencia Española de Protección de Datos</a>.</p>
 <h2>Decisiones automatizadas</h2>
-<p>Esta web no realiza decisiones automatizadas ni elaboración de perfiles de usuarios.</p>`
+<p>Esta web no realiza decisiones automatizadas ni elaboración de perfiles de usuarios. Con tu permiso, contamos visitas y clics de contacto mediante estadísticas de primera parte: página pública visitada, tipo de interacción, categoría de procedencia y un identificador aleatorio temporal de sesión. No se incorporan teléfonos, textos del formulario ni direcciones IP a las estadísticas. Se eliminan a los 90 días. Puedes rechazar o modificar tu elección desde Preferencias de privacidad.</p>`
 }));
 
 fs.writeFileSync(path.join(root, 'cookies.html'), page({
   title:'Política de cookies',
-  description:'Política de cookies de Antenas Rapid: la web no usa cookies analíticas, publicitarias ni de seguimiento y explica su almacenamiento técnico local.',
+  description:'Política de cookies de Antenas Rapid: preferencias de privacidad, estadísticas opcionales y almacenamiento técnico local.',
   route:'/cookies.html',
   kicker:'Transparencia web',
-  lead:'Esta versión funciona sin analítica de comportamiento, publicidad personalizada ni seguimiento del usuario.',
+  lead:'Estadísticas opcionales para mejorar la web, sin publicidad personalizada ni perfiles de usuarios.',
   body:`
 <h2>Situación actual</h2>
-<p>Antenas Rapid no utiliza cookies propias de analítica, publicidad, perfiles o seguimiento en esta versión de la web.</p>
+<p>Antenas Rapid no usa publicidad personalizada ni perfiles. Las estadísticas de visitas y clics solo se activan cuando aceptas expresamente; si las rechazas, la web y los formularios funcionan normalmente.</p>
 <h2>Almacenamiento técnico del aviso</h2>
-<p>Cuando pulsas “Entendido” en el aviso de privacidad, el navegador guarda localmente la clave <code>antenasrapid-cookie-info-v1</code> para recordar que ya has cerrado ese mensaje. Esta preferencia no se utiliza para medir visitas, crear perfiles ni mostrar publicidad.</p>
+<p>Guardamos tu decisión de aceptar o rechazar las estadísticas en el navegador durante 180 días (clave <code>rapid-analytics-choice-v1</code>). Solo si aceptas, se crea un identificador aleatorio en el almacenamiento de sesión (clave <code>rapid-analytics-visit-v1</code>), que se renueva tras 30 minutos de inactividad. Sirve para contar visitas, no para identificar a personas. Los eventos se eliminan a los 90 días.</p>
 <h2>Servicios externos</h2>
 <p>La web contiene enlaces a servicios externos, como WhatsApp. Las cookies o tecnologías que esos proveedores utilicen cuando accedes a sus plataformas dependen de sus propias políticas.</p>
 <h2>Gestión desde el navegador</h2>
 <p>Los navegadores permiten consultar, bloquear o eliminar cookies y otros datos almacenados desde sus opciones de privacidad y configuración.</p>
 <h2>Cambios futuros</h2>
-<p>Si Antenas Rapid incorpora en el futuro analítica, publicidad u otras tecnologías que requieran consentimiento, el sistema de información y elección se modificará antes de activarlas.</p>`
+<p>Puedes cambiar tu elección en cualquier momento con <button type="button" data-rapid-settings>Preferencias de privacidad</button>. Rechazar detiene la medición y elimina el identificador temporal de sesión.</p>`
 }));
 
 console.log('LEGAL/PRIVACIDAD OK: Roberto Fuentes González, teléfono, WhatsApp, políticas ampliadas y aviso informativo sin rastreo.');
