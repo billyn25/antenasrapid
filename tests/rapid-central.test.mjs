@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 const tracker=fs.readFileSync('src/rapid-central/tracker.js','utf8');
 const panel=fs.readFileSync('src/rapid-central/panel.js','utf8');
 function storage(initial={}){const m=new Map(Object.entries(initial));return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),has:k=>m.has(k)};}
-function node(tag='div'){return {tag,hidden:false,disabled:false,textContent:'',value:'',dataset:{},children:[],handlers:{},classList:{toggle(){}},append(...xs){this.children.push(...xs)},replaceChildren(){this.children=[];this.textContent=''},addEventListener(k,h){this.handlers[k]=h},setAttribute(){},querySelectorAll(){return this.children.filter(x=>x.tag==='button')},focus(){},click(){this.handlers.click?.({preventDefault(){}})}};}
+function node(tag='div'){return {tag,hidden:false,disabled:false,textContent:'',value:'',dataset:{},children:[],handlers:{},classList:{toggle(){}},append(...xs){this.children.push(...xs)},replaceChildren(){this.children=[];this.textContent=''},addEventListener(k,h){this.handlers[k]=h},setAttribute(){},querySelectorAll(){return this.children.filter(x=>x.tag==='button')},focus(){},remove(){},click(){return this.handlers.click?.({preventDefault(){}})}};}
 function trackerFixture(choice=null, options={}) {
  const accept=node('button'),reject=node('button'),settings=node('button'),banner=node(),events=[],handlers={};
  banner.querySelector=s=>s.includes('accept')?accept:reject;
@@ -47,26 +47,27 @@ async function panelFixture(empty=false){
  get('period').value='7';get('login-form').querySelector=()=>node('button');
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const today=['year','month','day'].map(t=>date.find(x=>x.type===t).value).join('-');
- let printed=0;const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},print:()=>printed++};
+ let downloads=0;const generated=[];const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
  const sessionStorage=storage();const requests=[];
- const document={getElementById:get,createElement:node,addEventListener:(n,h)=>handlers[n]=h};
+ const document={getElementById:get,createElement:node,body:node('body'),addEventListener:(n,h)=>handlers[n]=h};
  const dateRow=empty?[]:[{date:today,visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1}];
  const summary=empty?{}:{visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1};
  const data={current:summary,previous:{visits:2},days:dateRow,pages:empty?[]:[{path:'/antenas-madrid/alcala-de-henares',n:10}],entries:[],sources:empty?[]:[{source:'google',n:7}],localities:[],capture:{stats_enabled:false,leads_enabled:false}};
  const leads=empty?[]:[{received_at:new Date().toISOString(),phone:'000000000',lead_id:'private-id',locality:'Cliente ficticio',province:'madrid',details:'secreto de prueba',service:'tdt'}];
  const fetch=async (url,opts)=>{requests.push({url,p:JSON.parse(opts.body||'{}')});return {ok:true,json:async()=>url.includes('/auth/v1/token')?{access_token:'synthetic',expires_in:3600}:url.endsWith('rapid_dashboard')?data:leads};};
- vm.runInNewContext(panel,{window,document,sessionStorage,fetch,Intl,Date,navigator:{clipboard:{writeText:async()=>{}}}});
+ vm.runInNewContext(panel,{window,document,sessionStorage,fetch,Intl,Date,Blob,URL:{createObjectURL:()=>{downloads++;return 'blob:test';},revokeObjectURL(){}},setTimeout:()=>{},navigator:{clipboard:{writeText:async()=>{}}}});
  get('email').value='synthetic@example.invalid';get('password').value='synthetic';await get('login-form').handlers.submit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
  const flatten=n=>[n.textContent,...n.children.flatMap(c=>[flatten(c)])].join(' ');
- return {get,flatten,printed:()=>printed,requests,sessionStorage};
+ return {get,flatten,downloads:()=>downloads,generated,requests,sessionStorage};
 }
 test('informe agregado usa intervalo y totales, nunca el teléfono, texto ni identificador de avisos',async()=>{
  const f=await panelFixture();assert.ok(f.flatten(f.get('leads')).includes('000000000'));
  f.get('report-button').click();const report=f.flatten(f.get('report-content'));
  assert.ok(report.includes('Informe de avisos y estadísticas'));assert.ok(report.includes('Google'));assert.ok(report.includes('Visitas con permiso'));
  for(const s of ['000000000','private-id','secreto de prueba','Cliente ficticio'])assert.ok(!report.includes(s),s);
- f.get('print-report').click();assert.equal(f.printed(),1);
+ f.get('print-report').click();assert.equal(f.downloads(),1);assert.equal(f.generated[0].kind,'client');assert.ok(!JSON.stringify(f.generated[0]).includes('000000000'));assert.equal(f.generated[0].d.comparisonAvailable,false);
 });
+test('exportación privada pide datos del formulario por fecha y los mantiene fuera del informe de clientes',async()=>{const f=await panelFixture();f.get('tab-leads').click();assert.equal(f.get('leads-view').hidden,false);assert.equal(f.get('stats-view').hidden,true);f.get('export-leads').click();await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));assert.equal(f.downloads(),1);assert.equal(f.generated[0].kind,'internal');assert.equal(f.generated[0].d.rows[0].phone,'000000000');assert.equal(f.generated[0].d.rows[0].details,'secreto de prueba');assert.ok(f.get('export-status').textContent.includes('1 avisos incluidos'));});
 test('el informe vacío mantiene estructura y advierte que no hay datos',async()=>{
  const f=await panelFixture(true);f.get('report-button').click();assert.ok(f.flatten(f.get('report-content')).includes('Sin datos durante el periodo'));assert.ok(!f.get('report-preview').hidden);
 });
