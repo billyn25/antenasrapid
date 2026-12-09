@@ -127,6 +127,11 @@ for (const page of localPages) {
   assert.ok(receptionSection.includes(esc(formatReceptionLocality(page.name))), `${page.path}: falta el municipio en la guía de recepción`);
   assert.ok(main.indexOf('id="problemas-tdt"') < main.indexOf('id="contacto"'), `${page.path}: guía antes del formulario`);
   assert.ok(receptionSection.includes('data-contact-service="tdt"'), `${page.path}: consulta de recepción sin servicio TDT`);
+  const phoneFields = [...contactSection.matchAll(/<input\b[^>]*\bname="phone"[^>]*>/g)];
+  assert.equal(phoneFields.length, 1, `${page.path}: debe existir un teléfono de contacto único`);
+  assert.match(phoneFields[0][0], /\btype="tel"\b|\btype="tel"/);
+  assert.match(phoneFields[0][0], /\bautocomplete="tel"/);
+  assert.match(phoneFields[0][0], /\brequired(?=\s|>)/);
   for (const name of ['channels', 'timing']) assert.ok(contactSection.includes(`name="${name}"`), `${page.path}: falta el campo ${name}`);
   assert.ok(!/AggregateRating|Review/.test(html), `${page.path}: no inventar reseñas estructuradas`);
   assert.ok(html.includes('class="related-towns"'), `${page.path}: falta enlazado interno a otros pueblos`);

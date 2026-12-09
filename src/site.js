@@ -55,6 +55,7 @@
   if (contactForm) {
     const province = contactForm.elements.namedItem('province');
     const locality = contactForm.elements.namedItem('locality');
+    const phone = contactForm.elements.namedItem('phone');
     const service = contactForm.elements.namedItem('service');
     const message = contactForm.elements.namedItem('message');
     const receptionFields = contactForm.querySelector('[data-reception-fields]');
@@ -126,7 +127,16 @@
       const validateLocality = () => locality.setCustomValidity(
         locality.value && !locality.value.trim() ? 'Escribe tu localidad, sin dejar solo espacios.' : ''
       );
+      const validatePhone = () => {
+        if (!phone) return; // Compatibilidad con documentos antiguos en caché.
+        const value = phone.value.trim();
+        const digitCount = value.replace(/\D/g, '').length;
+        phone.setCustomValidity(value && /^[+\d\s().-]+$/.test(value) && digitCount >= 6
+          ? '' : 'Introduce un teléfono de contacto válido, incluido el prefijo internacional si procede.');
+      };
       province.addEventListener('change', updateZoneStatus);
+      phone?.addEventListener('input', validatePhone);
+      phone?.addEventListener('change', validatePhone);
       locality.addEventListener('input', validateLocality);
       service.addEventListener('change', () => {
         updateReceptionFields();
@@ -150,7 +160,7 @@
           updateZoneStatus();
           const detailField = doorphoneActive ? doorphoneIssue
             : receptionActive && link.getAttribute('data-contact-reception') === 'true' ? channels : message;
-          const nextField = !provinceNames.has(province.value) ? province : !locality.value.trim() ? locality : detailField;
+          const nextField = !provinceNames.has(province.value) ? province : !locality.value.trim() ? locality : phone && !phone.value.trim() ? phone : detailField;
           // El enlace lleva a #contacto; después acercamos el foco al campo pendiente.
           window.requestAnimationFrame(() => nextField.focus());
         });
@@ -159,6 +169,7 @@
       contactForm.addEventListener('submit', event => {
         event.preventDefault();
         validateLocality();
+        validatePhone();
         const receptionActive = updateReceptionFields();
         const doorphoneActive = updateDoorphoneFields();
         if (!contactForm.reportValidity()) return;
@@ -191,6 +202,7 @@
           'Hola, quiero hacer una consulta a Antenas Rapid.',
           `${province.value === 'francia' ? 'País' : 'Provincia'}: ${provinceNames.get(province.value)}`,
           `Localidad: ${locality.value.trim()}`,
+          ...(phone && phone.value.trim() ? [`Teléfono de contacto: ${phone.value.trim()}`] : []),
           `Servicio: ${serviceNames.get(service.value)}`,
           ...(affectedChannels ? [`Canales: ${affectedChannels}`] : []),
           ...(receptionTiming ? [`Cuándo ocurre: ${receptionTiming}`] : []),
