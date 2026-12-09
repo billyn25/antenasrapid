@@ -11,5 +11,22 @@
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Cache-Control = "public, max-age=0, must-revalidate"
+
+# The public cache/referrer defaults are preserved by generated dist/_headers.
+# Explicit private route rules override those defaults without affecting the public site.
+[[headers]]
+  for = "/central-avisos"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Frame-Options = "DENY"
+    X-Rapid-Central-Version = "20261209-privacy2"
+[[headers]]
+  for = "/central-avisos/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Frame-Options = "DENY"
+    X-Rapid-Central-Version = "20261209-privacy2"

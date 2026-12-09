@@ -77,3 +77,8 @@ test('el periodo personalizado pide el intervalo seleccionado, sin persistir cre
  const request=f.requests.filter(x=>x.url.endsWith('rapid_dashboard')).at(-1);
  assert.equal(request.p.p_start,start);assert.equal(request.p.p_end,end);
 });
+
+test('vaciar el campo de fecha no lanza excepción ni envía consulta',async()=>{
+ const f=await panelFixture();const count=f.requests.length;f.get('end-date').value='';f.get('end-date').handlers.change();
+ await new Promise(resolve=>setImmediate(resolve));assert.equal(f.requests.length,count);assert.ok(f.get('load-status').textContent.includes('intervalo válido'));
+});
