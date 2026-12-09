@@ -18,3 +18,5 @@ La compilación Netlify conserva el pipeline SEO anterior y añade al final `nod
 `db/rapid-central.sql` contiene el esquema aislado y RPC. `db/rapid-pages.sql` es el catálogo de rutas de las 3.841 URLs indexables vigentes; actualizarlo si se añaden o cambian rutas, preservando el historial. `db/rapid-retention.sql` instala/programa la purga diaria con pg_cron. Las correcciones de columnas y periodo documentan migraciones desplegadas posteriormente. No ejecutar estas migraciones de alta de nuevo en la misma base. `db/rapid-central-tests.sql` verifica permisos y datos sintéticos en transacción revertida; solo ejecutar como administrador antes de activar la captura, con tablas vacías.
 
 Pruebas de cliente: `node --test tests/rapid-central.test.mjs tests/home-contact-phone.test.mjs`. Verificar consentimientos, no rastreo al rechazar, navegación WhatsApp, autenticación y agregados. No introducir datos reales de usuarios en las pruebas.
+
+En una instalación nueva, establecer en la sesión SQL de administrador la variable `rapid.owner_email` con el correo autorizado antes de ejecutar el esquema. No guardar ese valor privado en el repositorio.

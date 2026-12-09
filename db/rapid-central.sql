@@ -1,4 +1,5 @@
 -- Antenas Rapid only. Does not change Parte Digital's tables, functions or auth settings.
+-- Set rapid.owner_email privately in the administrator SQL session before installing; never commit the real email.
 -- Capture starts disabled and is enabled only after privacy, access and retention verification.
 create schema rapid_private;
 revoke all on schema rapid_private from public, anon, authenticated;
@@ -6,7 +7,7 @@ grant usage on schema rapid_private to anon, authenticated;
 create table rapid_private.settings (id boolean primary key default true check(id), stats_enabled boolean not null default false, leads_enabled boolean not null default false);
 insert into rapid_private.settings(id) values(true);
 create table rapid_private.owners (user_id uuid primary key references auth.users(id) on delete cascade);
-insert into rapid_private.owners(user_id) select id from auth.users where lower(email)='billyndavid@gmail.com' and email_confirmed_at is not null;
+insert into rapid_private.owners(user_id) select id from auth.users where lower(email)=lower(current_setting('rapid.owner_email',true)) and email_confirmed_at is not null;
 do $$ begin if (select count(*) from rapid_private.owners) <> 1 then raise exception 'Rapid requires exactly one confirmed owner'; end if; end $$;
 create table rapid_private.pages (path text primary key, province text not null default '', locality text not null default '');
 create table rapid_private.events (
