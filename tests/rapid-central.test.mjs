@@ -42,21 +42,22 @@ test('el aviso se guarda solo al enviar el formulario, separado de estadísticas
  const accepted=trackerFixture('allow');await accepted.window.RapidCentral.submitLead({phone:'000000000',service:'tdt'});
  assert.equal(accepted.events.length,3);assert.equal(accepted.events[1].p.kind,'form_submit');assert.ok(!('phone' in accepted.events[1].p));
 });
-async function panelFixture(empty=false,customRows=null){
+async function panelFixture(empty=false,customRows=null,biometric=null){
  const ids=new Map(),handlers={};const get=id=>{if(!ids.has(id))ids.set(id,node(id));return ids.get(id)};
  get('period').value='7';get('login-form').querySelector=()=>node('button');
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const today=['year','month','day'].map(t=>date.find(x=>x.type===t).value).join('-');
  let downloads=0;const generated=[];const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
+ if(biometric){window.location={origin:"https://www.antenasrapid.com"};window.PublicKeyCredential=function(){};window.supabase={createClient:(url,key,opts)=>{biometric.options=opts;return {auth:biometric.auth};}};}
  const sessionStorage=storage();const requests=[];
  const document={getElementById:get,createElement:node,createElementNS:(_,tag)=>node(tag),body:node('body'),addEventListener:(n,h)=>handlers[n]=h};
  const dateRow=customRows??(empty?[]:[{date:today,visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1}]);
  const summary=empty?{}:{visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1};
  const data={current:summary,previous:{visits:2},days:dateRow,pages:empty?[]:[{path:'/antenas-madrid/alcala-de-henares',n:10}],entries:[],sources:empty?[]:[{source:'google',n:7}],localities:empty?[]:[{locality:'Coslada',province:'madrid',pages:5,phone:0,whatsapp:1,form_submit:2},{locality:'Alcalá',province:'madrid',pages:9,phone:1,whatsapp:0,form_submit:0}],capture:{stats_enabled:false,leads_enabled:false}};
  const leads=empty?[]:[{received_at:new Date().toISOString(),phone:'000000000',lead_id:'private-id',locality:'Cliente ficticio',province:'madrid',details:'secreto de prueba',service:'tdt'}];
- const fetch=async (url,opts)=>{requests.push({url,p:JSON.parse(opts.body||'{}')});return {ok:true,json:async()=>url.includes('/auth/v1/token')?{access_token:'synthetic',expires_in:3600}:url.endsWith('rapid_dashboard')?data:leads};};
+ const fetch=async (url,opts)=>{requests.push({url,p:JSON.parse(opts.body||'{}')});if(biometric?.denyDashboard&&url.endsWith('rapid_dashboard'))return {ok:false,status:403};return {ok:true,json:async()=>url.includes('/auth/v1/token')?{access_token:'synthetic',expires_in:3600}:url.endsWith('rapid_dashboard')?data:leads};};
  vm.runInNewContext(panel,{window,document,sessionStorage,fetch,Intl,Date,Blob,URL:{createObjectURL:()=>{downloads++;return 'blob:test';},revokeObjectURL(){}},setTimeout:()=>{},navigator:{clipboard:{writeText:async()=>{}}}});
- get('email').value='synthetic@example.invalid';get('password').value='synthetic';await get('login-form').handlers.submit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
+ get('email').value='synthetic@example.invalid';get('password').value='synthetic';if(!biometric?.skipPassword)await get('login-form').handlers.submit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
  const flatten=n=>[n.textContent,...n.children.flatMap(c=>[flatten(c)])].join(' ');
  return {get,flatten,downloads:()=>downloads,generated,requests,sessionStorage};
 }
@@ -143,4 +144,27 @@ test('contacto y ranking distinguen acciones de avisos reales y ordenan interés
  assert.match(flow,/Acciones de contacto 6/);assert.match(flow,/Avisos guardados \(medición independiente\) 1/);assert.match(flow,/no un embudo de personas únicas/);
  const ranking=f.flatten(f.get('contact-localities'));assert.ok(ranking.indexOf('Coslada')<ranking.indexOf('Alcalá'));
  assert.match(ranking,/Coslada, madrid 5 vistas · 0 tel. · 1 WA · 2 consultas 3/);
+});
+
+test('el acceso biométrico utiliza la sesión validada por Supabase y no persiste credenciales',async()=>{
+ const session={access_token:'synthetic',expires_in:3600};let enrolled=0;
+ const biometric={auth:{signInWithPassword:async()=>({data:{session}}),registerPasskey:async()=>{enrolled++;return {data:{id:'synthetic-key'}};},signInWithPasskey:async()=>({data:{session}})}};
+ const f=await panelFixture(false,null,biometric);assert.equal(f.get('passkey-register').hidden,false);
+ assert.equal(biometric.options.auth.persistSession,false);assert.equal(biometric.options.auth.autoRefreshToken,false);
+ await f.get('passkey-register').handlers.click();assert.equal(enrolled,1);
+ f.get('logout').click();assert.equal(f.get('passkey-register').hidden,true);
+ await f.get('passkey-login').handlers.click();assert.equal(f.get('panel').hidden,false);
+});
+test('una clave rechazada no abre el panel ni consulta datos privados',async()=>{
+ const f=await panelFixture(false,null,{skipPassword:true,auth:{signInWithPasskey:async()=>({error:new Error('denied')})}});
+ f.get('panel').hidden=true;await f.get('passkey-login').handlers.click();
+ assert.equal(f.get('panel').hidden,true);assert.equal(f.requests.length,0);assert.match(f.get('login-status').textContent,/contraseña/);
+});
+
+test('una sesión válida sin autorización específica de Rapid no muestra el panel ni permite registrar desde él',async()=>{
+ const f=await panelFixture(false,null,{skipPassword:true,denyDashboard:true,auth:{signInWithPasskey:async()=>({data:{session:{access_token:'synthetic',expires_in:3600}}})}});
+ f.get('panel').hidden=true;
+ await f.get('passkey-login').handlers.click();
+ assert.equal(f.get('panel').hidden,true);assert.equal(f.get('passkey-register').hidden,true);
+ assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_dashboard')).length,1);assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_get_leads')).length,0);
 });

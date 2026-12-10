@@ -14,5 +14,8 @@
     "audit:production": "node scripts/audit-production-package.mjs && node scripts/audit-madrid-postal.mjs && node scripts/audit-madrid-districts.mjs && node scripts/audit-canonical-urls.mjs && node scripts/madrid-contact.mjs && node scripts/madrid-district-design.mjs --audit && node scripts/burgos-bizkaia-services.mjs --audit && node scripts/municipal-context.mjs --audit && node scripts/nearby-footer.mjs --audit && node scripts/town-section-order.mjs --audit && node scripts/bizkaia-geography.mjs --audit",
     "build:production": "ANTENASRAPID_BUILD_TARGET=production SITE_MODE=preview npm run build && CONFIRM_PRODUCTION_PREP=1 npm run prepare:production && node scripts/town-section-order.mjs && node scripts/bizkaia-geography.mjs --copy-only && npm run audit:production",
     "audit:madrid:live": "node scripts/audit-madrid-contact-live.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.120.0"
   }
 }
