@@ -114,3 +114,19 @@
 .account-security .status:empty{display:none}
 @media(max-width:640px){#panel .heading{margin-bottom:14px}#panel .heading h1{font-size:clamp(25px,7vw,30px)}#panel .heading p{font-size:13px}#panel .filter,#panel .filter:has(#start-date[hidden]){grid-template-columns:repeat(2,minmax(0,1fr));padding:13px;gap:10px}.filter-start{grid-column:1/-1}#panel .heading-actions{max-width:none;gap:8px}#panel .heading-actions button{font-size:13px;padding:10px 7px}.filter-head h2{font-size:14px}.filter-head .capture{font-size:10px;padding:6px 8px}#panel .coverage{padding:12px 14px}#panel .coverage p{font-size:12px;line-height:1.45}.top-inner{gap:9px}#logout{font-size:12px;padding:8px 10px}}
 @media(max-width:340px){.filter-head{flex-wrap:wrap}.filter-field input,.filter-field select{padding:8px 4px;font-size:15px}}
+
+/* Safari iOS: native dates have an intrinsic width and height.
+   Give each field its own compact row on phones, preserving full native pickers. */
+#panel .filter-field{min-inline-size:0;align-items:stretch}
+#panel .filter-field input,#panel .filter-field select{box-sizing:border-box;display:block;inline-size:100%;min-inline-size:0;max-inline-size:100%;height:46px;min-height:46px;line-height:1.25;margin:0}
+#panel .filter-field input[type=date]{-webkit-appearance:none;appearance:none;background:#fff;text-align:left}
+#panel .filter-field input[type=date]::-webkit-date-and-time-value{min-width:0;min-inline-size:0;margin:0;text-align:left}
+@media(max-width:640px){
+ #panel .filter,#panel .filter:has(#start-date[hidden]){grid-template-columns:minmax(0,1fr);align-items:start;gap:10px}
+ #panel .filter-field{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:10px;grid-column:1/-1}
+ #panel .filter-field label{margin:0;font-size:13px}
+ #panel .filter-start:has(#start-date[hidden]){display:none}
+ #panel .filter-field input,#panel .filter-field select{padding:8px 10px}
+ #panel .heading-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:340px){#panel .filter-field{grid-template-columns:56px minmax(0,1fr);gap:7px}#panel .filter-field input,#panel .filter-field select{padding:7px}}
