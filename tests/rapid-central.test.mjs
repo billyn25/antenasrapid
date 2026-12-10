@@ -176,3 +176,12 @@ test('Face ID tiene el foco visual y el acceso por contraseña sigue accesible',
  await f.get('passkey-login').handlers.click();assert.equal(f.get('password-access').open,true);
  const fallback=await panelFixture();assert.equal(fallback.get('passkey-login').hidden,true);assert.equal(fallback.get('password-access').open,true);
 });
+
+test('los filtros se agrupan por etiqueta y las acciones de seguridad quedan aparte',()=>{
+ const html=fs.readFileSync('src/rapid-central/index.html','utf8');
+ for(const id of ['end-date','period','start-date','refresh','report-button','passkey-register','passkey-status','load-status'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
+ assert.match(html,/<div class="filter-field"><label for="end-date">Hasta<\/label><input id="end-date"/);
+ assert.match(html,/<div class="filter-field"><label for="period">Periodo<\/label><select id="period"/);
+ assert.match(html,/<div class="heading-actions">[\s\S]*?id="refresh"[\s\S]*?id="report-button"[\s\S]*?<\/div>/);
+ assert.match(html,/<details class="account-security">[\s\S]*?id="passkey-register"[\s\S]*?id="passkey-status"[\s\S]*?<\/details>/);
+});
