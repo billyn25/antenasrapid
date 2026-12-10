@@ -7,7 +7,7 @@ import { randomUUID } from 'node:crypto';
 const tracker=fs.readFileSync('src/rapid-central/tracker.js','utf8');
 const panel=fs.readFileSync('src/rapid-central/panel.js','utf8');
 function storage(initial={}){const m=new Map(Object.entries(initial));return {getItem:k=>m.get(k)||null,setItem:(k,v)=>m.set(k,v),removeItem:k=>m.delete(k),has:k=>m.has(k)};}
-function node(tag='div'){return {tag,hidden:false,disabled:false,textContent:'',value:'',dataset:{},children:[],handlers:{},classList:{toggle(){}},append(...xs){this.children.push(...xs)},replaceChildren(){this.children=[];this.textContent=''},addEventListener(k,h){this.handlers[k]=h},setAttribute(){},querySelectorAll(){return this.children.filter(x=>x.tag==='button')},focus(){},remove(){},click(){return this.handlers.click?.({preventDefault(){}})}};}
+function node(tag='div'){return {tag,hidden:false,disabled:false,textContent:'',value:'',dataset:{},children:[],handlers:{},classList:{toggle(){}},append(...xs){this.children.push(...xs)},replaceChildren(){this.children=[];this.textContent=''},addEventListener(k,h){this.handlers[k]=h},attributes:{},setAttribute(k,v){this.attributes[k]=v},querySelectorAll(){return this.children.filter(x=>x.tag==='button')},focus(){},remove(){},click(){return this.handlers.click?.({preventDefault(){}})}};}
 function trackerFixture(choice=null, options={}) {
  const accept=node('button'),reject=node('button'),settings=node('button'),banner=node(),events=[],handlers={};
  banner.querySelector=s=>s.includes('accept')?accept:reject;
@@ -42,17 +42,17 @@ test('el aviso se guarda solo al enviar el formulario, separado de estadísticas
  const accepted=trackerFixture('allow');await accepted.window.RapidCentral.submitLead({phone:'000000000',service:'tdt'});
  assert.equal(accepted.events.length,3);assert.equal(accepted.events[1].p.kind,'form_submit');assert.ok(!('phone' in accepted.events[1].p));
 });
-async function panelFixture(empty=false){
+async function panelFixture(empty=false,customRows=null){
  const ids=new Map(),handlers={};const get=id=>{if(!ids.has(id))ids.set(id,node(id));return ids.get(id)};
  get('period').value='7';get('login-form').querySelector=()=>node('button');
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const today=['year','month','day'].map(t=>date.find(x=>x.type===t).value).join('-');
  let downloads=0;const generated=[];const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
  const sessionStorage=storage();const requests=[];
- const document={getElementById:get,createElement:node,body:node('body'),addEventListener:(n,h)=>handlers[n]=h};
- const dateRow=empty?[]:[{date:today,visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1}];
+ const document={getElementById:get,createElement:node,createElementNS:(_,tag)=>node(tag),body:node('body'),addEventListener:(n,h)=>handlers[n]=h};
+ const dateRow=customRows??(empty?[]:[{date:today,visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1}]);
  const summary=empty?{}:{visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1};
- const data={current:summary,previous:{visits:2},days:dateRow,pages:empty?[]:[{path:'/antenas-madrid/alcala-de-henares',n:10}],entries:[],sources:empty?[]:[{source:'google',n:7}],localities:[],capture:{stats_enabled:false,leads_enabled:false}};
+ const data={current:summary,previous:{visits:2},days:dateRow,pages:empty?[]:[{path:'/antenas-madrid/alcala-de-henares',n:10}],entries:[],sources:empty?[]:[{source:'google',n:7}],localities:empty?[]:[{locality:'Coslada',province:'madrid',pages:5,phone:0,whatsapp:1,form_submit:2},{locality:'Alcalá',province:'madrid',pages:9,phone:1,whatsapp:0,form_submit:0}],capture:{stats_enabled:false,leads_enabled:false}};
  const leads=empty?[]:[{received_at:new Date().toISOString(),phone:'000000000',lead_id:'private-id',locality:'Cliente ficticio',province:'madrid',details:'secreto de prueba',service:'tdt'}];
  const fetch=async (url,opts)=>{requests.push({url,p:JSON.parse(opts.body||'{}')});return {ok:true,json:async()=>url.includes('/auth/v1/token')?{access_token:'synthetic',expires_in:3600}:url.endsWith('rapid_dashboard')?data:leads};};
  vm.runInNewContext(panel,{window,document,sessionStorage,fetch,Intl,Date,Blob,URL:{createObjectURL:()=>{downloads++;return 'blob:test';},revokeObjectURL(){}},setTimeout:()=>{},navigator:{clipboard:{writeText:async()=>{}}}});
@@ -115,4 +115,32 @@ test('revocar en otra pestaña interrumpe medición sin pedir consentimiento otr
  second.reject.click();first.handlers.storage({key:'rapid-analytics-choice-v1'});
  const count=first.events.length;first.handlers.click({isTrusted:true,target:{closest:()=>({getAttribute:()=> 'tel:000000000'})}});
  assert.equal(first.events.length,count);assert.equal(first.banner.hidden,true);assert.equal(first.sessionStorage.has('rapid-analytics-visit-v1'),false);
+});
+
+test('gráfica de evolución muestra valores reales y detalle de fecha accesible',async()=>{
+ const f=await panelFixture();const chart=f.get('trend').children[0].children[0];
+ assert.equal(chart.tag,'svg');const day=chart.children.find(x=>x.tag==='g');assert.ok(day);assert.equal(day.children.filter(x=>x.tag==='rect').length,3);
+ day.handlers.click();assert.match(f.flatten(f.get('trend')),/7 visitas con permiso · 12 páginas vistas/);assert.match(f.flatten(f.get('trend')),/Hoy, en curso/);
+ assert.match(f.flatten(f.get('trend')),/Ver cifras por día/);
+});
+test('sin días medidos no se dibujan ceros ficticios',async()=>{
+ const f=await panelFixture(true);assert.match(f.flatten(f.get('trend')),/Todavía no hay días medidos/);
+ assert.equal(f.get('trend').children.some(x=>x.tag==='svg'),false);
+});
+
+test('la gráfica ordena días, conserva ceros registrados y distingue inicio parcial',async()=>{
+ const f=await panelFixture(false,[{date:'2026-12-10',visits:0,pages:0},{date:'2026-12-09',visits:8,pages:16},{date:'2026-12-08',visits:0,pages:0}]);
+ const chart=f.get('trend').children[0].children[0],days=chart.children.filter(x=>x.tag==='g');
+ assert.equal(days.length,2);assert.match(days[0].attributes['aria-label'],/8 visitas con permiso y 16 páginas vistas/);
+ assert.match(days[1].attributes['aria-label'],/0 visitas con permiso y 0 páginas vistas/);
+ days[0].handlers.pointerenter();assert.match(f.flatten(f.get('trend')),/8 visitas con permiso · 16 páginas vistas/);
+ days[1].handlers.keydown({key:'Enter',preventDefault(){}});assert.match(f.flatten(f.get('trend')),/0 visitas con permiso · 0 páginas vistas/);
+ assert.equal(days[0].attributes['aria-pressed'],'false');assert.equal(days[1].attributes['aria-pressed'],'true');
+});
+
+test('contacto y ranking distinguen acciones de avisos reales y ordenan interés, no vistas',async()=>{
+ const f=await panelFixture();let flow=f.flatten(f.get('contact-flow'));
+ assert.match(flow,/Acciones de contacto 6/);assert.match(flow,/Avisos guardados \(medición independiente\) 1/);assert.match(flow,/no un embudo de personas únicas/);
+ const ranking=f.flatten(f.get('contact-localities'));assert.ok(ranking.indexOf('Coslada')<ranking.indexOf('Alcalá'));
+ assert.match(ranking,/Coslada, madrid 5 vistas · 0 tel. · 1 WA · 2 consultas 3/);
 });

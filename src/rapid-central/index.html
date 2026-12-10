@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bgfeovsljmuckkxbvugu.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Central de avisos y estadísticas · Antenas Rapid</title>
-<link rel="stylesheet" href="/central-avisos/panel.css?v=20261209-report3"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/report-pdf.js?v=20261209-report3"></script><script defer src="/central-avisos/panel.js?v=20261209-report3"></script></head>
+<link rel="stylesheet" href="/central-avisos/panel.css?v=20261210-chart1"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/report-pdf.js?v=20261209-report3"></script><script defer src="/central-avisos/panel.js?v=20261210-chart1"></script></head>
 <body><header class="top"><div class="top-inner"><a href="/"><span class="brand">ANTENAS <b>RAPID</b></span><span class="brand-note">Área privada</span></a><button type="button" id="logout" hidden>Cerrar sesión</button></div></header>
 <main class="wrap">
  <section id="login" class="login card"><span class="eyebrow">Solo acceso autorizado</span><h1>Central de avisos y estadísticas</h1><p>Consulta los avisos, las visitas y los contactos de Antenas Rapid. Tus datos están protegidos.</p><form id="login-form"><label for="email">Correo electrónico</label><input type="email" id="email" autocomplete="username" required><label for="password">Contraseña</label><div class="password"><input type="password" id="password" autocomplete="current-password" required><button type="button" id="toggle-password">Mostrar</button></div><button type="submit" class="primary">Iniciar sesión</button><p id="login-status" class="status" role="status"></p></form><p class="fine">Accede con tu cuenta autorizada. Esta central es independiente de Parte Digital.</p></section>
@@ -13,7 +13,11 @@
   <p id="load-status" class="status" role="status" aria-live="polite"></p>
   <div class="coverage card"><strong id="coverage-title">Periodo de medición</strong><p id="coverage-note"></p></div><nav class="panel-tabs" aria-label="Secciones del panel"><button type="button" id="tab-stats" aria-pressed="true">Estadísticas</button><button type="button" id="tab-leads" aria-pressed="false">Avisos guardados</button></nav><div id="stats-view"><p class="section-note">Las visitas y acciones se miden con permiso. Los avisos guardados se cuentan aparte. Un clic no acredita una llamada realizada ni un mensaje enviado.</p>
   <div id="metrics" class="metrics" aria-label="Totales y comparación con periodo anterior"></div>
-  <section class="card section trend-section"><div class="section-head"><h2>Evolución diaria</h2><span>Visitas con permiso y páginas vistas</span></div><div class="trend-legend"><span>● Visitas</span><span>● Vistas</span></div><div id="trend" class="trend"></div></section>
+  <section class="card section trend-section"><div class="section-head"><h2>Evolución diaria</h2><span>Visitas con permiso y páginas vistas</span></div><div class="trend-legend"><span><i aria-hidden="true"></i>Visitas con permiso</span><span><i aria-hidden="true"></i>Páginas vistas</span></div><div id="trend" class="trend"></div></section>
+  <div class="grid contact-grid">
+   <section class="card section"><div class="section-head"><h2>Actividad de contacto</h2><span>Periodo seleccionado</span></div><div id="contact-flow"></div></section>
+   <section class="card section"><div class="section-head"><h2>Localidades con más interés</h2><span>Acciones de contacto</span></div><div id="contact-localities"></div></section>
+  </div>
   <div class="grid">
    <section class="card section"><h2>Páginas más vistas</h2><div id="pages"></div></section>
    <section class="card section"><h2>Páginas de entrada</h2><p class="fine">Primera vista registrada de cada sesión en el intervalo.</p><div id="entries"></div></section>
