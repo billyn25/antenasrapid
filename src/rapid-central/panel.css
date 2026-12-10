@@ -62,3 +62,28 @@
 .rank-total{color:var(--brand);font-size:21px}
 .contact-grid .fine{margin:12px 0 0}
 @media(max-width:640px){.contact-kpi{padding:9px}.contact-kpi strong{font-size:24px}}
+
+/* Acceso privado: diseño exclusivo de la pantalla de inicio de sesión. */
+.wrap:has(#login:not([hidden])){min-height:calc(100svh - 180px);display:grid;align-items:center;padding-block:24px}
+.login{width:100%;max-width:440px;margin:0 auto;padding:30px 28px 24px;border-radius:21px;box-shadow:0 16px 45px #13364912}
+.login-heading{text-align:center}
+.login-mark{display:grid;place-items:center;width:66px;height:66px;margin:0 auto 18px;border-radius:20px;background:#eaf2f6;color:#15394d}
+.login-heading .eyebrow{font-size:10px;letter-spacing:1.5px}
+.login-heading h1{font-size:30px;letter-spacing:-.8px;margin:7px 0 8px;color:#15394d}
+.login-heading p{font-size:14px;line-height:1.5;margin:0 0 24px}
+.login .biometric{background:#15394d;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;margin:0;border-radius:12px;font-size:16px;box-shadow:0 5px 12px #15394d24}
+.login .biometric:active{background:#102c3f}
+.login-hint{text-align:center;font-size:12px;margin:10px 0 20px;line-height:1.5}
+.password-access{border-top:1px solid #dce4e9;padding-top:15px}
+.password-access summary{font-size:14px;font-weight:700;color:#15394d;text-align:center;cursor:pointer;padding:8px 0;min-height:42px}
+.password-access[open] summary{margin-bottom:6px}
+.login label{font-size:13px;margin:12px 0 6px}
+.login input{font-size:16px;min-height:48px}
+.login .password button{color:#28495b;font-size:13px;font-weight:700;min-width:72px}
+.login .password-submit{background:#fff;border:1px solid #15394d;color:#15394d;min-height:48px;margin-top:16px}
+.login .status:empty{display:none}
+.login .status{text-align:center;margin:14px 0 0;font-size:13px}
+.login-security{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:#667780;padding-top:18px;margin-top:4px}
+.login-security svg{color:#326c57;flex:none}
+@media(max-width:600px){.wrap:has(#login:not([hidden])){min-height:0;padding:24px 16px 20px;align-items:start}.login{padding:24px 20px 20px;border-radius:18px}.login-mark{width:58px;height:58px;margin-bottom:14px}.login-heading h1{font-size:27px}.login-heading p{margin-bottom:20px}.login .biometric{min-height:54px}.login-security{font-size:11px}}
+@media(max-height:650px){.wrap:has(#login:not([hidden])){min-height:0;align-items:start}}

@@ -168,3 +168,11 @@ test('una sesión válida sin autorización específica de Rapid no muestra el p
  assert.equal(f.get('panel').hidden,true);assert.equal(f.get('passkey-register').hidden,true);
  assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_dashboard')).length,1);assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_get_leads')).length,0);
 });
+
+test('Face ID tiene el foco visual y el acceso por contraseña sigue accesible',async()=>{
+ const session={access_token:'synthetic',expires_in:3600};
+ const f=await panelFixture(false,null,{skipPassword:true,auth:{signInWithPasskey:async()=>({error:new Error('cancelled')})}});
+ assert.equal(f.get('passkey-login').hidden,false);assert.equal(f.get('password-access').open,false);
+ await f.get('passkey-login').handlers.click();assert.equal(f.get('password-access').open,true);
+ const fallback=await panelFixture();assert.equal(fallback.get('passkey-login').hidden,true);assert.equal(fallback.get('password-access').open,true);
+});
