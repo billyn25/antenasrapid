@@ -57,6 +57,24 @@ function addNearbyWorkCases(root, manifest, localTowns) {
   }
 }
 
+function addNearbyWorkNotes(root, manifest) {
+  const routes = new Set(manifest.map(page => page.path));
+  for (const photo of localPhotos.filter(item => item.nearbyNotes)) {
+    if (!routes.has(photo.townPath)) throw new Error('Trabajo cercano sin ficha: ' + photo.townPath);
+    for (const [route, note] of Object.entries(photo.nearbyNotes)) {
+      if (!routes.has(route) || route === photo.townPath || !note.trim()) {
+        throw new Error('Nota de trabajo cercano no válida: ' + route);
+      }
+      const file = path.join(root, route.slice(1));
+      const html = fs.readFileSync(file, 'utf8');
+      const diagnostics = /<section\b[^>]*id="soluciones-tecnicas"[^>]*>[\s\S]*?<\/section>/;
+      if (!diagnostics.test(html)) throw new Error('Falta el bloque de diagnóstico en ' + route);
+      const noteBlock = `<div class="town-extra-diagnostics" data-nearby-work-note="${esc(photo.file)}"><h3>Qué comprobar cuando falla la TDT</h3><p>${esc(note)}</p><p><a href="${esc(photo.townPath)}#galeria">Ver el trabajo de televisión en ${esc(photo.town)} →</a></p></div>`;
+      fs.writeFileSync(file, html.replace(diagnostics, section => section.replace(/<\/section>$/, noteBlock + '</section>')));
+    }
+  }
+}
+
 export function copyWorkPhotos(root='dist') {
   const dest=path.join(root,'assets','galeria');
   fs.mkdirSync(dest,{recursive:true});
@@ -218,6 +236,7 @@ export function applyLocalWork(root='dist') {
     fs.writeFileSync(file,html);
   }
   addNearbyWorkCases(root, manifest, localTowns);
+  addNearbyWorkNotes(root, manifest);
   console.log(`TRABAJOS REALES OK: ${work.photos.length + localPhotos.length + regionalPhotos.length} fotografías propias; portada, ${provinceRoutes.length + localProvinceRoutes.length} provincias y ${linkedTowns.length + additional.length} municipios. Referencias a trabajos cercanos: ${nearbyWorkExamples.length}.`);
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(path.resolve(process.argv[1])).href)applyLocalWork();

@@ -330,6 +330,43 @@
   ],
   "localPhotos": [
     {
+      "file": "central-televes-avant-12-ocana.webp",
+      "thumbnail": "central-televes-avant-12-ocana-mini.webp",
+      "title": "Central programable Televes Avant 12 en Ocaña",
+      "alt": "Central programable Televes Avant 12 montada en un armario de televisión de Ocaña, Toledo",
+      "caption": "En esta instalación de televisión de Ocaña, la central programable Televes Avant 12 está montada en el armario de distribución. La central filtra y amplifica la señal de TDT antes de repartirla por el cableado. Si los mismos canales fallan en varias tomas, conviene comparar la señal que entra en la central con la de salida antes de volver a sintonizar los televisores.",
+      "width": 810,
+      "height": 1440,
+      "original": "C32F272F-E27F-40C1-91C3-9C60059B4AFB.jpg",
+      "sha256": "3c808e53b55f0403c6370117423569ce57ee5d6b1e71987d4f9e77513b478850",
+      "town": "Ocaña",
+      "townPath": "/Antenas-Toledo/ocana.html",
+      "provincePath": "/Antenas-Toledo/",
+      "nearbyNotes": {
+        "/Antenas-Toledo/noblejas.html": "Si varios vecinos pierden los mismos canales, apunta cuáles son y si el fallo coincide en distintos pisos. Esa información ayuda a comprobar si el problema está en la cabecera común.",
+        "/Antenas-Toledo/ontigola.html": "Si falla solo una toma y las demás tienen señal, conviene empezar por el conector y el tramo de cable de esa toma antes de tocar la amplificación.",
+        "/Antenas-Toledo/dosbarrios.html": "Cuando la imagen se corta al encender un equipo o a determinadas horas, anota cuándo sucede y qué canales fallan. Es más útil que resintonizar con la señal inestable.",
+        "/Antenas-Toledo/cabanas-de-yepes.html": "Si hay señal a la salida de la central pero no en las habitaciones más alejadas, conviene comparar tomas del principio y del final del recorrido para localizar la pérdida.",
+        "/Antenas-Toledo/ciruelos.html": "Si el problema aparece después de una tormenta, indica si empezó con la lluvia o tras un corte de luz. La revisión de la entrada de antena y la alimentación ayuda a distinguir ambos casos.",
+        "/Antenas-Toledo/villarrubia-de-santiago.html": "Si tras un cambio de televisor solo desaparecen los canales en ese aparato, compara con otra toma o televisor antes de pedir un ajuste de la cabecera."
+      }
+    },
+    {
+      "file": "cabecera-tdt-residencia-gazteluondo-rekalde.webp",
+      "thumbnail": "cabecera-tdt-residencia-gazteluondo-rekalde-mini.webp",
+      "title": "Sustitución de cabecera de televisión en la residencia Gazteluondo, Bilbao",
+      "alt": "Cabecera anterior de televisión con módulos monocanal Televes en la residencia Gazteluondo de Rekalde, Bilbao",
+      "caption": "En la residencia Gazteluondo, en el barrio de Rekalde (Bilbao), sustituimos la cabecera de televisión por una central nueva. La instalación da servicio a una residencia de unas 100 habitaciones. La foto muestra el equipo anterior, formado por módulos monocanal Televes. Cuando la señal falla en varias habitaciones a la vez, conviene comprobar la cabecera y la distribución común antes de intervenir en cada televisor.",
+      "width": 665,
+      "height": 505,
+      "original": "F695F41D-41E6-40ED-8ED3-9898EDB1CBF8.jpg",
+      "sha256": "4adeff9625298e72b04f2058d22bfbec2a6d87be3ca31fff1652ca702b13d1a0",
+      "town": "Bilbao",
+      "locality": "Rekalde (Bilbao)",
+      "townPath": "/Antenas-Bizkaia/bilbao.html",
+      "provincePath": "/Antenas-Bizkaia/"
+    },
+    {
       "file": "antena-rover-previo-quintana-martin-galindez.webp",
       "thumbnail": "antena-rover-previo-quintana-martin-galindez-mini.webp",
       "title": "Instalación de antena Rover con previo de mástil en Quintana Martín Galíndez",
