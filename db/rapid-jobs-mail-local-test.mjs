@@ -9,6 +9,12 @@ const env={SUPABASE_URL:'https://example.invalid',SUPABASE_ANON_KEY:'anon-local'
 const mockUser={rpc:async()=>({data:{role},error:null})};
 const mockSvc={rpc:async(_,args)=>{calls.push(args);switch(args.p_action){case 'claim':{const n=claim;claim=null;return {data:n}}case 'invite_lookup':return{data:invite};default:return{data:{ok:true}}}},auth:{admin:{generateLink:async()=>({data:{user:{id:profile},properties:{hashed_token:'test-token-only-local-abcdefghijklmn'}}})}}};
 vm.runInNewContext(compiled.outputText,{Deno:{env:{get:k=>env[k]},serve:h=>handler=h},createClient:(u,k)=>k==='anon-local'?mockUser:mockSvc,Response,Request,AbortSignal,crypto,TextEncoder,Uint8Array,Array,Date,JSON,encodeURIComponent,fetch:async(url,o)=>{sent.push({url,body:JSON.parse(o.body),idem:o.headers['Idempotency-Key']});return new Response('{}',{status:providerOk?200:400})}});
+for(const origin of ['https://www.antenasrapid.com','https://antenasrapid.com','https://antenasrapid.netlify.app']){
+ const preflight=await handler(new Request('https://example.invalid',{method:'OPTIONS',headers:{origin,'Access-Control-Request-Method':'POST'}}));
+ assert.equal(preflight.status,204);assert.equal(preflight.headers.get('Access-Control-Allow-Origin'),origin);
+}
+const denied=await handler(new Request('https://example.invalid',{method:'OPTIONS',headers:{origin:'https://example.invalid'}}));
+assert.equal(denied.status,403);assert.equal(denied.headers.get('Access-Control-Allow-Origin'),null);
 const req=(action,other={})=>new Request('https://example.invalid',{method:'POST',headers:{origin:'https://www.antenasrapid.com',authorization:'Bearer test'},body:JSON.stringify({action,...other})});
 assert.equal((await handler(req('dispatch'))).status,403);assert.equal(sent.length,0);assert.equal(calls.length,0);
 role='admin';claim={id:profile,lease_token:'test-lease',email:'test@example.invalid',number:7};

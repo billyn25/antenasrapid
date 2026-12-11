@@ -4,8 +4,8 @@ import { createClient } from 'npm:@supabase/supabase-js@2.120.0';
 const origin='https://www.antenasrapid.com';
 const panel=origin+'/central-avisos/';
 const from='Antenas Rapid <antenista@antenasrapid.com>';
-const headers={'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info','Access-Control-Allow-Methods':'POST,OPTIONS','Vary':'Origin','Cache-Control':'no-store','Content-Type':'application/json'};
-const out=(status:number, data:unknown)=>new Response(JSON.stringify(data),{status,headers});
+const allowedOrigins=new Set([origin,'https://antenasrapid.com','https://antenasrapid.netlify.app']);
+const baseHeaders={'Access-Control-Allow-Headers':'authorization,apikey,content-type,x-client-info','Access-Control-Allow-Methods':'POST,OPTIONS','Vary':'Origin','Cache-Control':'no-store','Content-Type':'application/json'};
 const fail=(message:string)=>({ok:false,message});
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const safe=(x:unknown)=>String(x??'').slice(0,50);
@@ -16,7 +16,11 @@ const send=async(key:string,to:string,subject:string,text:string,id:string)=>{
  return r.ok;
 };
 Deno.serve(async req=>{
- if(req.headers.get('origin')!==origin)return out(403,fail('Origen no autorizado.'));
+ const requestOrigin=req.headers.get('origin')||'';
+ const allowed=allowedOrigins.has(requestOrigin);
+ const headers=allowed?{...baseHeaders,'Access-Control-Allow-Origin':requestOrigin}:baseHeaders;
+ const out=(status:number,data:unknown)=>new Response(JSON.stringify(data),{status,headers});
+ if(!allowed)return out(403,fail('Origen no autorizado. Abre la central desde www.antenasrapid.com.'));
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers});
  if(req.method!=='POST')return out(405,fail('Método no permitido.'));
  const bearer=req.headers.get('authorization');if(!bearer?.startsWith('Bearer '))return out(401,fail('Inicia sesión.'));

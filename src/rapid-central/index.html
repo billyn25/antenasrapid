@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bgfeovsljmuckkxbvugu.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <title>Central de avisos y estadísticas · Antenas Rapid</title>
-<link rel="stylesheet" href="/central-avisos/panel.css?v=20261211-zones1"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/report-pdf.js?v=20261209-report3"></script><script defer src="/central-avisos/supabase.js?v=2.120.0"></script><script defer src="/central-avisos/jobs.js?v=20261211-zones1"></script><script defer src="/central-avisos/panel.js?v=20261211-jobs1"></script></head>
+<link rel="stylesheet" href="/central-avisos/panel-20261211-2.css"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/report-pdf.js?v=20261209-report3"></script><script defer src="/central-avisos/supabase.js?v=2.120.0"></script><script defer src="/central-avisos/jobs-20261211-2.js"></script><script defer src="/central-avisos/panel-20261211-2.js"></script></head>
 <body><header class="top"><div class="top-inner"><a href="/"><span class="brand">ANTENAS <b>RAPID</b></span><span class="brand-note">Área privada</span></a><button type="button" id="logout" hidden>Cerrar sesión</button></div></header>
 <main class="wrap">
  <section id="login" class="login card">
@@ -46,11 +46,11 @@
   <section id="leads-section" class="card section"><div class="section-head"><h2 id="leads-title">Avisos del día</h2><span>Consulta preparada para WhatsApp, no envío confirmado.</span></div><div id="leads"></div><button type="button" id="more-leads" class="secondary" hidden>Ver avisos anteriores</button></section></div>
   <div id="job-views" hidden>
    <p id="jobs-status" class="status" role="status" aria-live="polite"></p>
-   <section id="job-editor" class="card job-editor" hidden></section>
+   <dialog id="job-editor" class="card job-editor" aria-labelledby="job-editor-title" hidden></dialog>
    <div id="jobs-view">
     <div class="jobs-summary" id="jobs-summary"></div>
     <section class="card jobs-toolbar"><div class="job-card-head"><h2>Listado de avisos</h2><button id="job-new" class="job-primary" type="button">+ Nuevo aviso</button></div>
-    <div class="jobs-filters"><input id="jobs-search" type="search" placeholder="Buscar cliente, pueblo, número…" aria-label="Buscar aviso"><select id="jobs-state-filter" aria-label="Estado"></select><select id="jobs-tech-filter" aria-label="Antenista"></select></div><div class="job-card-head"><span id="jobs-count" class="fine"></span><div class="job-actions"><button id="jobs-retry-mail" type="button" class="secondary" hidden>Reintentar correos</button><button id="jobs-reload" type="button" class="secondary">Actualizar</button></div></div></section>
+    <div class="jobs-filters"><input id="jobs-search" type="search" placeholder="Buscar cliente, pueblo, número…" aria-label="Buscar aviso"><select id="jobs-state-filter" aria-label="Estado"></select><select id="jobs-tech-filter" aria-label="Antenista"></select><select id="jobs-sort" aria-label="Ordenar avisos"><option value="recent">Última modificación</option><option value="newest">Más nuevos</option><option value="oldest">Más antiguos</option><option value="urgent">Urgentes primero</option><option value="appointment">Próxima cita</option><option value="locality">Pueblo A–Z</option></select></div><div class="job-card-head"><span id="jobs-count" class="fine" aria-live="polite"></span><div class="job-actions"><button id="jobs-reset" class="secondary" type="button">Limpiar filtros</button><button id="jobs-retry-mail" type="button" class="secondary" hidden>Reintentar correos</button><button id="jobs-reload" type="button" class="secondary">Actualizar</button></div></div></section>
     <div id="jobs-list" class="jobs-list"></div>
    </div>
    <div id="techs-view" hidden><div class="job-card-head"><h2>Antenistas</h2><button id="tech-new" type="button" class="job-primary">+ Añadir antenista</button></div><p class="fine">Solo el administrador puede dar de alta y autorizar el acceso de un antenista.</p><div id="technicians-list" class="jobs-list"></div></div>
@@ -58,7 +58,7 @@
   <details class="account-security"><summary>Seguridad de acceso</summary><p class="fine">Gestiona el acceso biométrico desde este dispositivo.</p><button type="button" id="passkey-register" class="secondary" hidden>Añadir clave de acceso</button><p id="passkey-status" class="status" role="status"></p></details>
   <p id="stats-retention" class="fine">Las estadísticas y consultas web se conservan 90 días. La comparación usa periodos completos. Los avisos de trabajo se guardan por separado.</p>
  </section>
-</main><footer>Antenas Rapid · Panel de uso interno</footer>
+</main><footer>Antenas Rapid · Panel de uso interno <span class="fine">· v. 11.12.2</span></footer>
 <section id="report-preview" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
 <div class="report-toolbar"><button type="button" id="close-report" class="secondary">Cerrar</button><button type="button" id="print-report" class="primary">Descargar PDF</button><span>Informe agregado, sin teléfonos ni datos de clientes.</span><span id="report-status" role="status"></span></div>
 <div id="report-content" class="report-paper"></div></section></body></html>
