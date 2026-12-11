@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://bgfeovsljmuckkxbvugu.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'">
 <link rel="manifest" href="/central-avisos/manifest.webmanifest"><link rel="apple-touch-icon" href="/central-avisos/icon-192.png"><meta name="theme-color" content="#15394e"><title>Central de avisos y estadísticas · Antenas Rapid</title>
-<link rel="stylesheet" href="/central-avisos/panel-20261211-9.css"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/report-pdf.js?v=20261209-report3"></script><script defer src="/central-avisos/supabase.js?v=2.120.0"></script><script defer src="/central-avisos/jobs-20261211-9.js"></script><script defer src="/central-avisos/settlements-20261211-9.js"></script><script defer src="/central-avisos/push.js"></script><script defer src="/central-avisos/panel-20261211-9.js"></script></head>
+<link rel="stylesheet" href="/central-avisos/panel-20261211-10.css"><script defer src="/assets/rapid-central-config.js?v=20261209"></script><script defer src="/central-avisos/report-pdf.js?v=20261209-report3"></script><script defer src="/central-avisos/supabase.js?v=2.120.0"></script><script defer src="/central-avisos/jobs-20261211-9.js"></script><script defer src="/central-avisos/settlements-20261211-9.js"></script><script defer src="/central-avisos/push.js"></script><script defer src="/central-avisos/panel-20261211-10.js"></script></head>
 <body><header class="top"><div class="top-inner"><a id="panel-home" href="/central-avisos/" aria-label="Volver a la central de avisos"><span class="brand">ANTENAS <b>RAPID</b></span><span class="brand-note">Área privada</span></a><div class="top-account"><span id="account-role" class="account-role" hidden></span><button type="button" id="logout" hidden>Cerrar sesión</button></div></div></header>
 <main class="wrap">
  <section id="login" class="login card">
@@ -28,7 +28,7 @@
    <div id="period-actions" class="heading-actions"><button type="button" id="refresh" class="secondary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg>Actualizar</button><button type="button" id="report-button" class="export-client" aria-label="Informe para clientes en PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Informe PDF</button></div>
    <p id="load-status" class="status" role="status" aria-live="polite"></p>
   </div>
-  <div id="stats-coverage" class="coverage card"><strong id="coverage-title">Periodo de medición</strong><p id="coverage-note"></p></div><div id="stats-view"><p class="section-note">Las visitas y acciones se miden con permiso. Los avisos guardados se cuentan aparte. Un clic no acredita una llamada realizada ni un mensaje enviado.</p>
+  <div id="stats-view">
   <div id="metrics" class="metrics" aria-label="Totales y comparación con periodo anterior"></div>
   <section class="card section trend-section"><div class="section-head"><h2>Evolución diaria</h2><span>Visitas con permiso y páginas vistas</span></div><div class="trend-legend"><span><i aria-hidden="true"></i>Visitas con permiso</span><span><i aria-hidden="true"></i>Páginas vistas</span></div><div id="trend" class="trend"></div></section>
   <div class="grid contact-grid">
@@ -37,13 +37,13 @@
   </div>
   <div class="grid">
    <section class="card section"><h2>Páginas más vistas</h2><div id="pages"></div></section>
-   <section class="card section"><h2>Páginas de entrada</h2><p class="fine">Primera vista registrada de cada sesión en el intervalo.</p><div id="entries"></div></section>
-   <section class="card section"><h2>Procedencia de las visitas</h2><div id="sources"></div><p class="fine">Origen de la primera vista registrada en el intervalo. Entrada interna no significa procedencia externa conocida.</p></section>
+   <section class="card section"><h2>Páginas de entrada</h2><div id="entries"></div></section>
+   <section class="card section"><h2>Procedencia de las visitas</h2><div id="sources"></div></section>
    <section class="card section"><h2>Localidades</h2><div class="table-scroll" id="localities"></div></section>
   </div>
   </div><div id="leads-view" hidden>
-  <section class="card section"><div class="section-head"><div><h2>Consultas por fecha</h2><p class="fine">Selecciona un día para revisar las solicitudes recibidas.</p></div><button type="button" id="export-leads" class="export-private">↓ Exportar avisos (interno)</button></div><p id="export-status" role="status" class="status"></p><p class="private-note">Uso privado: este PDF contiene los teléfonos y detalles del formulario del intervalo seleccionado. No lo envíes como informe de estadísticas.</p><div id="daily" class="daily"></div></section>
-  <section id="leads-section" class="card section"><div class="section-head"><h2 id="leads-title">Consultas del día</h2><span>Solicitudes archivadas al continuar hacia WhatsApp.</span></div><div id="leads"></div><button type="button" id="more-leads" class="secondary" hidden>Ver avisos anteriores</button></section></div>
+  <section class="card section"><div class="section-head"><div><h2>Consultas por fecha</h2></div><button type="button" id="export-leads" class="export-private">↓ Exportar avisos (interno)</button></div><p id="export-status" role="status" class="status"></p><div id="daily" class="daily"></div></section>
+  <section id="leads-section" class="card section"><div class="section-head"><h2 id="leads-title">Consultas del día</h2></div><div id="leads"></div><button type="button" id="more-leads" class="secondary" hidden>Ver avisos anteriores</button></section></div>
   <div id="job-views" hidden>
    <p id="jobs-status" class="status" role="status" aria-live="polite"></p>
    <dialog id="job-editor" class="card job-editor" aria-labelledby="job-editor-title" hidden></dialog>
@@ -58,13 +58,26 @@
   <div id="settlements-view" hidden>
    <section class="card settlement-controls"><div class="settlement-control-head"><h2>Periodo de liquidación</h2><span class="settlement-badge paid">Sin IVA · 30 % mano de obra</span></div>
     <div class="settlement-filters"><label>Mes de finalización<input id="settlement-month" type="month" aria-label="Mes de finalización"></label><label id="settlement-tech-label">Antenista<select id="settlement-tech" aria-label="Antenista de la liquidación"><option value="">Todos los antenistas</option></select></label><button type="button" class="secondary" id="settlement-refresh">Actualizar</button></div>
-    <p class="fine">Solo se contabilizan trabajos terminados o cerrados. Los pagos los registra el administrador cuando los recibe.</p><p id="settlement-status" class="status" role="status" aria-live="polite"></p>
+    <p id="settlement-status" class="status" role="status" aria-live="polite"></p>
    </section><div id="settlement-body"></div>
   </div>
+  <section id="panel-help" class="panel-help" aria-label="Información y ayuda" hidden>
+   <h2>Información y ayuda</h2>
+   <details id="stats-coverage" class="panel-help-item" hidden><summary id="coverage-title">Disponibilidad de datos</summary><div class="panel-help-body"><p id="coverage-note"></p></div></details>
+   <details id="stats-notes-measure" class="panel-help-item" hidden><summary>Cómo se miden las visitas y los contactos</summary><div class="panel-help-body">
+    <p>Las visitas y acciones se miden con permiso. Los avisos guardados se cuentan aparte. Un clic no acredita una llamada realizada ni un mensaje enviado.</p>
+    <dl><dt>Visitas con permiso</dt><dd>Sesiones que permiten medir.</dd><dt>Páginas vistas</dt><dd>Cargas de páginas registradas.</dd><dt>Clics en teléfono y WhatsApp directo</dt><dd>Pulsaciones en los enlaces de contacto.</dd><dt>Aperturas del formulario</dt><dd>Veces que se abre el formulario.</dd><dt>Consultas preparadas</dt><dd>Continuaciones hacia WhatsApp.</dd><dt>Avisos guardados</dt><dd>Consultas de contacto archivadas.</dd></dl>
+    <p>Son conteos de acciones, no un embudo de personas únicas. Las aperturas y consultas pueden repetirse. El ranking de localidades muestra interés, no trabajos contratados, e incluye hasta 100 localidades disponibles en los datos.</p>
+    <p>Las páginas de entrada corresponden a la primera vista registrada de cada sesión en el intervalo. La procedencia es la referencia de esa vista. Entrada interna no significa procedencia externa conocida.</p>
+   </div></details>
+   <details id="stats-notes-leads" class="panel-help-item" hidden><summary>Consultas guardadas y exportación privada</summary><div class="panel-help-body"><p>Selecciona un día para revisar las solicitudes recibidas. Se archivan al continuar hacia WhatsApp, aunque no se confirma el envío del mensaje.</p><p>Uso privado: el PDF interno contiene los teléfonos y detalles del formulario del intervalo seleccionado. No lo envíes como informe de estadísticas.</p></div></details>
+   <details id="stats-retention" class="panel-help-item" hidden><summary>Conservación y comparación de datos</summary><div class="panel-help-body"><p>Las estadísticas y consultas web se conservan 90 días. La comparación usa periodos completos. Los avisos de trabajo se guardan por separado.</p></div></details>
+   <details id="settlement-help" class="panel-help-item" hidden><summary>Cómo funcionan las liquidaciones</summary><div class="panel-help-body"><p>Solo se contabilizan trabajos terminados o cerrados. El 30 % se aplica a la mano de obra sin IVA, sin sumar nada al precio del cliente. Los pagos los registra el administrador cuando los recibe.</p><p>Se agrupan por mes de finalización. La deuda de meses anteriores permanece pendiente hasta su liquidación.</p></div></details>
+  </section>
   <details class="account-security"><summary>Seguridad de acceso</summary><p class="fine">Gestiona el acceso biométrico desde este dispositivo.</p><button type="button" id="passkey-register" class="secondary" hidden>Añadir clave de acceso</button><p id="passkey-status" class="status" role="status"></p></details>
-  <p id="stats-retention" class="fine">Las estadísticas y consultas web se conservan 90 días. La comparación usa periodos completos. Los avisos de trabajo se guardan por separado.</p>
+
  </section>
-</main><footer>Antenas Rapid · Panel de uso interno <span class="fine">· v. 11.12.9</span></footer>
+</main><footer>Antenas Rapid · Panel de uso interno <span class="fine">· v. 11.12.10</span></footer>
 <section id="report-preview" role="dialog" aria-modal="true" aria-labelledby="report-title" hidden>
 <div class="report-toolbar"><button type="button" id="close-report" class="secondary">Cerrar</button><button type="button" id="print-report" class="primary">Descargar PDF</button><span>Informe agregado, sin teléfonos ni datos de clientes.</span><span id="report-status" role="status"></span></div>
 <div id="report-content" class="report-paper"></div></section></body></html>

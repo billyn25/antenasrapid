@@ -141,7 +141,7 @@ test('la gráfica ordena días, conserva ceros registrados y distingue inicio pa
 
 test('contacto y ranking distinguen acciones de avisos reales y ordenan interés, no vistas',async()=>{
  const f=await panelFixture();let flow=f.flatten(f.get('contact-flow'));
- assert.match(flow,/Acciones de contacto 6/);assert.match(flow,/Avisos guardados \(medición independiente\) 1/);assert.match(flow,/no un embudo de personas únicas/);
+ assert.match(flow,/Acciones de contacto 6/);assert.match(flow,/Avisos guardados \(medición independiente\) 1/);assert.doesNotMatch(flow,/no un embudo de personas únicas/);assert.match(fs.readFileSync('src/rapid-central/index.html','utf8'),/<details id="stats-notes-measure"[\s\S]*?no un embudo de personas únicas[\s\S]*?<\/details>/);
  const ranking=f.flatten(f.get('contact-localities'));assert.ok(ranking.indexOf('Coslada')<ranking.indexOf('Alcalá'));
  assert.match(ranking,/Coslada, madrid 5 vistas · 0 tel. · 1 WA · 2 consultas 3/);
 });
@@ -209,3 +209,13 @@ test('la gráfica de más de diez días conserva etiquetas numéricas para las d
 });
 
 test('el colaborador puede consultar sus liquidaciones sin entrar en estadísticas o gestión',async()=>{const f=await panelFixture(false,null,{tech:true,auth:{signInWithPassword:async()=>({data:{session:{access_token:'synthetic',expires_in:3600}}})}});assert.equal(f.get('tab-settlements').hidden,false);f.get('tab-settlements').click();assert.equal(f.get('settlements-view').hidden,false);assert.equal(f.get('job-views').hidden,true);assert.equal(f.get('panel-title').textContent,'Mis liquidaciones');for(const tab of ['stats','leads','techs'])assert.equal(f.get('tab-'+tab).hidden,true);});
+
+test('las notas de medición, conservación y ayuda están al final, plegadas y según la sección',async()=>{
+ const html=fs.readFileSync('src/rapid-central/index.html','utf8');
+ const index=html.indexOf('id="panel-help"');assert.ok(index>html.indexOf('id="settlements-view"'));assert.ok(index>html.indexOf('id="stats-view"'));
+ for(const id of ['stats-coverage','stats-notes-measure','stats-notes-leads','stats-retention','settlement-help']){const tag=html.match(new RegExp('<details id="'+id+'"[^>]*>'))[0];assert.doesNotMatch(tag,/\bopen\b/);assert.ok(html.indexOf(tag)>index);}
+ const f=await panelFixture();f.get('tab-stats').click();assert.equal(f.get('panel-help').hidden,false);assert.equal(f.get('stats-coverage').hidden,false);assert.equal(f.get('stats-notes-measure').hidden,false);assert.equal(f.get('stats-notes-leads').hidden,true);assert.match(f.get('coverage-note').textContent,/Medición iniciada el 9 de diciembre/);assert.doesNotMatch(f.flatten(f.get('metrics')),/Sin comparación disponible/);assert.match(f.flatten(f.get('metrics')),/Visitas con permiso 7/);
+ f.get('tab-leads').click();assert.equal(f.get('stats-notes-measure').hidden,true);assert.equal(f.get('stats-notes-leads').hidden,false);
+ f.get('tab-settlements').click();assert.equal(f.get('settlement-help').hidden,false);assert.equal(f.get('stats-coverage').hidden,true);
+ f.get('tab-jobs').click();assert.equal(f.get('panel-help').hidden,true);
+});

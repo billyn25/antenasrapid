@@ -401,3 +401,19 @@ dialog.job-editor{box-sizing:border-box;max-inline-size:calc(100% - 16px);overfl
 @media(max-width:860px){.settlement-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-filters,.settlement-pay-form{grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-filters button,.settlement-pay-actions{grid-column:1/-1}}
 @media(max-width:700px){.jobs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs-tabs:not(:has(#tab-stats[hidden])) #tab-stats{grid-column:1/-1}.settlement-controls,.settlement-pay,.settlement-section{padding:14px}.settlement-job-amounts{grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-tile{padding:11px}.settlement-tile strong{font-size:21px}.settlement-tech-row{grid-template-columns:minmax(0,1fr) auto}.settlement-tech-row button{grid-column:1/-1}.settlement-pay-actions button{flex:1 1 0}}
 @media(max-width:360px){.settlement-filters,.settlement-pay-form{grid-template-columns:minmax(0,1fr)}.settlement-summary{gap:6px}.settlement-tile strong{font-size:17px}}
+
+/* Information notes live below the operational content, collapsed by default. */
+.panel-help{margin:24px 0 16px;display:grid;gap:8px}
+.panel-help h2{font-size:15px;color:var(--muted);margin:0 0 3px;font-weight:750}
+.panel-help-item{border:1px solid #d8e3e9;border-radius:11px;background:#f5f8fa;min-width:0}
+.panel-help-item summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:11px 14px;font-weight:700;color:#345668;cursor:pointer;list-style:none;font-size:13px}
+.panel-help-item summary::-webkit-details-marker{display:none}
+.panel-help-item summary::after{content:'+';font-size:20px;line-height:1;flex:0 0 auto;color:#557283}
+.panel-help-item[open] summary::after{content:'−'}
+.panel-help-item[open] summary{border-bottom:1px solid var(--line)}
+.panel-help-body{padding:12px 14px;color:var(--muted);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.panel-help-body p{margin:0 0 10px}.panel-help-body p:last-child{margin-bottom:0}
+.panel-help-body dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 12px;margin:12px 0}
+.panel-help-body dt{font-weight:750;color:var(--navy)}.panel-help-body dd{margin:0}
+.metric{min-height:0}.metric-label{min-height:0}.metric strong{margin:4px 0 0}.metric .delta{margin-top:5px}
+@media(max-width:560px){.panel-help{margin-top:20px}.panel-help-body dl{grid-template-columns:minmax(0,1fr);gap:3px}.panel-help-body dd{margin-bottom:7px}}
