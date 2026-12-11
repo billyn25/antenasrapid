@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {explanations} from './service-explanations.mjs';
+import {centralCases} from './central-local-quality.mjs';
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const modules = [
  ['Antenas Televés con dipolo y sistema BOSS','Elegimos la antena según la señal medida: dipolo pasivo o sistema activo BOSS con su alimentación compatible. Comprobamos nivel y calidad para evitar amplificar una señal ya saturada.'],
@@ -50,6 +51,8 @@ const cases = [
  ['La vivienda está en zona de sombra de señal','Primero se identifica qué servicio falta: TDT, conexión móvil o acceso a Internet. Cada uno requiere equipos y soluciones diferentes.', ['Medir o contrastar la señal del servicio que falla.','Valorar recepción exterior y compatibilidad de los equipos.','Estudiar televisión o Internet por satélite cuando corresponda.'], '¿Una parabólica de televisión mejora la cobertura del móvil?', 'No. La televisión por satélite y las comunicaciones móviles son servicios distintos. Para Internet satelital se necesita un terminal y un servicio específicos, además de distribuir la conexión dentro de la vivienda.']
 ];
 export function localCase(name,key) {
+ const local=centralCases[key];
+ if(local)return `<div class="technical-case" data-central-local-case="1"><div><span class="eyebrow">Una consulta de tu zona</span><h3>${esc(local.title)}</h3><p>${esc(local.intro)}</p>${local.href?`<p style="margin-top:16px"><a style="color:inherit;text-decoration:underline;font-weight:700" href="${esc(local.href)}">${esc(local.label)} →</a></p>`:''}</div><ol>${local.steps.map((step,i)=>`<li><span>0${i+1}</span><p>${esc(step)}</p></li>`).join('')}</ol></div>`;
  const item=cases[hash(key+':case')%cases.length];
 
  return `<div class="technical-case" data-case="${cases.indexOf(item)}"><div><span class="eyebrow">Si te ocurre esto</span><h3>${esc(item[0])}</h3><p>${esc(item[1])}</p><span class="case-location">Consulta para ${esc(name)}</span></div><ol>${item[2].map((step,i)=>`<li><span>0${i+1}</span><p>${esc(step)}</p></li>`).join('')}</ol></div>`;
@@ -66,7 +69,9 @@ export function diversifyPage(html,name,key) {
   ['¿Puedo elegir cualquier monitor para cambiar el videoportero?', 'El monitor debe ser compatible con la placa, alimentación y tecnología de la instalación. Una apariencia similar o la misma marca no bastan para garantizar esa compatibilidad.'],
   ['¿Por qué el telefonillo no abre aunque sí recibe llamadas?', 'La llamada y la apertura son funciones distintas. Se comprueban pulsador, conexiones, alimentación y abrepuertas según el sistema, distinguiendo si falla un terminal o toda la comunidad.']
  ][hash(key+':door')%3];
- const faq=`<section class="section wrap faq" id="preguntas"><span class="eyebrow">Antes de decidir</span><h2>Consultas de antenas y porteros en ${esc(name)}</h2>${[...chosen.map(c=>[c[3],c[4]]),door].map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
+ const local=centralCases[key];
+ const faqs=local?[[local.question,local.answer],...chosen.slice(0,2).map(c=>[c[3],c[4]]),door]:[...chosen.map(c=>[c[3],c[4]]),door];
+ const faq=`<section class="section wrap faq" id="preguntas"><span class="eyebrow">Antes de decidir</span><h2>Consultas de antenas y porteros en ${esc(name)}</h2>${faqs.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>`;
  return html.replace(/<section class="section wrap faq" id="preguntas">[\s\S]*?<\/section>/,faq);
 }
 export function technicalBlock(name, key, home=false) {

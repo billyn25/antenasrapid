@@ -39,8 +39,8 @@ const localReferences = {
 const coverageExamples = {
  '/Antenas-Guadalajara/guadalajara.html': {
   streets: 'calle Mayor y plaza de Santo Domingo',
-  file: 'videoportero-fermax-duox-calle-segovia-madrid.webp',
-  label: 'Reparación de un videoportero Fermax DUOX'
+  file: 'portero-tegui-guadalajara.webp',
+  label: 'Reparación de una placa de portero Tegui', own: true
  },
  '/Antenas-Salamanca/salamanca.html': {
   streets: 'Gran Vía y calle Toro',
@@ -54,8 +54,8 @@ const coverageExamples = {
  },
  '/Antenas-Toledo/toledo.html': {
   streets: 'avenida de Europa y calle Comercio',
-  file: 'placa-matricial-fermax-aranjuez-exterior.webp',
-  label: 'Reparación de una placa de portero Fermax'
+  file: 'monitor-tegui-toledo.webp',
+  label: 'Reparación de un videoportero Tegui', own: true
  },
  '/Antenas-Valladolid/valladolid.html': {
   streets: 'paseo de Zorrilla y avenida de Zamora',
@@ -67,6 +67,7 @@ function coverageExampleBlock(example){
  const photo=work.localPhotos.find(item=>item.file===example.file);
  assert(photo?.townPath && photo.town, `Ejemplo sin municipio confirmado: ${example.file}`);
  const href=esc(photo.townPath)+'#galeria';
+ if(example.own)return `<div data-coverage-example><h3>Trabajo real en esta localidad</h3><p><a href="${href}">${esc(example.label)} en ${esc(photo.town)} →</a></p></div>`;
  return `<div data-coverage-example><h3>Ejemplo de un trabajo en otra localidad</h3><p><a href="${href}">${esc(example.label)} en ${esc(photo.town)}</a></p><a href="${href}"><img src="/assets/galeria/${esc(photo.thumbnail)}" width="128" height="${Math.round(photo.height*128/photo.width)}" alt="${esc(photo.alt)}" loading="lazy" decoding="async"></a></div>`;
 }
 export function contextBlock(p){
@@ -120,7 +121,15 @@ export function applyMunicipalContext(root='dist'){
   const html=fs.readFileSync(file,'utf8');
   const directoryHeading=/(<section class="section soft" id="localidades"><div class="wrap" data-locality-search>[\s\S]*?<\/h2>)/;
   assert(directoryHeading.test(html), `Falta el directorio provincial: ${file}`);
-  const note=`<p data-capital-coverage>Si la instalación está en ${esc(town.name)} capital, consulta <a href="${esc(route)}#contexto-municipal">las calles de referencia (${esc(example.streets)}) y un ejemplo de trabajo</a>.</p>`;
+  let note=`<p data-capital-coverage>Si la instalación está en ${esc(town.name)} capital, consulta <a href="${esc(route)}#contexto-municipal">las calles de referencia (${esc(example.streets)}) y un ejemplo de trabajo</a>.</p>`;
+  if(example.own){
+   const province=town.province;
+   const selected=province==='Toledo'?['talavera-de-la-reina','illescas','sesena','bargas','olias-del-rey','torrijos','ocana','sonseca']:['azuqueca-de-henares','alovera','cabanillas-del-campo','marchamalo','villanueva-de-la-torre','yebes','casar-el','siguenza'];
+   const prefix=route.slice(0,route.lastIndexOf('/')+1);
+   const picks=selected.map(slug=>{const p=towns.find(x=>x.path===prefix+slug+'.html');assert(p,slug);return p;});
+   const guide=province==='Toledo'?'En una comunidad de vecinos, conviene determinar primero si la televisión falla en todo el portal o solo en algunas viviendas. En una casa con antena individual, compara las tomas y anota qué canales faltan. Para el portero o videoportero, indica si el problema es de llamada, imagen, conversación o apertura.':'Si necesitas renovar un portero en una comunidad, identifica la tecnología de la placa y si admite vídeo antes de elegir un monitor. Para una avería de televisión, conviene identificar qué múltiplex fallan y si ocurre en otras viviendas; la solución no siempre pasa por sustituir la antena.';
+   note=`<div data-capital-coverage class="town-extra-diagnostics"><h3>Preparar una revisión en ${esc(province)}</h3><p>${guide}</p><p><a href="${esc(route)}#galeria">${esc(example.label)} en ${esc(town.name)}: trabajo real →</a></p><p><strong>Consultas y diagnóstico por localidad:</strong> ${picks.map(p=>`<a href="${esc(p.path)}">${esc(p.name==='Casar, El'?'El Casar':p.name)}</a>`).join(' · ')}</p></div>`;
+  }
   if(!html.includes('data-capital-coverage'))fs.writeFileSync(file,html.replace(directoryHeading,(_,heading)=>heading+note));
  }
  fs.appendFileSync(path.join(root,'assets/site.css'),css);
