@@ -182,7 +182,7 @@ test('los filtros se agrupan por etiqueta y las acciones de seguridad quedan apa
  for(const id of ['end-date','period','start-date','refresh','report-button','passkey-register','passkey-status','load-status'])assert.equal((html.match(new RegExp('id="'+id+'"','g'))||[]).length,1);
  assert.match(html,/<div class="filter-field"><label for="end-date">Hasta<\/label><input id="end-date"/);
  assert.match(html,/<div class="filter-field"><label for="period">Periodo<\/label><select id="period"/);
- assert.match(html,/<div class="heading-actions">[\s\S]*?id="refresh"[\s\S]*?id="report-button"[\s\S]*?<\/div>/);
+ assert.match(html,/<div id="period-actions" class="heading-actions">[\s\S]*?id="refresh"[\s\S]*?id="report-button"[\s\S]*?<\/div>/);
  assert.match(html,/<details class="account-security">[\s\S]*?id="passkey-register"[\s\S]*?id="passkey-status"[\s\S]*?<\/details>/);
 });
 
@@ -199,8 +199,8 @@ test('marca lleva al listado interno sin solicitar nueva sesión ni recargar',as
  assert.match(fs.readFileSync('src/rapid-central/index.html','utf8'),/id="panel-home" href="\/central-avisos\/" /);
 });
 test('consultas web separa el PDF privado del informe estadístico y muestra campos estructurados',async()=>{
- const f=await panelFixture();f.get('tab-leads').click();assert.equal(f.get('report-button').hidden,true);assert.equal(f.get('leads-view').hidden,false);assert.match(f.flatten(f.get('leads')),/Teléfono de contacto.*000000000/);
- f.get('tab-stats').click();assert.equal(f.get('report-button').hidden,false);assert.equal(f.get('stats-view').hidden,false);
+ const f=await panelFixture();const before=f.requests.filter(x=>x.url.endsWith('rapid_dashboard')).length;f.get('tab-leads').click();assert.equal(f.get('report-button').hidden,true);assert.equal(f.get('refresh').hidden,true);assert.equal(f.get('period-actions').hidden,true);assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_dashboard')).length,before+1);assert.equal(f.get('leads-view').hidden,false);assert.match(f.flatten(f.get('leads')),/Teléfono de contacto.*000000000/);
+ f.get('tab-stats').click();assert.equal(f.get('report-button').hidden,false);assert.equal(f.get('refresh').hidden,false);assert.equal(f.get('period-actions').hidden,false);assert.equal(f.get('stats-view').hidden,false);
 });
 test('la gráfica de más de diez días conserva etiquetas numéricas para las dos series',async()=>{
  const days=Array.from({length:12},(_,i)=>({date:'2026-12-'+String(9+i).padStart(2,'0'),visits:i+1,pages:(i+1)*2}));const f=await panelFixture(false,days);

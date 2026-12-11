@@ -9,6 +9,18 @@ const baseHeaders={'Access-Control-Allow-Headers':'authorization,apikey,content-
 const fail=(message:string)=>({ok:false,message});
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const safe=(x:unknown)=>String(x??'').slice(0,50);
+const oneLine=(value:unknown,max:number)=>String(value??'').replace(/[\r\n\t]+/g,' ').trim().slice(0,max);
+const assignmentText=(number:string,summary:Record<string,unknown>|null)=>{
+ const base='Tienes un nuevo aviso asignado: '+number+'.';
+ const footer='\n\nConsulta los detalles y actualiza el estado desde tu área privada:\n'+panel+'\n\nAntenas Rapid';
+ // Legacy attempted notifications retain exactly their previous body and idempotency key.
+ if(!summary)return base+footer;
+ const rows=['Municipio: '+(oneLine(summary.locality,120)||'Sin indicar'),'Servicio: '+(oneLine(summary.service,100)||'Sin indicar'),'Prioridad: '+(summary.priority==='urgente'?'Urgente':'Normal')];
+ const appt=summary.appointment?new Date(String(summary.appointment)):null;
+ if(appt&&Number.isFinite(appt.getTime()))rows.push('Cita prevista: '+new Intl.DateTimeFormat('es-ES',{dateStyle:'full',timeStyle:'short',timeZone:'Europe/Madrid'}).format(appt));
+ else rows.push('Cita prevista: pendiente de concertar');
+ return base+'\n\n'+rows.join('\n')+footer;
+};
 const tokenPattern=/^[a-zA-Z0-9_-]{20,250}$/;
 const send=async(key:string,to:string,subject:string,text:string,id:string)=>{
  const r=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json','Idempotency-Key':id},body:JSON.stringify({from,to:[to],subject,text}),signal:AbortSignal.timeout(15000)});
@@ -44,7 +56,7 @@ Deno.serve(async req=>{
     let ok=false;
     try{
      const number='R-'+safe(n.number).padStart(5,'0');
-     ok=await send(resend,n.email,'Nuevo aviso '+number+' · Antenas Rapid','Tienes un nuevo aviso asignado: '+number+'.\n\nConsulta los detalles y actualiza el estado desde tu área privada:\n'+panel+'\n\nAntenas Rapid','rapid-assignment/'+n.id);
+     ok=await send(resend,n.email,'Nuevo aviso '+number+' · Antenas Rapid',assignmentText(number,n.summary||null),'rapid-assignment/'+n.id);
     }catch{}
     await rpc('result',{id:n.id,lease_token:n.lease_token,sent:ok});
     if(ok)sent++;else{failed++;break;} // don't immediately consume retries

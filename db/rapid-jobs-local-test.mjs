@@ -15,6 +15,7 @@ insert into auth.users values ('${a}','admin@example.invalid',now()),('${b}','a@
 insert into auth.sessions select id,id from auth.users; insert into rapid_private.owners values('${a}');`);
 await db.exec(fs.readFileSync('db/rapid-jobs.sql','utf8'));
 await db.exec(fs.readFileSync('db/rapid-jobs-zones.sql','utf8'));
+await db.exec(fs.readFileSync('db/rapid-jobs-mail-summary.sql','utf8'));
 const as=async id=>{await db.exec('reset role');await db.query("select set_config('request.user_id',$1,false),set_config('request.session_id',$1,false)",[id]);await db.exec('set role authenticated')};
 const api=async (act,p={})=>(await db.query('select public.rapid_jobs_api($1,$2::jsonb) v',[act,JSON.stringify(p)])).rows[0].v;
 await as(a); assert.equal((await api('role')).role,'admin');
@@ -47,8 +48,10 @@ await db.exec('reset role; set role anon');await assert.rejects(api('role'),/per
 await db.exec('reset role');
 const mail=async(act,p={})=>(await db.query('select public.rapid_jobs_mail_service($1,$2::jsonb) v',[act,JSON.stringify(p)])).rows[0].v;
 await as(a);await assert.rejects(mail('claim'),/permission denied/);await db.exec('reset role; set role service_role');
-const claim=await mail('claim');assert.equal(claim.email,'a@example.invalid');assert.equal(claim.number,j.number);assert.equal(await mail('claim'),null);
-assert.equal((await mail('result',{id:claim.id,lease_token:claim.lease_token,sent:true})).ok,true);
+const claim=await mail('claim');assert.equal(claim.email,'a@example.invalid');assert.equal(claim.number,j.number);assert.equal(claim.summary.locality,'Localidad ficticia');assert.equal(claim.summary.service,'TDT');assert.deepEqual(Object.keys(claim.summary).sort(),['appointment','locality','priority','service']);assert.equal(await mail('claim'),null);
+await mail('result',{id:claim.id,lease_token:claim.lease_token,sent:false});
+await db.exec('reset role');await db.query('update rapid_jobs.jobs set service=$1 where id=$2',['Otro servicio',j.id]);await db.exec('set role service_role');const retry=await mail('claim');assert.equal(retry.summary.service,'TDT');assert.deepEqual(retry.summary,claim.summary);
+assert.equal((await mail('result',{id:retry.id,lease_token:retry.lease_token,sent:true})).ok,true);
 await db.exec('reset role');
 assert.equal((await db.query("select count(*)::int n from rapid_jobs.notification_queue where status='cancelled'")).rows[0].n,3);
 console.log('OK: migración y flujo sintético; administrador, dos técnicos, ajeno, anónimo, reasignación, bajas, importes y revisión.');
