@@ -9,7 +9,7 @@
  const $=id=>document.getElementById(id);
  const el=(tag,cls='',text='')=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n;};
  const button=(text,callback,cls='secondary')=>{const b=el('button',cls,text);b.type='button';b.addEventListener('click',callback);return b;};
- let api=null, mail=null, push=null, pushCounts=null, lastMailNote=null, role=null, generation=0, data={jobs:[],technicians:[]}, search='', stateFilter='', techFilter='', groupFilter='', sortMode='recent', editorEpoch=0, editorBusy=false;
+ let api=null, mail=null, push=null, pushCounts=null, lastMailNote=null, role=null, generation=0, data={jobs:[],technicians:[]}, search='', stateFilter='', techFilter='', groupFilter='', sortMode='newest', editorEpoch=0, editorBusy=false;
  const inviteFeedback=new Map(),invitePending=new Set();let techSearch='',techStatus='';
  function notify(text,error=false){const n=$('jobs-status');n.textContent=text;n.classList.toggle('error',error);}
  function formField(form,label,name,value='',type='text',options=null,required=false) {
@@ -93,6 +93,9 @@
   add('Trabajo realizado',j.work_done);add('Material y observaciones',j.material_detail);for(const [label,key] of [['Desplazamiento','transport_cents'],['Material','material_cents'],['Mano de obra','labor_cents'],['Otros gastos','extra_cents'],['Total cliente','client_total_cents'],['Importe antenista','tech_total_cents']])add(label,euros(j[key]));if(role==='admin')add('Diferencia',euros((Number(j.client_total_cents)||0)-(Number(j.tech_total_cents)||0)));
   add('Cobro',payments[j.payment_state]);box.append(info);revealEditor(box);
  }
+ function arrivalDay(value){const date=new Date(value||'');if(!Number.isFinite(date.getTime()))return '';const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(date);return ['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');}
+ function arrivalTime(value){const date=new Date(value||'');return Number.isFinite(date.getTime())?new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit',hour12:false}).format(date):'—';}
+ function dayTitle(key){if(!key)return 'Sin fecha de entrada';const date=new Date(key+'T12:00:00Z'),today=arrivalDay(new Date()),yesterday=new Date(today+'T12:00:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);const prior=arrivalDay(yesterday);const label=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);return (key===today?'Hoy · ':key===prior?'Ayer · ':'')+label;}
  function formatDate(value){const d=new Date(value||'');return Number.isFinite(d.getTime())?d.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):'';}
   function jobFields(form,j={}) {
   formField(form,'Cliente','customer',j.customer);
@@ -146,7 +149,7 @@
  function jobCard(j){
   const closed=['cerrado','cancelado'].includes(j.state),card=el('article','card job-card job-state-'+j.state+(j.priority==='urgente'&&!closed?' job-urgent':''));
   const head=el('div','job-card-head job-header'),title=el('div','job-title'),reference=el('div','job-reference');
-  reference.append(el('span','job-number',num(j)));if(j.priority==='urgente')reference.append(el('span','job-badge urgent','Urgente'));
+  reference.append(el('span','job-number',num(j)));if(j.created_at){const stamp=el('time','job-arrival-time','Entrada '+(['newest','oldest'].includes(sortMode)?arrivalTime(j.created_at):formatDate(j.created_at)));stamp.dateTime=j.created_at;reference.append(stamp);}if(j.priority==='urgente')reference.append(el('span','job-badge urgent','Urgente'));
   title.append(reference,el('h3','',j.service),chip(j.locality,'job-locality','pin'));
   head.append(title,el('span','job-badge job-status state-'+j.state,states[j.state]||j.state));card.append(head);
   const meta=el('div','job-meta job-meta-chips');
@@ -159,14 +162,15 @@
   const phone=String(j.phone||'').trim(),dial=phone.replace(/[^+0-9]/g,'');
   if(/^\+?\d{6,15}$/.test(dial)){const link=el('a','job-call');link.href='tel:'+dial;link.setAttribute('aria-label','Llamar al cliente: '+phone);link.append(glyph('phone'));const label=el('span','job-call-label');label.append(el('strong','','Llamar'),el('small','',phone));link.append(label);customer.append(link);}else if(phone)customerText.append(el('span','job-address',phone));
   card.append(customer);
-  if(j.description){const desc=el('div','job-desc-box');desc.append(el('span','job-mini-label','Avería / solicitud'),el('p','job-description',j.description));card.append(desc);}
+
   const amounts=el('div','job-amounts job-costs');
   const delta=(Number(j.client_total_cents)||0)-(Number(j.tech_total_cents)||0);
   for(const [label,value,cls] of [['Total cliente',j.client_total_cents,'cost-client'],['Importe antenista',j.tech_total_cents,'cost-tech'],...(role==='admin'?[['Diferencia',delta,delta>0?'cost-positive':delta<0?'cost-negative':'cost-neutral']]:[])]){
    const col=el('div','job-cost '+cls);col.append(el('small','',label),el('strong','',euros(value)));amounts.append(col);
   }card.append(amounts);
+  if(j.description){const desc=el('div','job-desc-box');desc.append(el('span','job-mini-label','Avería / solicitud'),el('p','job-description',j.description));card.append(desc);}
   const footer=el('div','job-footer'),info=el('div','job-footer-info');
-  if(j.created_at)info.append(chip('Alta · '+formatDate(j.created_at),'job-created','calendar'));
+
   if(role==='admin'&&j.email_status){const statusText={pending:'pendiente',sending:'enviando',sent:'enviado',failed:'error de envío',cancelled:'cancelado'}[j.email_status]||j.email_status;info.append(chip('Correo: '+statusText,'job-email mail-'+j.email_status,'mail'));}
   if(info.childNodes.length)footer.append(info);
   const actions=el('div','job-actions job-main-actions');actions.append(button('Ver aviso',()=>view(j),'secondary'));
@@ -184,16 +188,26 @@
   const filtered=data.jobs.filter(j=>(!stateFilter||j.state===stateFilter)&&(!groupFilter||stateGroups[groupFilter]?.includes(j.state))&&(!techFilter||(techFilter==='none'?!j.technician_id:j.technician_id===techFilter))&&(!search||zoneKey([num(j),j.number,j.customer,j.locality,j.service,j.phone,j.address].join(' ')).includes(search)));
   const time=(v,fallback=0)=>{const n=Date.parse(v);return Number.isFinite(n)?n:fallback;};
   const recent=(a,b)=>time(b.updated_at)-time(a.updated_at)||Number(b.number)-Number(a.number);
-  filtered.sort((a,b)=>{switch(sortMode){case 'newest':return time(b.created_at)-time(a.created_at)||recent(a,b);case 'oldest':return time(a.created_at)-time(b.created_at)||Number(a.number)-Number(b.number);case 'urgent':return Number(b.priority==='urgente')-Number(a.priority==='urgente')||recent(a,b);case 'appointment':{const now=Date.now(),next=j=>{const t=time(j.appointment,Infinity);return t>=now?t:Infinity;};return next(a)-next(b)||recent(a,b);}case 'locality':return String(a.locality||'').localeCompare(String(b.locality||''),'es')||recent(a,b);default:return recent(a,b);}});
+  filtered.sort((a,b)=>{switch(sortMode){case 'newest':return time(b.created_at)-time(a.created_at)||Number(b.number)-Number(a.number);case 'oldest':return time(a.created_at)-time(b.created_at)||Number(a.number)-Number(b.number);case 'urgent':return Number(b.priority==='urgente')-Number(a.priority==='urgente')||recent(a,b);case 'appointment':{const now=Date.now(),next=j=>{const t=time(j.appointment,Infinity);return t>=now?t:Infinity;};return next(a)-next(b)||recent(a,b);}case 'locality':return String(a.locality||'').localeCompare(String(b.locality||''),'es')||recent(a,b);default:return recent(a,b);}});
   $('jobs-count').textContent=filtered.length+' de '+data.jobs.length+' avisos';
-  $('jobs-reset').hidden=!(groupFilter||stateFilter||techFilter||search||sortMode!=='recent');
+  $('jobs-reset').hidden=!(groupFilter||stateFilter||techFilter||search||sortMode!=='newest');
   const summary=$('jobs-summary');summary.replaceChildren();
   for(const [key,label] of [['','Todos'],['pending','Pendientes'],['active','En marcha'],['done','Terminados'],['cancelled','Cancelados']]){
    const count=key?data.jobs.filter(j=>stateGroups[key].includes(j.state)).length:data.jobs.length;
    const n=button('',()=>{groupFilter=key;stateFilter='';$('jobs-state-filter').value='';render();},'card jobs-kpi group-'+(key||'all'));
    n.setAttribute('aria-pressed',String(!stateFilter&&groupFilter===key));n.append(el('span','',label),el('strong','',String(count)));summary.append(n);
   }
-   for(const j of filtered)list.append(jobCard(j));if(!filtered.length)list.append(el('p','card jobs-empty','No hay avisos en esta selección.'));
+   const chronological=['newest','oldest'].includes(sortMode);
+   list.classList.toggle('is-chronological',chronological);
+   const dayCounts=new Map();if(chronological)for(const j of filtered){const day=arrivalDay(j.created_at);dayCounts.set(day,(dayCounts.get(day)||0)+1);}
+   let lastDay=null;
+   for(const j of filtered){
+    if(chronological){const day=arrivalDay(j.created_at);if(day!==lastDay){lastDay=day;const h=el('div','job-day-heading');h.append(el('h3','',dayTitle(day)),el('span','job-day-count',dayCounts.get(day)+(dayCounts.get(day)===1?' aviso':' avisos')));list.append(h);}}
+    list.append(jobCard(j));
+   }
+   if(!filtered.length)list.append(el('p','card jobs-empty','No hay avisos en esta selección.'));
+   const orderLabels={newest:'Entrada: más recientes primero',oldest:'Entrada: más antiguos primero',recent:'Última modificación',urgent:'Urgentes primero',appointment:'Próxima cita',locality:'Pueblo A–Z'};
+   $('jobs-order-note').textContent=orderLabels[sortMode]||orderLabels.newest;
   const techs=$('technicians-list');techs.replaceChildren();
   if(role==='admin'){const select=$('jobs-tech-filter');select.replaceChildren();for(const [v,l] of [['','Todos los antenistas'],['none','Sin asignar'],...data.technicians.map(t=>[t.id,t.name])]){const o=el('option','',l);o.value=v;select.append(o);}select.value=techFilter;
    const available=t=>t.active&&t.linked&&!t.activation_required&&t.invitation_status==='established';
@@ -229,9 +243,9 @@
  function editZones(t){if(role!=='admin')return;showEditor('Zonas de trabajo · '+t.name,f=>zonesField(f,t.zones),p=>api('set_technician_zones',{id:t.id,zones:p.zones,previous_zones:t.zones||''}));}
  function addTech(){if(role!=='admin')return;showEditor('Dar de alta antenista',f=>{formField(f,'Nombre','name','','text',null,true);formField(f,'Correo','email','','email',null,true);formField(f,'Teléfono','phone','','tel');zonesField(f);},async p=>{const t=await api('add_technician',p);if(mail){try{const r=await mail('invite',{id:t.id});lastMailNote=r.linked?'Cuenta vinculada. Puede iniciar sesión.':'Invitación enviada. Pendiente de confirmar recepción.';inviteFeedback.set(t.id,{text:lastMailNote,error:false});}catch(e){lastMailNote='Antenista guardado. '+(e.message||'Invitación pendiente.');inviteFeedback.set(t.id,{text:lastMailNote,error:true});}}});}
  function mount(){for(const [v,l] of [['','Todos los estados'],...Object.entries(states)]){const o=el('option','',l);o.value=v;$('jobs-state-filter').append(o);}
-  $('jobs-search').addEventListener('input',e=>{search=zoneKey(e.target.value);render();});$('jobs-state-filter').addEventListener('change',e=>{stateFilter=e.target.value;groupFilter='';render();});$('jobs-tech-filter').addEventListener('change',e=>{techFilter=e.target.value;render();});$('jobs-sort').addEventListener('change',e=>{sortMode=e.target.value;render();});$('tech-search').addEventListener('input',e=>{techSearch=zoneKey(e.target.value);render();});$('tech-status-filter').addEventListener('change',e=>{techStatus=e.target.value;render();});$('jobs-reset').addEventListener('click',()=>{search=stateFilter=techFilter=groupFilter='';sortMode='recent';$('jobs-search').value='';$('jobs-state-filter').value='';$('jobs-sort').value='recent';render();});$('job-editor').addEventListener('cancel',e=>{e.preventDefault();closeEditor();});$('job-new').addEventListener('click',()=>create());$('tech-new').addEventListener('click',addTech);$('jobs-reload').addEventListener('click',()=>refresh().catch(e=>notify(e.message,true)));$('jobs-retry-mail').addEventListener('click',async()=>{if(role!=='admin')return;lastMailNote=null;await dispatch();await refresh();notify(lastMailNote||'No hay notificaciones pendientes.');});
+  $('jobs-search').addEventListener('input',e=>{search=zoneKey(e.target.value);render();});$('jobs-state-filter').addEventListener('change',e=>{stateFilter=e.target.value;groupFilter='';render();});$('jobs-tech-filter').addEventListener('change',e=>{techFilter=e.target.value;render();});$('jobs-sort').addEventListener('change',e=>{sortMode=e.target.value;render();});$('tech-search').addEventListener('input',e=>{techSearch=zoneKey(e.target.value);render();});$('tech-status-filter').addEventListener('change',e=>{techStatus=e.target.value;render();});$('jobs-reset').addEventListener('click',()=>{search=stateFilter=techFilter=groupFilter='';sortMode='newest';$('jobs-search').value='';$('jobs-state-filter').value='';$('jobs-sort').value='newest';render();});$('job-editor').addEventListener('cancel',e=>{e.preventDefault();closeEditor();});$('job-new').addEventListener('click',()=>create());$('tech-new').addEventListener('click',addTech);$('jobs-reload').addEventListener('click',()=>refresh().catch(e=>notify(e.message,true)));$('jobs-retry-mail').addEventListener('click',async()=>{if(role!=='admin')return;lastMailNote=null;await dispatch();await refresh();notify(lastMailNote||'No hay notificaciones pendientes.');});
  }
- function clear(){generation++;inviteFeedback.clear();invitePending.clear();api=null;mail=null;push=null;pushCounts=null;lastMailNote=null;role=null;data={jobs:[],technicians:[]};search=stateFilter=techFilter=groupFilter=techSearch=techStatus='';sortMode='recent';$('tech-search').value='';$('tech-status-filter').value='';$('tech-summary').replaceChildren();$('tech-count').textContent='';closeEditor(true);for(const id of ['jobs-list','jobs-summary','technicians-list'])$(id).replaceChildren();$('jobs-sort').value='recent';$('jobs-search').value='';$('jobs-state-filter').value='';notify('');}
+ function clear(){generation++;inviteFeedback.clear();invitePending.clear();api=null;mail=null;push=null;pushCounts=null;lastMailNote=null;role=null;data={jobs:[],technicians:[]};search=stateFilter=techFilter=groupFilter=techSearch=techStatus='';sortMode='newest';$('tech-search').value='';$('tech-status-filter').value='';$('tech-summary').replaceChildren();$('tech-count').textContent='';closeEditor(true);for(const id of ['jobs-list','jobs-summary','technicians-list'])$(id).replaceChildren();$('jobs-sort').value='newest';$('jobs-search').value='';$('jobs-state-filter').value='';notify('');}
  function start(r,call,send,notifyPush){clear();role=r;api=call;mail=send||null;push=notifyPush||null;$('jobs-retry-mail').hidden=r!=='admin';$('job-new').hidden=r!=='admin';$('tech-new').hidden=r!=='admin';$('jobs-tech-filter').hidden=r!=='admin';return refresh();}
  window.RapidJobs={mount,start,clear,create,refresh,money,closeEditor};
 })();
