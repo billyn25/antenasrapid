@@ -363,3 +363,41 @@ dialog.job-editor{box-sizing:border-box;max-inline-size:calc(100% - 16px);overfl
 @media(max-width:700px){.job-form{grid-template-columns:minmax(0,1fr)}.job-editor-head{top:0}.job-month-heading{padding:12px}.month-tile{padding:9px 7px}.month-tile strong{font-size:16px}.month-tile small{font-size:11px}.job-field input[type=datetime-local]{font-size:16px}}
 @media(max-width:350px){.job-month-totals{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:861px){.jobs-filters{grid-template-columns:minmax(180px,1.5fr) repeat(4,minmax(0,1fr))}}
+
+/* End-of-month settlement workspace, mobile first. */
+.jobs-tabs{grid-template-columns:repeat(5,minmax(0,1fr))}
+.jobs-tabs:has(#tab-stats[hidden]){grid-template-columns:repeat(2,minmax(0,1fr))}
+.settlement-controls,.settlement-section,.settlement-pay{padding:18px;margin:12px 0}
+.settlement-control-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.settlement-control-head h2,.settlement-section h2,.settlement-pay h2{margin:0;color:var(--navy)}
+.settlement-controls .fine,.settlement-section .fine,.settlement-pay .fine{margin:8px 0 0}
+.settlement-filters,.settlement-pay-form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:end}
+.settlement-filters label,.settlement-pay-form label{min-width:0;margin:0;font-size:13px;color:var(--navy)}
+.settlement-filters input,.settlement-filters select,.settlement-pay-form input{display:block;width:100%;max-width:100%;min-width:0;min-inline-size:0;margin-top:5px;min-height:44px;font-size:16px}
+.settlement-filters input[type=month],.settlement-pay-form input[type=date]{appearance:none;-webkit-appearance:none;text-align:left;overflow:hidden}
+.settlement-filters input::-webkit-date-and-time-value,.settlement-pay-form input::-webkit-date-and-time-value{min-width:0;text-align:left;overflow:hidden}
+.settlement-filters button,.settlement-pay-form button{min-height:44px}
+.settlement-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.settlement-tile{background:#fff;border:1px solid #d6e2e9;border-top:3px solid #7290a2;border-radius:12px;padding:14px;min-width:0;display:grid;gap:5px}
+.settlement-tile small{font-size:12px;font-weight:700;color:#426073;line-height:1.35}
+.settlement-tile strong{font-size:24px;color:var(--navy);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.settlement-tile.paid{background:#edf7ef;border-top-color:#398660}.settlement-tile.paid strong{color:#216343}
+.settlement-tile.pending{background:#fff3e0;border-top-color:#c67f35}.settlement-tile.pending strong{color:#845015}
+.settlement-tech-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,auto) auto;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.settlement-tech-row:last-child{border-bottom:0}.settlement-tech-row small,.settlement-receipt small{display:block}.settlement-tech-row strong{color:var(--navy)}
+.settlement-tech-balance{color:#845015!important;font-variant-numeric:tabular-nums}.settlement-tech-row button{min-height:44px;font-size:13px}
+.settlement-pay{border-color:#c1dac9;background:#f6faf7}.settlement-pay-form{margin-top:12px}
+.settlement-pay-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.settlement-pay-actions button{font-size:13px}
+.settlement-job{border:1px solid #dae5ea;border-radius:11px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
+.settlement-job-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.settlement-job-head strong{color:var(--navy)}
+.settlement-job-head small{display:block}.settlement-job-amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:10px}
+.settlement-job-amounts>div{background:#f1f5f7;border-radius:8px;padding:8px;min-width:0}.settlement-job-amounts small,.settlement-job-amounts strong{display:block;line-height:1.3}.settlement-job-amounts small{font-size:11px;color:var(--muted)}.settlement-job-amounts strong{color:var(--navy);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.settlement-badge{display:inline-flex;border-radius:999px;padding:5px 10px;font-size:11px;font-weight:800;white-space:nowrap;background:#eef3f6;color:var(--navy)}
+.settlement-badge.paid{background:#e2f2e7;color:#216343}.settlement-badge.pending,.settlement-badge.partial{background:#fff0d8;color:#87520e}.settlement-badge.review{background:#fce8e8;color:#9d383c}
+.settlement-prior{color:#78511d;background:#fff3e2;border-radius:7px;padding:3px 7px;display:inline-block;font-weight:700;margin-top:6px;font-size:11px}
+.settlement-receipt{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.settlement-receipt-detail{grid-column:1/-1;color:var(--navy);font-size:12px}.settlement-receipt-detail summary{cursor:pointer}
+#settlement-status:empty{display:none}
+@media(max-width:860px){.settlement-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-filters,.settlement-pay-form{grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-filters button,.settlement-pay-actions{grid-column:1/-1}}
+@media(max-width:700px){.jobs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs-tabs:not(:has(#tab-stats[hidden])) #tab-stats{grid-column:1/-1}.settlement-controls,.settlement-pay,.settlement-section{padding:14px}.settlement-job-amounts{grid-template-columns:repeat(2,minmax(0,1fr))}.settlement-tile{padding:11px}.settlement-tile strong{font-size:21px}.settlement-tech-row{grid-template-columns:minmax(0,1fr) auto}.settlement-tech-row button{grid-column:1/-1}.settlement-pay-actions button{flex:1 1 0}}
+@media(max-width:360px){.settlement-filters,.settlement-pay-form{grid-template-columns:minmax(0,1fr)}.settlement-summary{gap:6px}.settlement-tile strong{font-size:17px}}

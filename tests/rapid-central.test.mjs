@@ -16,7 +16,7 @@ function trackerFixture(choice=null, options={}) {
  const document={referrer:'https://unknown.person.example/page?x=private',querySelector:s=>s.includes('canonical')?{href:'https://www.antenasrapid.com/antenas-madrid/alcala-de-henares'}:banner,querySelectorAll:()=>[settings],addEventListener:(k,h)=>handlers[k]=h};
  const cookieJar=options.cookieJar||{value:''};
  Object.defineProperty(document,'cookie',{get:()=>cookieJar.value,set:s=>{cookieJar.value=s.split(';')[0];}});
- const window={RapidJobs:{mount(){},start:async()=>{},clear(){},create(){}},RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},addEventListener:(k,h)=>handlers[k]=h};const fetch=(url,opts)=>{events.push({url,opts,p:JSON.parse(opts.body).p});return Promise.resolve({ok:true,json:()=>Promise.resolve(true)});};
+ const window={RapidJobs:{mount(){},start:async()=>{},clear(){},create(){},refresh:async()=>{}},RapidSettlements:{mount(){},start(){},clear(){},load:async()=>{}},RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},addEventListener:(k,h)=>handlers[k]=h};const fetch=(url,opts)=>{events.push({url,opts,p:JSON.parse(opts.body).p});return Promise.resolve({ok:true,json:()=>Promise.resolve(true)});};
  vm.runInNewContext(tracker,{window,location,document,localStorage,sessionStorage,crypto:{randomUUID},fetch,URL});
  return {window,accept,reject,settings,banner,events,handlers,sessionStorage,localStorage,cookieJar};
 }
@@ -47,7 +47,7 @@ async function panelFixture(empty=false,customRows=null,biometric=null){
  get('period').value='7';get('login-form').querySelector=()=>node('button');
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const today=['year','month','day'].map(t=>date.find(x=>x.type===t).value).join('-');
- let downloads=0;const generated=[];const window={RapidJobs:{mount(){},start:async()=>{},clear(){},create(){}},RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
+ let downloads=0;const generated=[];const window={RapidJobs:{mount(){},start:async()=>{},clear(){},create(){},refresh:async()=>{}},RapidSettlements:{mount(){},start(){},clear(){},load:async()=>{}},RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
  if(biometric){window.location={origin:"https://www.antenasrapid.com"};window.PublicKeyCredential=function(){};window.supabase={createClient:(url,key,opts)=>{biometric.options=opts;return {auth:biometric.auth};}};}
  const sessionStorage=storage();const requests=[];
  const document={getElementById:get,createElement:node,createElementNS:(_,tag)=>node(tag),body:node('body'),addEventListener:(n,h)=>handlers[n]=h};
@@ -207,3 +207,5 @@ test('la gráfica de más de diez días conserva etiquetas numéricas para las d
  const chart=f.get('trend').children[0].children[0],groups=chart.children.filter(x=>x.tag==='g');
  assert.equal(groups.length,12);for(const g of groups)assert.equal(g.children.filter(x=>x.tag==='text'&&String(x.attributes.class).includes('chart-value')).length,2);
 });
+
+test('el colaborador puede consultar sus liquidaciones sin entrar en estadísticas o gestión',async()=>{const f=await panelFixture(false,null,{tech:true,auth:{signInWithPassword:async()=>({data:{session:{access_token:'synthetic',expires_in:3600}}})}});assert.equal(f.get('tab-settlements').hidden,false);f.get('tab-settlements').click();assert.equal(f.get('settlements-view').hidden,false);assert.equal(f.get('job-views').hidden,true);assert.equal(f.get('panel-title').textContent,'Mis liquidaciones');for(const tab of ['stats','leads','techs'])assert.equal(f.get('tab-'+tab).hidden,true);});

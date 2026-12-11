@@ -14,7 +14,7 @@ await w.RapidJobs.start('admin',api);
 const headings=[...d.querySelectorAll('.job-month-heading')];assert.equal(headings.length,2);assert.match(headings[0].textContent,/Diciembre de 2026/);assert.match(headings[0].querySelector('.month-pending').textContent,/30,00/);assert.match(headings[1].querySelector('.month-pending').textContent,/60,00/);
 assert.match(d.querySelector('.job-costs').textContent,/170,00.*170,00.*30,00/);
 const select=$('jobs-month-filter');select.value='2026-12';select.dispatchEvent(new w.Event('change'));assert.equal(d.querySelectorAll('.job-card').length,1);
-const settle=[...d.querySelectorAll('.job-card button')].find(b=>b.textContent==='Registrar liquidación');settle.click();await new Promise(r=>setTimeout(r,0));assert.match(d.querySelector('.month-paid').textContent,/30,00/);assert.match(d.querySelector('.month-pending').textContent,/0,00/);
+assert.ok(![...d.querySelectorAll('.job-card button')].some(b=>b.textContent==='Registrar liquidación'));received=3000;await w.RapidJobs.refresh();assert.match(d.querySelector('.month-paid').textContent,/30,00/);assert.match(d.querySelector('.month-pending').textContent,/0,00/);
 [...d.querySelectorAll('.job-card button')].find(b=>b.textContent==='Actualizar trabajo').click();assert.ok(d.querySelector('[name=appointment]'));assert.equal(d.activeElement.textContent,'Cerrar');assert.match(d.querySelector('.job-total').textContent,/170,00.*30,00/);
 w.RapidJobs.closeEditor();actions=[];await w.RapidJobs.start('technician',api);
 assert.deepEqual(actions,['list']);assert.doesNotMatch($('jobs-list').textContent,/Tu 30 %|liquidación|Liquidado|Comisión prevista/);assert.equal(d.querySelectorAll('.job-month-heading').length,2);

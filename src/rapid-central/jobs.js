@@ -113,12 +113,6 @@
    if(sum('adjustment')>0)head.append(el('p','month-adjustment','Revisar liquidaciones anteriores: '+euros(sum('adjustment'))+' (importe superior a la comisión actual).'));
   }return head;
  }
- async function settle(j,undo=false){
-  if(role!=='admin'||!commissions)return;
-  const paid=paidFor(j),due=dueFor(j);
-  if(!confirm(undo?'¿Anular el registro de liquidación de '+num(j)+'?':'¿Registrar como recibida la comisión pendiente de '+euros(due-paid)+' de '+num(j)+'?'))return;
-  const current=generation;try{await api(undo?'commission_undo':'commission_settle',{id:j.id,revision:j.revision,previous_paid:paid});if(current!==generation)return;await refresh();notify(undo?'Liquidación anulada.':'Comisión registrada como liquidada.');}catch(e){if(current===generation)notify(e.message,true);}
- }
  function dayTitle(key){if(!key)return 'Sin fecha de entrada';const date=new Date(key+'T12:00:00Z'),today=arrivalDay(new Date()),yesterday=new Date(today+'T12:00:00Z');yesterday.setUTCDate(yesterday.getUTCDate()-1);const prior=arrivalDay(yesterday);const label=new Intl.DateTimeFormat('es-ES',{timeZone:'Europe/Madrid',weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(date);return (key===today?'Hoy · ':key===prior?'Ayer · ':'')+label;}
  function formatDate(value){const d=new Date(value||'');return Number.isFinite(d.getTime())?d.toLocaleString('es-ES',{dateStyle:'short',timeStyle:'short'}):'';}
   function jobFields(form,j={}) {
@@ -157,7 +151,7 @@
   },p=>{for(const k of ['transport_cents','material_cents','labor_cents','extra_cents','tech_total_cents'])p[k]=money(p[k]);return api('update',{...p,id:j.id,revision:j.revision,appointment:p.appointment?new Date(p.appointment).toISOString():null});});
  }
  const num=j=>'R-'+String(j.number).padStart(5,'0');
- async function history(j){const current=generation,epoch=editorEpoch;try{const rows=await api('history',{id:j.id});if(current!==generation||epoch!==editorEpoch)return;const box=openEditor('Historial · '+num(j));for(const h of rows)box.append(el('p','',formatDate(h.at)+' · '+(h.previous_state?states[h.previous_state]+' → ':'')+(states[h.new_state]||({commission_settle:'Comisión liquidada',commission_undo:'Liquidación anulada'}[h.kind])||h.kind)));if(!rows.length)box.append(el('p','','Sin cambios registrados.'));revealEditor(box);}catch(e){if(current===generation)notify(e.message,true);}}
+ async function history(j){const current=generation,epoch=editorEpoch;try{const rows=await api('history',{id:j.id});if(current!==generation||epoch!==editorEpoch)return;const box=openEditor('Historial · '+num(j));for(const h of rows)box.append(el('p','',formatDate(h.at)+' · '+(h.previous_state?states[h.previous_state]+' → ':'')+(states[h.new_state]||({commission_settle:'Comisión liquidada',commission_undo:'Liquidación anulada',settlement_pay:'Pago de liquidación registrado',settlement_void:'Pago de liquidación anulado'}[h.kind])||h.kind)));if(!rows.length)box.append(el('p','','Sin cambios registrados.'));revealEditor(box);}catch(e){if(current===generation)notify(e.message,true);}}
 
  async function change(action,j){if(['cancel','close','reopen'].includes(action)&&!confirm(({cancel:'¿Cancelar el aviso?',close:'¿Cerrar el aviso?',reopen:'¿Reabrir el aviso?'})[action]))return;
   const current=generation;try{await api(action,{id:j.id,revision:j.revision});if(current!==generation)return;await refresh();notify('Aviso actualizado.');}catch(e){if(current===generation)notify(e.message,true);}
@@ -207,7 +201,7 @@
   if(role==='admin'&&j.state==='terminado')actions.append(button('Cerrar aviso',()=>change('close',j),'job-primary'));
   if(role==='admin'&&j.technician_id&&!closed){const link=whatsappLink(j);if(link){link.prepend(glyph('chat'));actions.append(link);}}
   footer.append(actions);
-  const secondary=el('div','job-secondary-actions');if(role==='admin'&&commissions&&due>paid)secondary.append(button('Registrar liquidación',()=>settle(j),'job-quiet commission-action'));if(role==='admin'&&commissions&&paid>0)secondary.append(button('Anular liquidación',()=>settle(j,true),'job-quiet'));secondary.append(button('Historial',()=>history(j),'job-quiet'));
+  const secondary=el('div','job-secondary-actions');secondary.append(button('Historial',()=>history(j),'job-quiet'));
   if(role==='admin'&&!closed){secondary.append(button('Editar',()=>edit(j),'job-quiet'));if(j.technician_id)secondary.append(button('Asignar',()=>assign(j),'job-quiet'));secondary.append(button('Cancelar aviso',()=>change('cancel',j),'job-quiet job-danger'));}
   if(role==='admin'&&['cerrado','cancelado','terminado'].includes(j.state))secondary.append(button('Reabrir',()=>change('reopen',j),'job-quiet'));
   footer.append(secondary);card.append(footer);return card;
