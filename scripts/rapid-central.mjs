@@ -29,7 +29,7 @@ for(const file of walk(root).filter(f=>f.endsWith('.html')&&!f.startsWith(dashbo
  fs.writeFileSync(file,h);pages++;
 }
 fs.mkdirSync(dashboard,{recursive:true});
-for(const [from,to] of [['index.html','index.html'],['panel.css','panel.css'],['panel.js','panel.js'],['report-pdf.js','report-pdf.js']])fs.copyFileSync(path.join(src,from),path.join(dashboard,to));
+for(const [from,to] of [['index.html','index.html'],['panel.css','panel.css'],['panel.js','panel.js'],['jobs.js','jobs.js'],['report-pdf.js','report-pdf.js']])fs.copyFileSync(path.join(src,from),path.join(dashboard,to));
 fs.copyFileSync('node_modules/@supabase/supabase-js/dist/umd/supabase.js',path.join(dashboard,'supabase.js'));
 for(const [from,to] of [['config.js','rapid-central-config.js'],['tracker.js','rapid-central-tracker.js'],['public.css','rapid-central-public.css']])fs.copyFileSync(path.join(src,from),path.join(root,'assets',to));
 const rules=[

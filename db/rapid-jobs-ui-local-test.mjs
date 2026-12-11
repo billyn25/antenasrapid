@@ -1,0 +1,15 @@
+const {JSDOM}=await import(process.env.RAPID_JSDOM_MODULE || 'jsdom');import fs from 'node:fs';import assert from 'node:assert/strict';
+const dom=new JSDOM(fs.readFileSync('src/rapid-central/index.html','utf8'),{runScripts:'outside-only',url:'https://www.example.invalid/central-avisos/'});
+const {window:w}=dom;const d=w.document;w.HTMLElement.prototype.scrollIntoView=function(){};w.confirm=()=>true;
+w.eval(fs.readFileSync('src/rapid-central/jobs.js','utf8'));
+const apiCalls=[];const sample={id:'x',number:1,customer:'Ficticio',locality:'Zalla',service:'TDT',phone:'000000000',technician_id:'t1',state:'asignado',client_total_cents:0,tech_total_cents:0,revision:1,payment_state:'pendiente'};
+const api=async(action,p)=>{apiCalls.push({action,p});if(action==='list')return {jobs:[sample],technicians:[{id:'t1',name:'Prueba',email:'a@example.invalid',active:true,linked:true}]};return {...sample,...p};};
+w.RapidJobs.mount();await w.RapidJobs.start('admin',api);
+const $=id=>d.getElementById(id);const fill=(form,name,value)=>form.elements.namedItem(name).value=value;
+assert.match($('jobs-list').textContent,/Diferencia/);assert.match($('technicians-list').textContent,/Cuenta vinculada/);
+$('job-new').click();let form=$('job-editor').querySelector('form');fill(form,'customer','Test');fill(form,'locality','Zalla');fill(form,'service','Antena');fill(form,'technician_id','t1');form.dispatchEvent(new w.Event('submit',{cancelable:true}));await new Promise(r=>setTimeout(r,0));assert.equal(apiCalls.find(c=>c.action==='create').p.technician_id,'t1');
+await w.RapidJobs.start('technician',api);assert.equal($('job-new').hidden,true);assert.equal($('tech-new').hidden,true);assert.doesNotMatch($('jobs-list').textContent,/Diferencia/);assert.doesNotMatch($('jobs-list').textContent,/Cancelar aviso|Asignar/);
+$('jobs-list').querySelector('button').click();form=$('job-editor').querySelector('form');fill(form,'state','terminado');fill(form,'work_done','Revisión');fill(form,'transport_cents','15,50');fill(form,'material_cents','25');fill(form,'labor_cents','40');fill(form,'tech_total_cents','60');form.dispatchEvent(new w.Event('input',{bubbles:true}));assert.match(form.querySelector('.job-total').textContent,/80,50/);form.dispatchEvent(new w.Event('submit',{cancelable:true}));await new Promise(r=>setTimeout(r,0));const update=apiCalls.find(c=>c.action==='update');assert.equal(update.p.transport_cents,1550);assert.equal(update.p.tech_total_cents,6000);
+assert.throws(()=>w.RapidJobs.money('12a34'));assert.throws(()=>w.RapidJobs.money('-5'));assert.equal(w.RapidJobs.money('10,25'),1025);w.RapidJobs.clear();assert.equal($('jobs-list').textContent,'');
+console.log('OK interfaz: alta, aviso, asignación, edición de importes, separación de permisos y limpieza al cerrar sesión.');
+w.close();

@@ -130,3 +130,33 @@
  #panel .heading-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:340px){#panel .filter-field{grid-template-columns:56px minmax(0,1fr);gap:7px}#panel .filter-field input,#panel .filter-field select{padding:7px}}
+
+/* Gestión de trabajos: mismos colores y tipografía que las estadísticas. */
+.jobs-tabs{margin:12px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:800px}
+.jobs-tabs button{min-width:0;white-space:normal;padding:12px 8px}
+.jobs-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.jobs-kpi{padding:12px 16px;display:flex;flex-direction:column;gap:3px}
+.jobs-kpi span{color:var(--muted);font-size:12px;font-weight:700}.jobs-kpi strong{color:var(--navy);font-size:29px}
+.jobs-toolbar,.job-editor{padding:18px;margin:12px 0}
+.job-card-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.job-card-head h2,.job-card-head h3{margin:0;color:var(--navy)}
+.job-card-head h3{font-size:18px}.job-number{display:block;color:var(--muted);font-size:12px;font-weight:750;margin-bottom:4px}
+.job-primary{background:var(--navy);color:#fff;font:inherit;font-weight:750;border:0;border-radius:9px;padding:12px 15px;min-height:44px;cursor:pointer}
+.jobs-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:15px 0}
+.jobs-filters>*{width:100%;min-width:0;font-size:16px}
+.jobs-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.job-card,.tech-card{padding:17px;min-width:0;overflow-wrap:anywhere}
+.job-badge{border-radius:999px;background:#eaf2f6;color:var(--navy);font-size:12px;font-weight:750;padding:5px 9px;display:inline-block}
+.job-badge.urgent,.state-cancelado{color:#983b2b;background:#fff1e7}.state-terminado,.state-cerrado{background:#e4f1e8;color:var(--green)}.state-material,.state-cliente{background:#fff3d9;color:#875f25}
+.job-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:13px}
+.job-client{font-weight:700;color:var(--ink);margin:8px 0}.job-description{white-space:pre-wrap;margin:8px 0}
+.job-call{color:var(--green);font-weight:700;display:inline-block;padding:8px 0}
+.job-amounts{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:7px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:12px 0}
+.job-amounts small,.job-amounts strong{display:block}.job-amounts small{font-size:11px;color:var(--muted)}.job-amounts strong{font-size:17px;color:var(--navy)}
+.job-actions{display:flex;gap:7px;flex-wrap:wrap}.job-actions button{font-size:13px;min-height:42px;padding:9px 12px}.job-mail{display:block;margin:0 0 12px;color:var(--muted)}
+.jobs-empty{grid-column:1/-1;padding:20px;text-align:center}.tech-card p{margin:10px 0 5px}.tech-card small{display:block;margin-bottom:12px;color:var(--muted)}
+.job-editor{scroll-margin-top:10px}.job-editor-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}.job-editor-head h2{margin:0}
+.job-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.job-field{display:flex;flex-direction:column;gap:5px;margin:0;min-width:0}.job-field span{color:var(--navy);font-size:13px}.job-field input,.job-field select,.job-field textarea{width:100%;min-width:0;font-size:16px;min-height:44px;border:1px solid #c7d1d7;border-radius:9px;padding:10px 12px;background:white;color:var(--ink);font-family:inherit}.job-field textarea{min-height:90px;resize:vertical}.job-field:has(textarea),.job-wide,.job-form-actions{grid-column:1/-1}
+.job-form-actions{display:flex;gap:10px;align-items:stretch}.job-form-actions .primary{width:auto;margin:0;flex:1}.job-total{font-weight:800;background:#edf3f6;color:var(--navy);border-radius:10px;padding:10px;margin:0}
+@media(max-width:700px){.jobs-list{grid-template-columns:1fr}.jobs-filters{grid-template-columns:1fr 1fr}.jobs-filters input{grid-column:1/-1}.jobs-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs-tabs:has(#tab-stats[hidden]){grid-template-columns:1fr}.job-form{grid-template-columns:1fr}.jobs-kpi{padding:10px}.job-card,.jobs-toolbar,.job-editor{padding:14px}}

@@ -16,7 +16,7 @@ function trackerFixture(choice=null, options={}) {
  const document={referrer:'https://unknown.person.example/page?x=private',querySelector:s=>s.includes('canonical')?{href:'https://www.antenasrapid.com/antenas-madrid/alcala-de-henares'}:banner,querySelectorAll:()=>[settings],addEventListener:(k,h)=>handlers[k]=h};
  const cookieJar=options.cookieJar||{value:''};
  Object.defineProperty(document,'cookie',{get:()=>cookieJar.value,set:s=>{cookieJar.value=s.split(';')[0];}});
- const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},addEventListener:(k,h)=>handlers[k]=h};const fetch=(url,opts)=>{events.push({url,opts,p:JSON.parse(opts.body).p});return Promise.resolve({ok:true,json:()=>Promise.resolve(true)});};
+ const window={RapidJobs:{mount(){},start:async()=>{},clear(){},create(){}},RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},addEventListener:(k,h)=>handlers[k]=h};const fetch=(url,opts)=>{events.push({url,opts,p:JSON.parse(opts.body).p});return Promise.resolve({ok:true,json:()=>Promise.resolve(true)});};
  vm.runInNewContext(tracker,{window,location,document,localStorage,sessionStorage,crypto:{randomUUID},fetch,URL});
  return {window,accept,reject,settings,banner,events,handlers,sessionStorage,localStorage,cookieJar};
 }
@@ -47,7 +47,7 @@ async function panelFixture(empty=false,customRows=null,biometric=null){
  get('period').value='7';get('login-form').querySelector=()=>node('button');
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const today=['year','month','day'].map(t=>date.find(x=>x.type===t).value).join('-');
- let downloads=0;const generated=[];const window={RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
+ let downloads=0;const generated=[];const window={RapidJobs:{mount(){},start:async()=>{},clear(){},create(){}},RAPID_CENTRAL_CONFIG:{url:'https://test.invalid',apikey:'test'},confirm:()=>true,RapidPDF:{buildClient:d=>{generated.push({kind:'client',d});return new Uint8Array([1]);},buildInternal:d=>{generated.push({kind:'internal',d});return new Uint8Array([2]);}}};
  if(biometric){window.location={origin:"https://www.antenasrapid.com"};window.PublicKeyCredential=function(){};window.supabase={createClient:(url,key,opts)=>{biometric.options=opts;return {auth:biometric.auth};}};}
  const sessionStorage=storage();const requests=[];
  const document={getElementById:get,createElement:node,createElementNS:(_,tag)=>node(tag),body:node('body'),addEventListener:(n,h)=>handlers[n]=h};
@@ -55,7 +55,7 @@ async function panelFixture(empty=false,customRows=null,biometric=null){
  const summary=empty?{}:{visits:7,pages:12,phone:2,whatsapp:3,form_open:1,form_submit:1,leads:1};
  const data={current:summary,previous:{visits:2},days:dateRow,pages:empty?[]:[{path:'/antenas-madrid/alcala-de-henares',n:10}],entries:[],sources:empty?[]:[{source:'google',n:7}],localities:empty?[]:[{locality:'Coslada',province:'madrid',pages:5,phone:0,whatsapp:1,form_submit:2},{locality:'Alcalá',province:'madrid',pages:9,phone:1,whatsapp:0,form_submit:0}],capture:{stats_enabled:false,leads_enabled:false}};
  const leads=empty?[]:[{received_at:new Date().toISOString(),phone:'000000000',lead_id:'private-id',locality:'Cliente ficticio',province:'madrid',details:'secreto de prueba',service:'tdt'}];
- const fetch=async (url,opts)=>{requests.push({url,p:JSON.parse(opts.body||'{}')});if(biometric?.denyDashboard&&url.endsWith('rapid_dashboard'))return {ok:false,status:403};return {ok:true,json:async()=>url.includes('/auth/v1/token')?{access_token:'synthetic',expires_in:3600}:url.endsWith('rapid_dashboard')?data:leads};};
+ const fetch=async (url,opts)=>{requests.push({url,p:JSON.parse(opts.body||'{}')});if(biometric?.denyDashboard&&url.endsWith('rapid_dashboard'))return {ok:false,status:403};return {ok:true,json:async()=>url.includes('/auth/v1/token')?{access_token:'synthetic',expires_in:3600}:url.endsWith('rapid_dashboard')?data:url.endsWith('rapid_jobs_api')?{role:biometric?.tech?'technician':'admin'}:leads};};
  vm.runInNewContext(panel,{window,document,sessionStorage,fetch,Intl,Date,Blob,URL:{createObjectURL:()=>{downloads++;return 'blob:test';},revokeObjectURL(){}},setTimeout:()=>{},navigator:{clipboard:{writeText:async()=>{}}}});
  get('email').value='synthetic@example.invalid';get('password').value='synthetic';if(!biometric?.skipPassword)await get('login-form').handlers.submit({preventDefault(){}});await new Promise(resolve=>setImmediate(resolve));await new Promise(resolve=>setImmediate(resolve));
  const flatten=n=>[n.textContent,...n.children.flatMap(c=>[flatten(c)])].join(' ');
@@ -184,4 +184,11 @@ test('los filtros se agrupan por etiqueta y las acciones de seguridad quedan apa
  assert.match(html,/<div class="filter-field"><label for="period">Periodo<\/label><select id="period"/);
  assert.match(html,/<div class="heading-actions">[\s\S]*?id="refresh"[\s\S]*?id="report-button"[\s\S]*?<\/div>/);
  assert.match(html,/<details class="account-security">[\s\S]*?id="passkey-register"[\s\S]*?id="passkey-status"[\s\S]*?<\/details>/);
+});
+
+test('el antenista entra únicamente en sus avisos, sin consultas de estadísticas o formularios',async()=>{
+ const f=await panelFixture(false,null,{tech:true,auth:{signInWithPassword:async()=>({data:{session:{access_token:'synthetic',expires_in:3600}}})}});
+ assert.equal(f.get('panel').hidden,false);assert.equal(f.get('jobs-view').hidden,false);
+ for(const id of ['stats-view','leads-view','stats-filter','tab-stats','tab-leads','tab-techs'])assert.equal(f.get(id).hidden,true,id);
+ assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_dashboard')||x.url.endsWith('rapid_get_leads')).length,0);
 });
