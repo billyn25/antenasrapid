@@ -1,0 +1,14 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import vm from 'node:vm';import {createECDH,randomBytes} from 'node:crypto';import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url),ts=require(process.env.RAPID_TYPESCRIPT_MODULE||'typescript'),webpush=require(process.env.RAPID_WEBPUSH_MODULE||'web-push');
+const source=fs.readFileSync('supabase/functions/rapid-jobs-push/index.ts','utf8').replace(/^import .*?;$/gm,'');
+const compiled=ts.transpileModule(source,{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+let handler,role='technician',keys=null,queue=[],results=[],fetches=0;
+const client={rpc:async(name,{p_action,p})=>{if(name==='rapid_jobs_api')return {data:{role,activation_required:false}};switch(p_action){case 'keys':return {data:keys};case 'init':keys=p;return {data:keys};case 'claim':return {data:queue.shift()||null};case 'counts':return {data:{}};case 'result':results.push(p);return {data:{ok:true}};}}};
+vm.runInNewContext(compiled,{Deno:{serve:f=>handler=f,env:{get:()=> 'synthetic'}},webpush,createClient:()=>client,Response,Request,Headers,Uint8Array,AbortSignal,fetch:async(url,opts)=>{fetches++;assert.equal(url,'https://web.push.apple.com/synthetic');assert.equal(opts.redirect,'error');assert(opts.body.length>30);assert.match(opts.headers.get('Content-Encoding'),/aes128gcm/);return new Response('',{status:201});}});
+const call=async(action)=>handler(new Request('https://example.invalid',{method:'POST',headers:{origin:'https://www.antenasrapid.com',authorization:'Bearer synthetic'},body:JSON.stringify({action})}));
+let r=await call('key');const data=await r.json();assert.equal(r.status,200);assert.equal(data.publicKey.length,87);assert(!('privateKey' in data));assert.equal((await call('dispatch')).status,403);
+role='admin';assert.equal((await call('key')).status,403);
+const browserKey=createECDH('prime256v1');browserKey.generateKeys();
+queue=[{id:'mock-id',lease_token:'mock-lease',number:7,endpoint:'https://web.push.apple.com/synthetic',p256dh:browserKey.getPublicKey().toString('base64url'),auth:randomBytes(16).toString('base64url')}];
+r=await call('dispatch');assert.equal(r.status,200);assert.equal((await r.json()).sent,1);assert.equal(fetches,1);assert.equal(results[0].result,'sent');
+console.log('OK: authentic encryption/VAPID, mocked provider, role isolation and public key only.');

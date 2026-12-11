@@ -23,7 +23,7 @@
  // Keep bearer token in memory only, never in the storage shared by public pages.
  function setSession(data){token=data.access_token;expires=Date.now()+Number(data.expires_in||3600)*1000;}
  function forgetSession(){token=null;expires=0;biometricClient=null;$('passkey-register').hidden=true;status($('passkey-status'),'');}
- function showLogin(message=''){accessRole=null;window.RapidJobs.clear();loadGeneration++;leadGeneration++;forgetSession();dashboard=null;currentRange=null;leadRows=[];$('report-preview').hidden=true;clear($('report-content'));for(const id of ['metrics','daily','leads','pages','entries','sources','localities','trend','contact-flow','contact-localities'])clear($(id));tab('stats');status($('export-status'),'');status($('report-status'),'');panel.hidden=true;login.hidden=false;$('logout').hidden=true;$('account-role').hidden=true;$('password').value='';$('password-access').open=!supportsPasskeys()||!!message;if(message)status($('login-status'),message,true);}
+ function showLogin(message=''){accessRole=null;window.RapidJobs.clear();window.RapidPush?.clear();loadGeneration++;leadGeneration++;forgetSession();dashboard=null;currentRange=null;leadRows=[];$('report-preview').hidden=true;clear($('report-content'));for(const id of ['metrics','daily','leads','pages','entries','sources','localities','trend','contact-flow','contact-localities'])clear($(id));tab('stats');status($('export-status'),'');status($('report-status'),'');panel.hidden=true;login.hidden=false;$('logout').hidden=true;$('account-role').hidden=true;$('password').value='';$('password-access').open=!supportsPasskeys()||!!message;if(message)status($('login-status'),message,true);}
  async function rpc(name,payload){
   if(!token||expires<Date.now())throw Object.assign(Error('Sesión caducada'),{unauthorized:true});
   const r=await fetch(config.url+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:config.apikey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
@@ -50,6 +50,11 @@
   if(name!=='jobs'&&name!=='techs'){if(window.RapidJobs.closeEditor)window.RapidJobs.closeEditor(true);else{$('job-editor').hidden=true;clear($('job-editor'));}}
  }
  
+ async function pushEdge(action){
+  if(!token||expires<Date.now())throw Error('Inicia sesión.');
+  const r=await fetch(config.url+'/functions/v1/rapid-jobs-push',{method:'POST',headers:{apikey:config.apikey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+  const result=await r.json();if(!r.ok||!result.ok)throw Error('Notificaciones no disponibles.');return result;
+ }
  async function enterPanel(){
    const current=token, result=await rpc('rapid_jobs_api',{p_action:'role',p:{}});if(current!==token)return;
    if(!['admin','technician'].includes(result?.role))throw Object.assign(Error('Cuenta sin acceso'),{unauthorized:true});
@@ -58,8 +63,8 @@
     if(accessRole!=='admin'||!token||expires<Date.now())throw Error('Inicia sesión como administrador.');
     let r;try{r=await fetch(config.url+'/functions/v1/rapid-jobs-mail',{method:'POST',headers:{apikey:config.apikey,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({action,...p}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});}catch{throw Error('No se pudo conectar con el servicio de correo. Prueba desde www.antenasrapid.com.');}
     const result=await r.json().catch(()=>({}));if(!r.ok||!result.ok)throw Error(result.message||'Correo pendiente de envío.');return result;
-   });if(current!==token)return;
-   login.hidden=true;panel.hidden=false;$('logout').hidden=false;tab('jobs');if(accessRole==='admin')await load(false);
+   },pushEdge);if(current!==token)return;
+   login.hidden=true;panel.hidden=false;$('logout').hidden=false;tab('jobs');if(accessRole==='admin')await load(false);else void window.RapidPush?.start(accessRole,(action,p)=>rpc('rapid_jobs_push_api',{p_action:action,p}),pushEdge);
  }
  function metric(key,current,previous,c){const card=el('article','card metric');card.append(el('span','metric-label',labels[key]),el('strong','',(c.observed?fmt.format(current):'—')),el('span','metric-note',notes[key]));
   if(!c.comparisonAvailable){card.append(el('span','delta','Sin comparación disponible'));return card;}const change=current-previous;card.append(el('span','delta '+(change>0?'up':change<0?'down':''),change===0?'Sin cambios vs. anterior':(change>0?'+':'')+fmt.format(change)+' vs. anterior'+(previous>0?' ('+(change>0?'+':'')+new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(change/previous*100)+' %)':'')));return card;}
