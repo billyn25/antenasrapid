@@ -140,15 +140,45 @@
   const message=['Antenas Rapid · Nuevo aviso '+num(j),'Municipio: '+j.locality,'Servicio: '+j.service,'Prioridad: '+(j.priority==='urgente'?'Urgente':'Normal'),j.appointment?'Cita: '+formatDate(j.appointment):'Cita pendiente de concertar','Consulta los detalles en tu área privada: https://www.antenasrapid.com/central-avisos/'].join('\n');
   const link=el('a','secondary job-whatsapp','WhatsApp al antenista');link.href='https://wa.me/'+phone+'?text='+encodeURIComponent(message);link.target='_blank';link.rel='noopener noreferrer';return link;
  }
- function jobCard(j){const card=el('article','card job-card'),head=el('div','job-card-head'),title=el('div');title.append(el('span','job-number',num(j)),el('h3','',j.service+' · '+j.locality));head.append(title,el('span','job-badge state-'+j.state,states[j.state]||j.state));card.append(head);
-  const meta=el('div','job-meta');if(j.priority==='urgente')meta.append(el('span','job-badge urgent','Urgente'));if(role==='admin')meta.append(el('span','',data.technicians.find(t=>t.id===j.technician_id)?.name||'Sin asignar'));if(j.appointment)meta.append(el('span','','Cita: '+formatDate(j.appointment)));if(j.created_at)meta.append(el('span','','Alta: '+formatDate(j.created_at)));card.append(meta);
-  const customer=[j.customer,j.address,j.phone].filter(Boolean).join(' · ');if(customer)card.append(el('p','job-client',customer));if(j.description)card.append(el('p','job-description',j.description));
-  if(j.phone&&/[0-9]/.test(j.phone)){const link=el('a','job-call','Llamar al cliente');link.href='tel:'+j.phone.replace(/[^+0-9]/g,'');card.append(link);}
-  const amounts=el('div','job-amounts');for(const [label,value] of [['Total cliente',j.client_total_cents],['Importe antenista',j.tech_total_cents],...(role==='admin'?[['Diferencia',Number(j.client_total_cents)-Number(j.tech_total_cents)]]:[])]){const col=el('div');col.append(el('small','',label),el('strong','',euros(value)));amounts.append(col);}card.append(amounts);
-  const actions=el('div','job-actions');actions.append(button('Ver aviso',()=>view(j)));if(!['cerrado','cancelado'].includes(j.state)){if(j.technician_id)actions.append(button('Actualizar trabajo',()=>update(j),'job-primary'));if(role==='admin')actions.append(button('Editar',()=>edit(j)),button('Asignar',()=>assign(j)),button('Cancelar aviso',()=>change('cancel',j)));}if(role==='admin'&&j.state==='terminado')actions.append(button('Cerrar aviso',()=>change('close',j),'job-primary'));if(role==='admin'&&['cerrado','cancelado','terminado'].includes(j.state))actions.append(button('Reabrir',()=>change('reopen',j)));
-  if(role==='admin'&&j.technician_id&&!['cerrado','cancelado'].includes(j.state)){const link=whatsappLink(j);if(link)actions.append(link);}
-  if(role==='admin'&&j.email_status)card.append(el('small','job-mail','Correo: '+({pending:'pendiente de envío',sending:'enviando',sent:'enviado',failed:'error de envío',cancelled:'cancelado'}[j.email_status]||j.email_status)));
-  actions.append(button('Historial',()=>history(j)));card.append(actions);return card;
+ const iconPaths={phone:'M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.2 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.69 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.33 1.85.56 2.81.69A2 2 0 0 1 22 16.92z',user:'M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',calendar:'M4 5h16v16H4zM8 3v4m8-4v4M4 10h16',pin:'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',mail:'M3 5h18v14H3zM3 6l9 7 9-7',chat:'M4 5h16v12H9l-5 4zM8 10h8'};
+ function glyph(name){const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'16',height:'16',fill:'none',stroke:'currentColor','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))svg.setAttribute(k,v);const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',iconPaths[name]);svg.append(path);return svg;}
+ function chip(text,cls='',iconName){const a=el('span','job-chip '+cls);if(iconName)a.append(glyph(iconName));a.append(el('span','',text));return a;}
+ function jobCard(j){
+  const closed=['cerrado','cancelado'].includes(j.state),card=el('article','card job-card job-state-'+j.state+(j.priority==='urgente'&&!closed?' job-urgent':''));
+  const head=el('div','job-card-head job-header'),title=el('div','job-title'),reference=el('div','job-reference');
+  reference.append(el('span','job-number',num(j)));if(j.priority==='urgente')reference.append(el('span','job-badge urgent','Urgente'));
+  title.append(reference,el('h3','',j.service),chip(j.locality,'job-locality','pin'));
+  head.append(title,el('span','job-badge job-status state-'+j.state,states[j.state]||j.state));card.append(head);
+  const meta=el('div','job-meta job-meta-chips');
+  if(role==='admin')meta.append(chip(data.technicians.find(t=>t.id===j.technician_id)?.name||'Sin asignar',j.technician_id?'job-assignee':'job-unassigned','user'));
+  if(j.appointment)meta.append(chip('Cita · '+formatDate(j.appointment),'job-appointment','calendar'));else if(!closed)meta.append(chip('Cita por concertar','job-no-appointment','calendar'));
+  if(meta.childNodes.length)card.append(meta);
+  const customer=el('div','job-customer-box'),customerText=el('div','job-customer-info');
+  customerText.append(el('span','job-mini-label','Cliente'),el('strong','job-client',j.customer||'Sin nombre'));
+  if(j.address)customerText.append(el('span','job-address',j.address));customer.append(customerText);
+  const phone=String(j.phone||'').trim(),dial=phone.replace(/[^+0-9]/g,'');
+  if(/^\+?\d{6,15}$/.test(dial)){const link=el('a','job-call');link.href='tel:'+dial;link.setAttribute('aria-label','Llamar al cliente: '+phone);link.append(glyph('phone'));const label=el('span','job-call-label');label.append(el('strong','','Llamar'),el('small','',phone));link.append(label);customer.append(link);}else if(phone)customerText.append(el('span','job-address',phone));
+  card.append(customer);
+  if(j.description){const desc=el('div','job-desc-box');desc.append(el('span','job-mini-label','Avería / solicitud'),el('p','job-description',j.description));card.append(desc);}
+  const amounts=el('div','job-amounts job-costs');
+  const delta=(Number(j.client_total_cents)||0)-(Number(j.tech_total_cents)||0);
+  for(const [label,value,cls] of [['Total cliente',j.client_total_cents,'cost-client'],['Importe antenista',j.tech_total_cents,'cost-tech'],...(role==='admin'?[['Diferencia',delta,delta>0?'cost-positive':delta<0?'cost-negative':'cost-neutral']]:[])]){
+   const col=el('div','job-cost '+cls);col.append(el('small','',label),el('strong','',euros(value)));amounts.append(col);
+  }card.append(amounts);
+  const footer=el('div','job-footer'),info=el('div','job-footer-info');
+  if(j.created_at)info.append(chip('Alta · '+formatDate(j.created_at),'job-created','calendar'));
+  if(role==='admin'&&j.email_status){const statusText={pending:'pendiente',sending:'enviando',sent:'enviado',failed:'error de envío',cancelled:'cancelado'}[j.email_status]||j.email_status;info.append(chip('Correo: '+statusText,'job-email mail-'+j.email_status,'mail'));}
+  if(info.childNodes.length)footer.append(info);
+  const actions=el('div','job-actions job-main-actions');actions.append(button('Ver aviso',()=>view(j),'secondary'));
+  if(!closed&&j.technician_id)actions.append(button('Actualizar trabajo',()=>update(j),'job-primary'));
+  if(role==='admin'&&!closed&&!j.technician_id)actions.append(button('Asignar',()=>assign(j),'job-primary'));
+  if(role==='admin'&&j.state==='terminado')actions.append(button('Cerrar aviso',()=>change('close',j),'job-primary'));
+  if(role==='admin'&&j.technician_id&&!closed){const link=whatsappLink(j);if(link){link.prepend(glyph('chat'));actions.append(link);}}
+  footer.append(actions);
+  const secondary=el('div','job-secondary-actions');secondary.append(button('Historial',()=>history(j),'job-quiet'));
+  if(role==='admin'&&!closed){secondary.append(button('Editar',()=>edit(j),'job-quiet'));if(j.technician_id)secondary.append(button('Asignar',()=>assign(j),'job-quiet'));secondary.append(button('Cancelar aviso',()=>change('cancel',j),'job-quiet job-danger'));}
+  if(role==='admin'&&['cerrado','cancelado','terminado'].includes(j.state))secondary.append(button('Reabrir',()=>change('reopen',j),'job-quiet'));
+  footer.append(secondary);card.append(footer);return card;
  }
  function render(){const list=$('jobs-list');list.replaceChildren();
   const filtered=data.jobs.filter(j=>(!stateFilter||j.state===stateFilter)&&(!groupFilter||stateGroups[groupFilter]?.includes(j.state))&&(!techFilter||(techFilter==='none'?!j.technician_id:j.technician_id===techFilter))&&(!search||zoneKey([num(j),j.number,j.customer,j.locality,j.service,j.phone,j.address].join(' ')).includes(search)));
@@ -160,7 +190,7 @@
   const summary=$('jobs-summary');summary.replaceChildren();
   for(const [key,label] of [['','Todos'],['pending','Pendientes'],['active','En marcha'],['done','Terminados'],['cancelled','Cancelados']]){
    const count=key?data.jobs.filter(j=>stateGroups[key].includes(j.state)).length:data.jobs.length;
-   const n=button('',()=>{groupFilter=key;stateFilter='';$('jobs-state-filter').value='';render();},'card jobs-kpi');
+   const n=button('',()=>{groupFilter=key;stateFilter='';$('jobs-state-filter').value='';render();},'card jobs-kpi group-'+(key||'all'));
    n.setAttribute('aria-pressed',String(!stateFilter&&groupFilter===key));n.append(el('span','',label),el('strong','',String(count)));summary.append(n);
   }
    for(const j of filtered)list.append(jobCard(j));if(!filtered.length)list.append(el('p','card jobs-empty','No hay avisos en esta selección.'));

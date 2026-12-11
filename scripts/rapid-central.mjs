@@ -29,7 +29,7 @@ for(const file of walk(root).filter(f=>f.endsWith('.html')&&!f.startsWith(dashbo
  fs.writeFileSync(file,h);pages++;
 }
 fs.mkdirSync(dashboard,{recursive:true});
-for(const [from,to] of [['index.html','index.html'],['compat/panel-20261211-2.css','panel.css'],['compat/panel-20261211-2.css','panel-20261211-2.css'],['compat/panel-20261211-3.css','panel-20261211-3.css'],['panel.css','panel-20261211-5.css'],['compat/panel-20261211-2.js','panel.js'],['compat/panel-20261211-2.js','panel-20261211-2.js'],['compat/panel-20261211-3.js','panel-20261211-3.js'],['compat/panel-20261211-4.js','panel-20261211-4.js'],['panel.js','panel-20261211-5.js'],['compat/jobs-20261211-2.js','jobs.js'],['compat/jobs-20261211-2.js','jobs-20261211-2.js'],['compat/jobs-20261211-3.js','jobs-20261211-3.js'],['jobs.js','jobs-20261211-5.js'],['push.js','push.js'],['push-worker.js','push-worker.js'],['manifest.webmanifest','manifest.webmanifest'],['icon-192.png','icon-192.png'],['icon-512.png','icon-512.png'],['report-pdf.js','report-pdf.js']])fs.copyFileSync(path.join(src,from),path.join(dashboard,to));
+for(const [from,to] of [['index.html','index.html'],['compat/panel-20261211-2.css','panel.css'],['compat/panel-20261211-2.css','panel-20261211-2.css'],['compat/panel-20261211-3.css','panel-20261211-3.css'],['compat/panel-20261211-5.css','panel-20261211-5.css'],['panel.css','panel-20261211-6.css'],['compat/panel-20261211-2.js','panel.js'],['compat/panel-20261211-2.js','panel-20261211-2.js'],['compat/panel-20261211-3.js','panel-20261211-3.js'],['compat/panel-20261211-4.js','panel-20261211-4.js'],['panel.js','panel-20261211-5.js'],['compat/jobs-20261211-2.js','jobs.js'],['compat/jobs-20261211-2.js','jobs-20261211-2.js'],['compat/jobs-20261211-3.js','jobs-20261211-3.js'],['compat/jobs-20261211-5.js','jobs-20261211-5.js'],['jobs.js','jobs-20261211-6.js'],['push.js','push.js'],['push-worker.js','push-worker.js'],['manifest.webmanifest','manifest.webmanifest'],['icon-192.png','icon-192.png'],['icon-512.png','icon-512.png'],['report-pdf.js','report-pdf.js']])fs.copyFileSync(path.join(src,from),path.join(dashboard,to));
 fs.copyFileSync('node_modules/@supabase/supabase-js/dist/umd/supabase.js',path.join(dashboard,'supabase.js'));
 for(const [from,to] of [['config.js','rapid-central-config.js'],['tracker.js','rapid-central-tracker.js'],['public.css','rapid-central-public.css']])fs.copyFileSync(path.join(src,from),path.join(root,'assets',to));
 const rules=[
@@ -39,9 +39,9 @@ const rules=[
  '  X-Frame-Options: DENY',
  "  Content-Security-Policy: default-src 'self'; connect-src https://bgfeovsljmuckkxbvugu.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'"
 ].join('\n');
-fs.appendFileSync(path.join(root,'_headers'),'\n/central-avisos\n'+rules+'\n/central-avisos/*\n'+rules+'\n');
+fs.appendFileSync(path.join(root,'_headers'),'\n/central-avisos\n'+rules+'\n/central-avisos/*\n'+rules+'\n/central-avisos/manifest.webmanifest\n'+rules+'\n  Content-Type: application/manifest+json\n');
 const html=fs.readFileSync(path.join(dashboard,'index.html'),'utf8'), config=fs.readFileSync(path.join(root,'assets','rapid-central-config.js'),'utf8');
-for(const asset of ['panel-20261211-5.css','jobs-20261211-5.js','panel-20261211-5.js','push.js'])assert.ok(html.includes('/central-avisos/'+asset)&&fs.existsSync(path.join(dashboard,asset)), 'Falta recurso versionado: '+asset);
+for(const asset of ['panel-20261211-6.css','jobs-20261211-6.js','panel-20261211-5.js','push.js'])assert.ok(html.includes('/central-avisos/'+asset)&&fs.existsSync(path.join(dashboard,asset)), 'Falta recurso versionado: '+asset);
 assert.ok(html.includes('noindex,nofollow,noarchive')&&!html.includes('rapid-central-tracker'));
 assert.match(config,/sb_publishable_[A-Za-z0-9_-]+/);
 assert.ok(!/service_role|sb_secret_/.test(config));

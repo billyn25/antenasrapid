@@ -254,3 +254,63 @@ button.jobs-kpi:hover{background:#eff5f8}
 }
 
 .push-settings{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:0 0 16px;padding:16px 20px}.push-settings h2{margin:0 0 6px;font-size:1.05rem}.push-settings p{margin:5px 0}.push-settings button{flex:0 0 auto}.push-settings[hidden]{display:none}.push-count{color:#246548}.job-whatsapp{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#155d40;border-color:#9fceb8;background:#f0faf4;min-height:40px;padding:8px 12px;border-radius:9px;font-weight:700;font-size:.85rem}.job-whatsapp:hover{background:#dff0e6}@media(max-width:620px){.push-settings{align-items:stretch;flex-direction:column}.push-settings button{align-self:stretch}}
+
+/* Avisos: visual hierarchy, accessible status colors and compact mobile controls. */
+.job-card{--state-ink:#374d5b;--state-bg:#eef3f6;--state-border:#91a7b6;border-left:4px solid var(--state-border);gap:12px;padding:18px 18px 14px}
+.job-state-pendiente{--state-ink:#60616d;--state-bg:#f1f1f4;--state-border:#9ca1ac}
+.job-state-asignado{--state-ink:#174b78;--state-bg:#e8f2fc;--state-border:#4b8dc9}
+.job-state-aceptado{--state-ink:#176068;--state-bg:#def4f3;--state-border:#3297a0}
+.job-state-concertado{--state-ink:#65408e;--state-bg:#f1eafb;--state-border:#9062c2}
+.job-state-en_curso{--state-ink:#865207;--state-bg:#fff1d8;--state-border:#d89a29}
+.job-state-material,.job-state-cliente{--state-ink:#8a480c;--state-bg:#fff0df;--state-border:#e29346}
+.job-state-terminado,.job-state-cerrado{--state-ink:#216548;--state-bg:#e4f4e9;--state-border:#53a373}
+.job-state-cancelado{--state-ink:#a03d40;--state-bg:#fce9e9;--state-border:#ce777a}
+.job-card.job-urgent{border-top-color:#f0c3aa}
+.job-card>.job-header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:12px}
+.job-title{min-width:0}.job-reference{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:6px}
+.job-title .job-number{font-size:.76rem;font-weight:750;letter-spacing:.045em;color:#496477;margin:0}
+.job-title h3{font-size:20px;line-height:1.2;margin-bottom:4px}
+.job-card .job-badge{font-size:11px;padding:5px 9px;line-height:1.35;white-space:normal}
+.job-card .job-status{color:var(--state-ink);background:var(--state-bg);border:1px solid var(--state-border);display:inline-flex;align-items:center;gap:5px;font-weight:800;max-width:150px}
+.job-status:before{content:'';width:7px;height:7px;flex:0 0 7px;background:currentColor;border-radius:50%}
+.job-card .urgent{background:#fff0e6;color:#9b3918;border:1px solid #f0c8ab}
+.job-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#eef3f6;color:#315363;font-size:12px;font-weight:650;line-height:1.35;max-width:100%}
+.job-chip svg,.job-call svg,.job-whatsapp svg{flex-shrink:0}
+.job-chip.job-locality{background:transparent;padding:0;font-size:14px;color:#466477;font-weight:650;border-radius:0}
+.job-meta.job-meta-chips{gap:6px;margin:0}
+.job-chip.job-assignee{background:#edf2f7;color:#2d506d}
+.job-chip.job-unassigned,.job-chip.job-no-appointment{background:#f5f3ef;color:#635949}
+.job-chip.job-appointment{background:#f2eafb;color:#67428c}
+.job-customer-box{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#f7f9fa;border:1px solid #e2ebef;border-radius:12px;padding:11px 12px;min-width:0}
+.job-customer-info{display:flex;flex-direction:column;min-width:0;gap:3px}
+.job-mini-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#657a87}
+.job-card .job-client{font-size:15px;line-height:1.3;color:#17394f;font-weight:750;margin:0;overflow-wrap:anywhere}
+.job-address{font-size:12px;color:#455d6b;overflow-wrap:anywhere}
+.job-card .job-call{display:inline-flex;align-items:center;gap:8px;background:#216749;border:1px solid #216749;color:white;text-decoration:none;border-radius:10px;padding:9px 12px;min-width:124px;min-height:48px;flex:0 0 auto;box-shadow:0 2px 6px #1d66491a}
+.job-card .job-call:hover{background:#184e37}
+.job-call svg{width:20px;height:20px}.job-call-label{display:flex;flex-direction:column;line-height:1.25;text-align:left}.job-call-label strong{font-size:13px}.job-call-label small{font-weight:500;font-size:11px;color:#e6f5eb}
+.job-desc-box{min-width:0}.job-card .job-description{margin:5px 0 0;line-height:1.45;font-size:13px;color:#324c5a;white-space:pre-wrap;overflow-wrap:anywhere}
+.job-card .job-costs{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:7px;margin:0;background:transparent;padding:0;border:0}
+.job-cost{border-radius:9px;padding:9px 8px;background:#f0f5f8;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.job-card .job-costs small{font-size:11px;line-height:1.25;color:#476271;font-weight:650}
+.job-card .job-costs strong{font-size:17px;line-height:1.2;overflow-wrap:anywhere;color:#16394e;font-variant-numeric:tabular-nums}
+.job-cost.cost-positive{background:#e6f4e9}.job-cost.cost-positive strong{color:#215f43}.job-cost.cost-negative{background:#fceaea}.job-cost.cost-negative strong{color:#a43b3d}
+.job-footer{display:flex;flex-direction:column;gap:9px;margin-top:auto;padding-top:3px}
+.job-footer-info{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.job-footer-info .job-chip{font-size:10.5px;padding:4px 8px;background:#f2f5f6;color:#536c79}
+.job-chip.mail-sent{background:#e6f4e9;color:#215f43}
+.job-chip.mail-failed{background:#fceaea;color:#9d383c}
+.job-chip.mail-pending,.job-chip.mail-sending{background:#fff2de;color:#805208}
+.job-chip.mail-cancelled{background:#f1f1f4;color:#646672}
+.job-card .job-main-actions{margin:0;border-top:1px solid #dce6eb;padding-top:10px;gap:7px}
+.job-card .job-main-actions button,.job-main-actions .job-whatsapp{padding:9px 11px;min-height:42px;font-size:12px;font-weight:750;flex:1 1 auto;white-space:normal;text-align:center}
+.job-main-actions .job-whatsapp{gap:6px;border:1px solid #abd4bd;background:#eef8f1;color:#1e6243;border-radius:8px}
+.job-main-actions .job-whatsapp:hover{background:#e0f1e5}
+.job-secondary-actions{display:flex;gap:3px 8px;flex-wrap:wrap;align-items:center}
+.job-quiet{min-height:34px;padding:5px 7px;background:transparent;border:1px solid transparent;border-radius:7px;color:#39596d;font-size:12px;font-weight:650}
+.job-quiet:hover{background:#edf3f6;border-color:#dae5eb}
+.job-quiet.job-danger{color:#9f4141;margin-left:auto}.job-quiet.job-danger:hover{background:#fbe9e9;border-color:#edbcbc}
+.jobs-kpi.group-pending{--kpi:#b76c24;--kpi-bg:#fff1df}.jobs-kpi.group-active{--kpi:#2c77ab;--kpi-bg:#e7f2fc}.jobs-kpi.group-done{--kpi:#2b8355;--kpi-bg:#e3f3e8}.jobs-kpi.group-cancelled{--kpi:#a54548;--kpi-bg:#fbe8e8}.jobs-kpi.group-all{--kpi:#173c53;--kpi-bg:#e8f0f5}
+.jobs-kpi{border-top:3px solid var(--kpi);background:#fff}.jobs-kpi strong{color:var(--kpi)}.jobs-kpi[aria-pressed=true]{background:var(--kpi-bg);border-color:var(--kpi);box-shadow:inset 0 0 0 1px var(--kpi)}
+@media(max-width:620px){.job-card{padding:14px 12px 12px;gap:10px}.job-card>.job-header{gap:7px}.job-title h3{font-size:18px}.job-card .job-status{max-width:112px}.job-customer-box{gap:8px;padding:10px}.job-card .job-call{padding:9px 10px;min-width:110px}.job-card .job-costs strong{font-size:15px}.job-card .job-costs small{font-size:10px}.job-card .job-main-actions button,.job-main-actions .job-whatsapp{flex:1 1 30%;min-height:44px}.job-quiet{min-height:40px}}
+@media(max-width:360px){.job-customer-box{align-items:stretch;flex-direction:column}.job-card .job-call{justify-content:center}.job-card .job-main-actions button,.job-main-actions .job-whatsapp{flex-basis:45%}}
