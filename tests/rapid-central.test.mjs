@@ -192,3 +192,18 @@ test('el antenista entra únicamente en sus avisos, sin consultas de estadístic
  for(const id of ['stats-view','leads-view','stats-filter','tab-stats','tab-leads','tab-techs'])assert.equal(f.get(id).hidden,true,id);
  assert.equal(f.requests.filter(x=>x.url.endsWith('rapid_dashboard')||x.url.endsWith('rapid_get_leads')).length,0);
 });
+
+test('marca lleva al listado interno sin solicitar nueva sesión ni recargar',async()=>{
+ const f=await panelFixture();f.get('tab-techs').click();assert.equal(f.get('panel-title').textContent,'Antenistas');let prevented=false;const requests=f.requests.length;f.get('panel-home').handlers.click({preventDefault(){prevented=true;}});
+ assert.equal(prevented,true);assert.equal(f.get('jobs-view').hidden,false);assert.equal(f.get('techs-view').hidden,true);assert.equal(f.get('panel-title').textContent,'Central de avisos');assert.equal(f.requests.length,requests);
+ assert.match(fs.readFileSync('src/rapid-central/index.html','utf8'),/id="panel-home" href="\/central-avisos\/" /);
+});
+test('consultas web separa el PDF privado del informe estadístico y muestra campos estructurados',async()=>{
+ const f=await panelFixture();f.get('tab-leads').click();assert.equal(f.get('report-button').hidden,true);assert.equal(f.get('leads-view').hidden,false);assert.match(f.flatten(f.get('leads')),/Teléfono de contacto.*000000000/);
+ f.get('tab-stats').click();assert.equal(f.get('report-button').hidden,false);assert.equal(f.get('stats-view').hidden,false);
+});
+test('la gráfica de más de diez días conserva etiquetas numéricas para las dos series',async()=>{
+ const days=Array.from({length:12},(_,i)=>({date:'2026-12-'+String(9+i).padStart(2,'0'),visits:i+1,pages:(i+1)*2}));const f=await panelFixture(false,days);
+ const chart=f.get('trend').children[0].children[0],groups=chart.children.filter(x=>x.tag==='g');
+ assert.equal(groups.length,12);for(const g of groups)assert.equal(g.children.filter(x=>x.tag==='text'&&String(x.attributes.class).includes('chart-value')).length,2);
+});
