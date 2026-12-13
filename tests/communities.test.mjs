@@ -27,3 +27,21 @@ test('El enlace local es único y mantiene el contenido de la ficha',()=>{
  assert.match(once,/<article>Detalle del servicio<\/article>/);
  assert.equal((once.match(/href="\/comunidades-de-vecinos\/"/g)||[]).length,1);
 });
+
+test('Las guías de entrega y llaveros enlazan trabajos existentes sin alterar el formulario',()=>{
+ const html=renderCommunityPage('<header><a href="#contacto">Contacto</a></header>');
+ for(const id of ['guia-comprobar-reparacion-tdt','guia-llavero-perdido']){
+  assert.equal((html.match(new RegExp(`id="${id}"`,'g'))||[]).length,1);
+ }
+ const tdt=html.match(/<article class="community-guide" id="guia-comprobar-reparacion-tdt">[\s\S]*?<\/article>/)?.[0];
+ assert.match(tdt,/\/Antenas-Toledo\/ocana\.html#galeria/);
+ assert.match(tdt,/\/Antenas-Bizkaia\/bilbao\.html#galeria/);
+ assert.match(tdt,/equipo anterior, no el nuevo/);
+ assert.equal((tdt.match(/loading="lazy"/g)||[]).length,2);
+ assert.match(tdt,/central-televes-avant-12-ocana-mini\.webp/);
+ assert.match(tdt,/cabecera-tdt-residencia-gazteluondo-rekalde-mini\.webp/);
+ const llaveros=html.match(/<article class="community-guide" id="guia-llavero-perdido">[\s\S]*?<\/article>/)?.[0];
+ assert.match(llaveros,/En los sistemas que permiten la baja individual/);
+ assert.match(llaveros,/\/Antenas-Madrid\/torrejon-de-ardoz\.html#galeria/);
+ assert.equal((html.match(/id="contacto"/g)||[]).length,1);
+});

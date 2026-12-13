@@ -192,6 +192,33 @@
         {"title":"Importe, condiciones y entrega","text":"Pide que se indiquen mano de obra, materiales, desplazamiento, diagnóstico e impuestos, además de cualquier suplemento aplicable. Concreta las pruebas de funcionamiento, la documentación y el soporte posterior incluidos; el mantenimiento debe describirse aparte si se contrata."}
       ],
       "closing": "Con la misma relación de unidades e inclusiones, la comunidad puede comparar reparación, ampliación y renovación. La propuesta debe dejar claro qué se hará y qué necesita una valoración adicional antes de autorizarlo."
+    },
+    {
+      "id": "guia-comprobar-reparacion-tdt",
+      "title": "Qué comprobar al terminar una reparación de antena colectiva",
+      "intro": "Que se vea bien la televisión en una vivienda no confirma que se haya resuelto el problema en las demás. Acordad con el técnico dónde se hará la prueba y qué quedará anotado.",
+      "steps": [
+        {"title":"Probar donde fallaba","text":"Comprobad los mismos canales en una toma que daba problemas. Si había varias plantas o ramales afectados, acordad puntos de prueba en más de un tramo, incluida una toma alejada si es representativa."},
+        {"title":"Distinguir la salida de la central de la toma","text":"Si se ajustó o cambió la cabecera, pedid que se indique dónde se comprobó el nivel y la calidad de la señal. Un buen resultado en el cuarto de la antena no demuestra por sí solo que la señal llegue bien a cada vivienda."},
+        {"title":"Dejar constancia de lo pendiente","text":"Anotad qué equipo se sustituyó o ajustó, qué puntos se comprobaron y en cuáles no hubo acceso. Si el fallo era intermitente y no se reprodujo, acordad qué registrar y a quién avisar si reaparece."}
+      ],
+      "references": [
+        {"file":"central-televes-avant-12-ocana.webp","showPhoto":true,"text":"En Ocaña se puede ver una central programable instalada en el armario de distribución de televisión.","label":"Ver el equipo en Ocaña"},
+        {"file":"cabecera-tdt-residencia-gazteluondo-rekalde.webp","showPhoto":true,"text":"En Rekalde (Bilbao) sustituimos la cabecera de televisión de la residencia Gazteluondo. La foto documenta el equipo anterior, no el nuevo.","label":"Ver la cabecera anterior en Rekalde"}
+      ]
+    },
+    {
+      "id": "guia-llavero-perdido",
+      "title": "Qué hacer si se pierde un llavero del portal",
+      "intro": "Pedir otro llavero no anula el que se ha perdido. Avisad al administrador o responsable del acceso para que pueda revisar qué solución admite el lector.",
+      "steps": [
+        {"title":"Indicar qué puertas abría","text":"Comunicad por privado si se usaba solo en el portal o también en el garaje u otros accesos. Si el responsable conserva un registro de entrega, puede comprobar qué llavero estaba asignado."},
+        {"title":"Comprobar si se puede dar de baja por separado","text":"En los sistemas que permiten la baja individual, el responsable autorizado puede gestionar la anulación sin cambiar los demás llaveros. Si no puede identificarlo o el lector no admite esa opción, debe valorar otra solución antes de tocar la configuración."},
+        {"title":"Probar el recambio y dejarlo registrado","text":"Al entregar el nuevo llavero, verificad los accesos que realmente debe abrir. Conviene acordar quién anota las altas, bajas y devoluciones para la próxima incidencia."}
+      ],
+      "references": [
+        {"file":"control-accesos-llaveros-torrejon-de-ardoz.webp","text":"En Torrejón de Ardoz añadimos apertura con llaveros conservando la placa existente. La gestión de bajas depende del lector instalado.","label":"Ver el lector instalado en Torrejón"}
+      ]
     }
   ],
   "questions": [
