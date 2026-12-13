@@ -171,9 +171,41 @@ export function tvReceptionContent({ name, province = '', provincePath = '', mun
   return { name: place, provinceKey, channels: [...selectedChannels], questions, sources: sources.map(source => ({ ...source })) };
 }
 
+// Piloto editorial: sustituye preguntas genéricas en dos fichas, sin crear rutas.
+const localReception = {
+  '/Antenas-Bizkaia/muskiz.html': [
+    {
+      id: 'muskiz-prueba-misma-toma',
+      title: 'En Muskiz, ¿la imagen se corta en un televisor o en toda la vivienda?',
+      answer: 'Si tienes dos televisores, compara el mismo canal a la misma hora. Si solo falla uno, prueba con un latiguillo que sepas que funciona o, si es fácil moverlo, conecta ese televisor a una toma que funcione. Si el fallo sigue al aparato, orienta hacia el televisor o su configuración; si se queda en la toma, conviene revisar esa conexión. No hace falta desmontar la toma ni acceder a la cubierta.'
+    },
+    {
+      id: 'muskiz-aviso-corte-intermitente',
+      title: '¿Qué anotar si el corte desaparece antes de la visita?',
+      answer: 'En el aviso de Muskiz indica el núcleo o la calle, qué canales se cortan y durante cuánto tiempo. Si puedes, apunta si otra toma falló al mismo tiempo y cuándo volvió la señal. Un vídeo corto de la pantalla ayuda a mostrar el síntoma, pero la decisión de ajustar o sustituir equipos se toma tras medir.'
+    }
+  ],
+  '/Antenas-Bizkaia/balmaseda.html': [
+    {
+      id: 'balmaseda-distribucion-por-portales',
+      title: 'En Balmaseda, ¿cómo avisar si la TDT falla solo en parte de la comunidad?',
+      answer: 'Antes de dar aviso, pregunta a un vecino de otra planta y, si el edificio comparte la instalación con otro portal, a alguien de ese portal. Anota si les faltan los mismos canales. Si el fallo queda en una sola zona, se puede contrastar esa rama con otra que funciona; si se repite en todas, interesa revisar la cabecera común. El administrador puede confirmar qué portales comparten instalación y quién abre el cuarto de equipos.'
+    },
+    {
+      id: 'balmaseda-tv-o-videoportero',
+      title: '¿Falla la televisión o la imagen del videoportero?',
+      answer: 'Indica cuál falla en el aviso: la TDT se comprueba en la red de televisión; si lo que no se ve es a la persona que llama al portal, se revisa el sistema del videoportero. Si este último sí abre la puerta o conserva el audio, dilo: permite acotar qué función está fallando.',
+      href: '#galeria',
+      label: 'Ver el trabajo de videoportero comunitario en Balmaseda'
+    }
+  ]
+};
+
 export function renderTvReception(locality) {
   const content = tvReceptionContent(locality);
-  const questions = content.questions.map((question, index) => `<details class="tv-reception-question" data-tv-reception-topic="${esc(question.id)}"${index === 0 ? ' open' : ''}><summary>${esc(question.title)}</summary><p>${esc(question.answer)}</p></details>`).join('');
+  const authored = Object.hasOwn(localReception, locality.path) ? localReception[locality.path] : [];
+  const visible = content.questions.map((question, index) => authored[index] ?? question);
+  const questions = visible.map((question, index) => `<details class="tv-reception-question" data-tv-reception-topic="${esc(question.id)}"${index === 0 ? ' open' : ''}><summary>${esc(question.title)}</summary><p>${esc(question.answer)}</p>${question.href ? `<p><a href="${esc(question.href)}">${esc(question.label)} →</a></p>` : ''}</details>`).join('');
   const references = content.sources.map(source => `<a href="${esc(source.href)}">${esc(source.label)}</a>`).join(' · ');
   return `<section class="section wrap tv-reception" id="problemas-tdt" data-tv-reception="local-v1" aria-labelledby="tv-reception-title"><div class="tv-reception-layout"><div class="tv-reception-copy"><span class="eyebrow">Cuando falla la televisión</span><h2 id="tv-reception-title">Problemas de TDT en ${esc(content.name)}</h2><p>Si un canal no se ve o se corta, estas comprobaciones ayudan a describir el fallo en tu vivienda o comunidad. Se refieren a televisión recibida por antena.</p><a class="tv-reception-cta" href="#contacto" data-contact-service="tdt" data-contact-reception="true">Consultar mi recepción de TV</a><p class="tv-reception-sources">${references}. La consulta de cobertura es orientativa.</p><p data-tdt-guide-link="fading"><a href="/comunidades-de-vecinos/#guia-cortes-senal-propagacion"><strong>Cortes de TDT y condiciones atmosféricas: guía de comprobación →</strong></a></p></div><div class="tv-reception-questions">${questions}</div></div></section>`;
 }

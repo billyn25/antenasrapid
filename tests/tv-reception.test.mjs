@@ -64,3 +64,20 @@ test('la guía escapa el nombre y conserva un contacto interno sin reseñas ni l
   assert(html.includes('data-contact-service="tdt"'));
   assert.doesNotMatch(html, /href="tel:|href="https:\/\/wa\.me\/|AggregateRating|"@type":"Review"/);
 });
+
+test('el piloto sustituye dos preguntas y no modifica otras rutas ni el contacto', () => {
+  const town = (name, slug) => ({...locality(name, 'Bizkaia', '/Antenas-Bizkaia/'), path: `/Antenas-Bizkaia/${slug}.html`});
+  const muskiz = renderTvReception(town('Muskiz', 'muskiz'));
+  const balmaseda = renderTvReception(town('Balmaseda', 'balmaseda'));
+  const lerma = renderTvReception({...locality('Lerma', 'Burgos', '/Antenas-Burgos/'), path:'/Antenas-Burgos/lerma.html'});
+  assert.match(muskiz, /muskiz-prueba-misma-toma[^>]* open/);
+  assert.match(muskiz, /latiguillo/);
+  assert.doesNotMatch(muskiz, /href="#galeria"|balmaseda-distribucion/);
+  assert.match(balmaseda, /balmaseda-distribucion-por-portales[^>]* open/);
+  assert.match(balmaseda, /href="#galeria"[^>]*>Ver el trabajo de videoportero comunitario en Balmaseda/);
+  assert.doesNotMatch(lerma, /muskiz-prueba|balmaseda-distribucion|href="#galeria"/);
+  for (const html of [muskiz, balmaseda, lerma]) {
+    assert.equal((html.match(/<details\b/g) || []).length, 3);
+    assert.equal((html.match(/href="#contacto"/g) || []).length, 1);
+  }
+});
