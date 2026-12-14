@@ -115,7 +115,14 @@ export function auditMadridContact(root='dist'){
   if(route==='404.html')continue;
   const central=isCentralPage(route);
   if(central)assert.ok(centralRoutes.has(route),`${route}: página central fuera del inventario`);
-  const counts=assertPageContact(html,central,route);footerPages++;
+  // Editorial pages serve the whole footprint: route enquiries through the
+  // locality form, and keep both explicit zones in the shared footer.
+  const editorial=/^blog\/(?:[a-z0-9-]+\/)?index\.html$/.test(route);
+  if(editorial){
+   const body=withoutFooter(html);
+   assert.ok(body.includes('href="/#contacto"')&&!/href="(?:tel:|https:\/\/wa\.me\/)/.test(body),`${route}: la consulta editorial debe elegir zona`);
+  }
+  const counts=editorial?assertRegionalFooter(html,route):assertPageContact(html,central,route);footerPages++;
   assert.equal(html.split(cssLink).length-1,1,`${route}: estilos del pie ausentes o duplicados`);
   if(central){calls+=counts.calls;whatsapps+=counts.whatsapps;}else otherPages++;
  }

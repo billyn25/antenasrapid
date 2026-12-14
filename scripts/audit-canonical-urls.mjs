@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {canonicalUrl,canonicalPath,htmlFiles,publicRouteMap,PRODUCTION_DOMAIN as domain} from './canonical-urls.mjs';
+import {blogRoutes} from './blog-rapid.mjs';
 const root=path.resolve(process.env.PRODUCTION_ROOT||'dist');
 const routes=publicRouteMap(root),files=htmlFiles(root),indexed=new Set(),ids=new Map(),links=[];
 const decode=s=>s.replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'");
@@ -53,7 +54,8 @@ const madridDistricts=JSON.parse(fs.readFileSync('content/madrid-districts.json'
 assert.ok(indexed.has(domain+'/trabajos/hendaya-dos-antenas/'), 'Falta la galería de trabajos de Hendaya');
 assert.ok(indexed.has(domain+'/antenista-hendaya-francia/'), 'Falta la ficha de servicio de Hendaya, Francia');
 assert.ok(indexed.has(domain+'/comunidades-de-vecinos/'), 'Falta la página de servicios para comunidades');
-const coreIndexable=4; // portada + comunidades + ficha de servicio y trabajos de Hendaya; alias Abanto redirigido
+for(const route of blogRoutes)assert.ok(indexed.has(domain+route),'Guía fuera del conjunto indexable: '+route);
+const coreIndexable=4+blogRoutes.length; // portada, comunidades, dos páginas de Hendaya y el blog
 const expectedIndexable=manifest.length+provinces+madridDistricts.length+coreIndexable;
 assert.equal(provinces,19);
 assert.equal(madridDistricts.length,21);

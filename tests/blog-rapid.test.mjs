@@ -1,0 +1,49 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import guides from '../content/blog-rapid.json' with {type:'json'};
+import {applyRapidBlog,blogRoutes,validateBlog} from '../scripts/blog-rapid.mjs';
+
+test('catálogo original: rutas únicas y fotos atribuidas al trabajo correcto',()=>{
+ assert.doesNotThrow(()=>validateBlog());
+ assert.deepEqual(blogRoutes,['/blog/',...guides.map(g=>'/blog/'+g.slug+'/')]);
+ assert.throws(()=>validateBlog([guides[0],guides[0]]),/repetidas/);
+ assert.throws(()=>validateBlog([{...guides[0],photo:guides[1].photo}]),/no atribuida/);
+});
+
+test('publicación: enlaces específicos, misma ficha y mismo formulario, sin distribución automática',t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'rapid-blog-test-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const write=(file,html)=>{const target=path.join(root,file);fs.mkdirSync(path.dirname(target),{recursive:true});fs.writeFileSync(target,html);};
+ const read=file=>fs.readFileSync(path.join(root,file),'utf8');
+ fs.mkdirSync(path.join(root,'assets'));
+ const form='<form id="contacto"><input name="telefono"></form>';
+ const fiche='<html><head><title>Ficha existente</title></head><body><main><h1>Antenas</h1><section id="galeria"></section><section id="preguntas"></section>'+form+'</main></body></html>';
+ const header='<header><nav id="primary-nav"><a href="#servicios">Antenas</a><a href="#contacto">Contacto</a></nav><div class="contact-top"><a href="tel:+34641589394">Llamar</a></div></header>';
+ write('index.html',fiche.replace('<main>',header+'<main>'));
+ for(const g of guides)write(g.town.file,fiche);
+ write('Antenas-Burgos/lerma.html',fiche);
+ applyRapidBlog(root);
+ const catalogue=read('blog/index.html');
+ assert.match(catalogue,/<h1>Guías de antenas y televisión<\/h1>/);
+ assert.match(catalogue,/<a href="\/#servicios">/);
+ assert.doesNotMatch(catalogue.split("<footer")[0],/href="tel:/);
+ assert.match(catalogue.split("<footer")[1],/614 78 99 45/);
+ assert.match(catalogue.split("<footer")[1],/641 589 394/);
+ assert.match(read('index.html'),/id="guias-rapid"/);
+ assert.equal(read('Antenas-Burgos/lerma.html'),fiche);
+ for(const g of guides){
+  const route='/blog/'+g.slug+'/';
+  const town=read(g.town.file),article=read(route.slice(1)+'index.html');
+  assert.ok(catalogue.includes('href="'+route+'"'));
+  assert.ok(town.includes('href="'+route+'"')&&town.includes(form));
+  assert.ok(!town.includes(g.intro));
+  assert.ok(article.includes('href="'+g.town.path+'#galeria"'));
+  assert.ok(article.includes('href="https://www.antenasrapid.com'+route+'"'));
+  assert.equal((article.match(/<h1>/g)||[]).length,1);
+ }
+ applyRapidBlog(root);
+ assert.equal((read('index.html').match(/id="guias-rapid"/g)||[]).length,1);
+});

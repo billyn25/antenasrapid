@@ -1,0 +1,56 @@
+[
+  {
+    "slug": "tdt-regleta-amplificador-mastil",
+    "category": "Averías de televisión",
+    "label": "Señal y alimentación",
+    "title": "La TDT de otra habitación falla al apagar la regleta del salón",
+    "description": "Cómo comprobar si una regleta está cortando la alimentación del amplificador de antena y qué contar al técnico sin desmontar nada.",
+    "intro": "Si una televisión del dormitorio pierde la TDT justo al apagar la regleta del salón, el problema puede estar en la alimentación de la antena. Algunas instalaciones tienen una fuente de corriente junto a uno de los televisores: aunque parezca un accesorio de ese aparato, alimenta por el cable coaxial el amplificador que da señal a otras tomas.",
+    "summary": "Si falla otra toma justo al apagar la regleta, averigua qué equipos se quedan sin corriente antes de resintonizar.",
+    "town": {"name":"Ciudad Rodrigo","path":"/antenas-salamanca/ciudad-rodrigo","file":"Antenas-Salamanca/ciudad-rodrigo.html","lead":"Si al apagar una regleta del salón se pierde la TDT en otro cuarto, fíjate en qué aparatos se apagan junto al televisor."},
+    "photo":"renovacion-antena-previo-fuente-ciudad-rodrigo.webp",
+    "case":"En este trabajo de Ciudad Rodrigo sustituimos la antena, el previo de mástil y la fuente de alimentación. La foto muestra el equipo exterior. No documenta un corte por regleta: ilustra que la parte exterior y su alimentación son elementos distintos.",
+    "sections":[
+      {"title":"Comprueba qué apagas exactamente","paragraphs":["Deja la regleta encendida y apaga el televisor del salón con su mando. En el otro televisor, elige un canal de TDT y deja la misma entrada seleccionada. Si sigue viéndose, pero pierde la señal al apagar normalmente la regleta, anota la diferencia. Si la regleta alimenta un equipo que no reconoces o no es seguro interrumpir, omite esa prueba.","Busca, sin mover muebles pesados ni retirar tapas, si hay una caja pequeña conectada a la corriente y al cable de antena. Si su etiqueta está a la vista, apunta la marca y la referencia. Una luz apagada ayuda a localizar qué dejó de recibir corriente, pero no demuestra por sí sola que la fuente esté averiada."]},
+      {"title":"Qué significa el resultado","paragraphs":["Si vuelve la señal en cuanto se restablece la corriente, conserva ese dato: permite comprobar primero la alimentación. Si solo falla el televisor conectado a la regleta, revisa si también se ha apagado su receptor externo; no es la misma pista que perder la TDT en otro cuarto con su televisor encendido.","Si la señal sigue mal con la regleta encendida o el fallo aparece sin que nadie toque nada, la prueba no confirma la causa. Anota si afecta a todas las tomas o solo a una. No cambies la fuente por otra que simplemente tenga el mismo conector: la tensión y la compatibilidad dependen del equipo."]},
+      {"title":"El dato que ahorra tiempo en la visita","paragraphs":["Facilita una secuencia concreta: «En el dormitorio veo el canal; apago el televisor del salón con el mando y sigue; apago la regleta y desaparece». Añade si la imagen vuelve al encenderla. Con esa pista se puede revisar qué alimenta la instalación y dónde se pierde la señal, sin empezar por borrar la lista de canales ni subir al tejado."]}
+    ],
+    "sources":[{"name":"Televés: cómo se alimentan los amplificadores de mástil","url":"https://www.televes.com/lm/distribucion-tv/filtrado-y-amplificacion/amplificadores-de-mastil.html"},{"name":"Televés: fuentes de alimentación y reparto a varias tomas","url":"https://www.televes.com/es/distribucion-tv/filtrado-y-amplificacion/fuentes-de-alimentacion-de-vivienda.html"}]
+  },
+  {
+    "slug":"antena-antes-reformar-tejado",
+    "category":"Obras y mantenimiento",
+    "label":"Antes de una obra",
+    "title":"Vais a rehacer el tejado: qué acordar antes de mover la antena",
+    "description":"Un plan para coordinar al tejador y al antenista antes de mover el mástil, cerrar el paso del cable y devolver el servicio.",
+    "intro":"Si la obra del tejado obliga a quitar o mover el mástil, acordad con el tejador y el antenista qué se conserva, cuándo se interrumpe la televisión y dónde quedará la salida del cable. La conversación importante es antes de cerrar la cubierta, no cuando se retiran los andamios.",
+    "summary":"Decidid quién desmonta, por dónde pasa el cable y quién comprueba la señal antes de retirar el acceso de obra.",
+    "town":{"name":"Puebla de Sanabria","path":"/antenas-zamora/puebla-de-sanabria","file":"Antenas-Zamora/puebla-de-sanabria.html","lead":"Si la reforma de una cubierta obliga a mover el mástil, conviene acordar el nuevo soporte y el paso del cable mientras sigue abierto el acceso de obra."},
+    "photo":"antena-mastil-puebla-de-sanabria.webp",
+    "case":"En Puebla de Sanabria sustituimos mástil, antena y amplificador. La foto muestra la instalación anterior. No fue una obra de cubierta documentada: la imagen ayuda a reconocer qué elementos quedan en el exterior.",
+    "sections":[
+      {"title":"Antes de desmontar: inventario y corte previsto","paragraphs":["Pedid al antenista que identifique qué elementos dan servicio y a quién: TDT, satélite u otra instalación que comparta soporte, si la hay. Anotad qué equipos se conservan y qué tomas ya fallaban. Una foto hecha desde un lugar seguro y el nombre del responsable de la instalación son más útiles que dejarlo todo para el día de la retirada.","Acordad en qué jornada se quedará sin señal la vivienda o el edificio, quién la restablecerá y cómo se avisará a los vecinos. Si se plantea una solución temporal, que su viabilidad quede confirmada antes de anunciarla."]},
+      {"title":"Antes de cerrar: soporte, paso y acceso","paragraphs":["Dejad por escrito dónde se podrá fijar el nuevo soporte y quién rematará el paso del cable sin comprometer la impermeabilización. Evitad que una conexión que necesitará revisión quede enterrada tras el acabado. Si la ubicación cambia, el antenista debe comprobar que desde allí se puede recibir la señal prevista.","Si intervienen dos empresas, no deis por supuesto que una incluye el trabajo de la otra. Separad en el presupuesto retirar, recolocar, rematar, orientar y comprobar. El propietario no necesita subir a la cubierta ni manipular el mástil para preparar estas decisiones."]},
+      {"title":"Antes de retirar el acceso de obra: la entrega","paragraphs":["Acordad una comprobación conjunta mientras aún sea viable corregir un paso de cable o una fijación. Verificad con el técnico los servicios que existían antes y al menos una toma representativa; si hay varios ramales, fijad qué puntos se probarán. Guardad una foto o croquis sencillo del recorrido final, la ubicación de los equipos y qué parte queda a cargo de cada profesional.","Si aparece un fallo antes de cerrar la cubierta, no lo deis por resuelto porque una sola televisión encuentre canales. Avisad a quien coordina la obra y dejad el punto pendiente por escrito."]}
+    ],
+    "sources":[{"name":"BOE: reglamento de infraestructuras comunes de telecomunicaciones (anexo III)","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2011-5834"}]
+  },
+  {
+    "slug":"cambio-central-antena-guardar-configuracion",
+    "category":"Comunidades de vecinos",
+    "label":"Cabeceras de TDT",
+    "title":"Qué conviene guardar antes de cambiar la central de antena de una comunidad",
+    "description":"Una ficha de relevo para el administrador: servicios que tiene el edificio, referencia de la central y configuración, si se puede recuperar.",
+    "intro":"Antes de sustituir la central de antena, pedid al técnico que deje constancia de qué servicios llegan a las viviendas y, si el equipo aún responde y lo permite, que guarde su configuración. Eso evita que la comunidad dependa de la memoria de una sola persona cuando haya que volver a intervenir.",
+    "summary":"Preparad una ficha de relevo para que el siguiente técnico sepa qué señales y ajustes existían antes de la intervención.",
+    "town":{"name":"Ocaña","path":"/antenas-toledo/ocana","file":"Antenas-Toledo/ocana.html","lead":"Si la comunidad va a sustituir una central programable, conviene dejar anotados los servicios que distribuye y preguntar si se pueden recuperar sus ajustes."},
+    "photo":"central-televes-avant-12-ocana.webp",
+    "case":"La foto de Ocaña muestra una central programable Televés AVANT 12 dentro del armario de televisión. No acredita que allí se exportara una configuración ni permite saber qué canales llegan a cada vivienda.",
+    "sections":[
+      {"title":"Primero: dejar por escrito qué hay que conservar","paragraphs":["Indicad si la instalación distribuye solo TDT o también tiene algún servicio adicional, y si todos los portales reciben lo mismo. Si un vecino recibe satélite por su propia parabólica, anotadlo aparte: eso no significa que el satélite pase por la central del edificio.","Pedid al técnico que anote modelo y referencia, qué entradas se utilizan y qué servicios deben mantenerse. Si la central ya no arranca, una foto del frontal o de las etiquetas y la última documentación disponible siguen siendo útiles. No pidáis a un vecino que abra el armario o desconecte cables para conseguirlas."]},
+      {"title":"Una copia de los ajustes no es una medición","paragraphs":["En equipos compatibles, el instalador puede guardar un archivo con la configuración. Por ejemplo, Televés documenta el guardado y la carga de configuraciones en su AVANT 12 mediante ASuite. Pedid la copia fechada e identificada con el equipo si se puede obtener, y guardadla con el parte del edificio.","Ese archivo refleja ajustes. No dice por sí mismo cómo se ve la televisión ni si la señal llega bien a la vivienda más alejada. Tampoco se debe cargar a ciegas en otro equipo: el instalador tiene que comprobar compatibilidad, señales y condiciones de recepción antes de reutilizarlo."]},
+      {"title":"Qué guardar junto al parte de la nueva central","paragraphs":["Dejad una ficha corta que pueda conservar el administrador: fecha, equipo retirado y equipo instalado, servicios mantenidos, dónde se midió y qué quedó pendiente. Si el mismo archivo describe la configuración nueva, marcad cuál es el anterior y cuál se dejó en servicio.","Si la antigua central no era legible, anotadlo en vez de dar por hecha la copia. La puesta en marcha se puede documentar con el inventario actual y con las comprobaciones que permita el acceso."]}
+    ],
+    "sources":[{"name":"Televés: guardado y carga de configuraciones en una AVANT 12","url":"https://www.televes.com/es/532201-central-programable-avant-12-para-terrestre-32-filtros-digitales-y-programacion-mediante-asuite-bluetoothr.html"}]
+  }
+]
