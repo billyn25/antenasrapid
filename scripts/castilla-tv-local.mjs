@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 
 const plan='https://www.boe.es/buscar/act.php?id=BOE-A-2025-6004#ai-2';
-const localPlan='https://avance.digital.gob.es/espectro/servicio-radiodifusion/television-digital/TDLocal/DemarcacionesTDCastillaLaMancha.pdf';
+const localPlan='https://digital.gob.es/content/dam/portal-mtdfp/avance-digital/telecomunicacion-e-infraestructuras-digitales/areas_interes/espectro-radioelectrico/television-digital/tdlocal/demarcacionestdcastillalamancha.pdf';
 const cmm='https://www.cmmedia.es/play/tv';
 const madrid='https://www.telemadrid.es/donde-ver-telemadrid/';
 const guada='https://www.guadatv.tv/';
@@ -76,7 +76,7 @@ export function renderProvincialLocalTv(slug) {
  const cards=data.rows.map(([heading,reference,explanation])=>`<article><h3>${esc(heading)}</h3><p class="tdt-mux-channel">${esc(reference)}</p><p>${esc(explanation)}</p></article>`).join('');
  const checks=data.checks.map(([heading,copy])=>`<article><h3>${esc(heading)}</h3><p>${esc(copy)}</p></article>`).join('');
  const links=data.towns.map(([slug,label])=>`<li>${href(data.provincialPath+slug+'.html#tdt-local',label)}</li>`).join('');
- return `<section class="section soft" id="tdt-local" data-local-tv-province="${esc(slug)}"><div class="wrap"><h2>Canales locales y autonómicos de TDT en ${esc(data.display)}</h2><p>${esc(data.intro)}</p><div class="tdt-mux-grid">${cards}</div><h3>Antes de volver a sintonizar</h3><div class="tdt-mux-grid">${checks}</div><h3>Comprobaciones por municipio</h3><ul>${links}</ul><p class="tdt-mux-source">Consulta por domicilio: ${href('https://television.digital.gob.es/television-digital/tdt/consulta-la-cobertura-tdt-de-tu-localidad','cobertura oficial TDT')}. Referencias: ${data.sources.map(([url,label])=>href(url,label)).join(' · ')}.</p></div></section>`;
+ return `<section class="section soft" id="tdt-local" data-local-tv-province="${esc(slug)}"><div class="wrap"><h2>Canales locales y autonómicos de TDT en ${esc(data.display)}</h2><p>${esc(data.intro)}</p><div class="tdt-mux-grid">${cards}</div><h3>Antes de volver a sintonizar</h3><div class="tdt-mux-grid">${checks}</div><h3>Comprobaciones por municipio</h3><ul>${links}</ul><p class="tdt-mux-source">${href('https://television.digital.gob.es/television-digital/tdt/consulta-la-cobertura-tdt-de-tu-localidad','Cobertura orientativa por código postal (TDT estatal y autonómica)')}. Referencias: ${data.sources.map(([url,label])=>href(url,label)).join(' · ')}.</p></div></section>`;
 }
 
 export function applyProvincialLocalTv(root,style){

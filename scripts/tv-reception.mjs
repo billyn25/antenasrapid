@@ -171,7 +171,7 @@ export function tvReceptionContent({ name, province = '', provincePath = '', mun
   return { name: place, provinceKey, channels: [...selectedChannels], questions, sources: sources.map(source => ({ ...source })) };
 }
 
-// Piloto editorial: sustituye preguntas genéricas en dos fichas, sin crear rutas.
+// Comprobaciones originales en fichas existentes, cuando hay un trabajo documentado o un caso local comprobable.
 const localReception = {
   '/Antenas-Bizkaia/muskiz.html': [
     {
@@ -198,7 +198,42 @@ const localReception = {
       href: '#galeria',
       label: 'Ver el trabajo de videoportero comunitario en Balmaseda'
     }
-  ]
+  ],
+  '/Antenas-Bizkaia/lekeitio.html': [{
+    id: 'lekeitio-tdt-astra-entradas',
+    title: '¿Ves los canales de Astra, pero has perdido la TDT?',
+    answer: 'El montaje documentado en Lekeitio combina dos antenas terrestres y una parabólica. Si Astra sigue funcionando, selecciona «Antena» en el televisor y anota si falla también en otra toma. Que funcione la parabólica no descarta un problema en la parte terrestre ni obliga a orientar el plato.',
+    href: '#galeria',
+    label: 'Ver el montaje de TDT y Astra'
+  }],
+  '/Antenas-Bizkaia/gordexola.html': [{
+    id: 'gordexola-filtro-antes-de-comprar',
+    title: '¿Un filtro 5G basta si aparecen pixelaciones?',
+    answer: 'En Gordexola se instaló un conjunto con antena Rover, filtro, previo y fuente. La mejora observada corresponde al conjunto de la intervención: no demuestra que otro televisor necesite el mismo filtro. Anota si el corte afecta al mismo grupo de canales en otra toma; esa comparación es más útil que comprar un amplificador a ciegas.',
+    href: '#galeria',
+    label: 'Ver la intervención de Gordexola'
+  }],
+  '/Antenas-Asturias/langreo.html': [{
+    id: 'langreo-antena-caida-avisos',
+    title: '¿La antena se ve torcida o caída desde la calle?',
+    answer: 'Si ves la antena desplazada desde un lugar seguro, indica si se inclina el mástil o si parece haberse soltado una pieza, y si hay cable colgando. No subas a comprobar si la televisión sigue funcionando. La fotografía del aviso de Langreo permite reconocer una antena terrestre caída al lado de una parabólica, sin dar por hecho que las dos estén averiadas.',
+    href: '#galeria',
+    label: 'Ver la foto del aviso en Langreo'
+  }],
+  '/Antenas-Zamora/puebla-de-sanabria.html': [{
+    id: 'sanabria-revisar-exterior-amplificador',
+    title: '¿Puede faltar señal aunque el amplificador esté encendido?',
+    answer: 'En el trabajo de Puebla de Sanabria se cambiaron mástil, antena y amplificador; las fotos muestran cómo estaban antes. Una luz encendida solo indica que el equipo recibe alimentación, no que la señal de entrada sea buena. Indica si el fallo empezó tras mover la antena o si se perdió señal sin que nadie tocara el equipo.',
+    href: '#galeria',
+    label: 'Ver la instalación antes del cambio'
+  }],
+  '/Antenas-Palencia/aguilar-de-campoo.html': [{
+    id: 'aguilar-distinguir-antena-sat',
+    title: '¿Se corta solo al cambiar de antena a satélite en el televisor?',
+    answer: 'En Aguilar de Campoo se documentó una instalación con antenas terrestres y parabólica. Si ves los canales por una entrada y no por la otra, anota si usas el sintonizador del televisor o un receptor conectado por HDMI. Ese dato evita confundir un problema en la instalación con una entrada equivocada del mando.',
+    href: '#galeria',
+    label: 'Ver la instalación de Aguilar de Campoo'
+  }]
 };
 
 export function renderTvReception(locality) {

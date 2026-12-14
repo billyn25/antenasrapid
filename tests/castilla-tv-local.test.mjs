@@ -34,3 +34,12 @@ test('Las notas son distintas y no alteran la guía general fuera de la selecci�
  assert.match(html,/id="tdt-local"/);
  assert.match(html,/guia-resintonizar-tdt/);
 });
+
+test('El mapa estatal y autonómico no se presenta como buscador de TV local',()=>{
+ for(const area of ['guadalajara','toledo']){
+  const html=renderProvincialLocalTv(area);
+  assert.match(html,/Cobertura orientativa por código postal \(TDT estatal y autonómica\)/);
+  assert.match(html,/https:\/\/digital\.gob\.es\/content\/dam\/[^"]+demarcacionestdcastillalamancha\.pdf/);
+  assert.doesNotMatch(html,/Consulta por domicilio|avance\.digital\.gob\.es/);
+ }
+});
