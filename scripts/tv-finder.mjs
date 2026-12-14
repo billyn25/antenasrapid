@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import plan from '../content/rapid-tv-plan.json' with {type:'json'};
 import stations from '../content/rapid-tv-stations.json' with {type:'json'};
+import autonomy from '../content/rapid-tv-autonomous.json' with {type:'json'};
 import {multiplexFor} from './tdt-multiplex.mjs';
 import {canonicalPath,PRODUCTION_DOMAIN} from './canonical-urls.mjs';
 import {renderFooter} from './footer.mjs';
@@ -16,7 +17,7 @@ const localPrefix='https://digital.gob.es/content/dam/portal-mtdfp/avance-digita
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const title='Canales de TDT por pueblo: frecuencias y televisión local | Antenas Rapid';
 const description='Busca tu municipio y consulta los canales UHF de la TDT estatal, autonómica y local. Distingue la referencia oficial de la señal que recibe tu antena.';
-const examples=['48020','28079','19130','19046','45168','45121','45173','39079'];
+const examples=['48020','28079','19130','19046','45168','45121','45173','39079','31201','33024'];
 const primary='https://television.digital.gob.es/television-digital/tdt/canales-tdt';
 const baseInteractive=`${route}#buscar`;
 export function makeTvIndex(manifest){
@@ -39,6 +40,21 @@ export function makeTvIndex(manifest){
   assert(plan.demarcations[code],'Demarcación de licencia desconocida');
   for(const row of rows)assert(stations.sources[row[1]]);
  }
+ for(const [code,rows] of Object.entries(stations.localWithoutChannelByProvince??{})){
+  assert(manifest.some(p=>String(p.municipioId).startsWith(code)));
+  for(const row of rows)assert(stations.sources[row[1]]);
+ }
+ const {regions}=autonomy;
+ const byArea={},byProvince={};
+ for(const [key,region] of Object.entries(regions)){
+  assert(!region.channels||/^https:\/\//.test(region.source),'Cadena autonómica sin referencia');
+  for(const area of region.areas){
+   assert(plan.frequencies[area]&&!byArea[area],'Área autonómica no identificada o duplicada: '+area);
+   byArea[area]=key;
+  }
+  for(const code of region.provinceCodes){assert(!byProvince[code]);byProvince[code]=key;}
+ }
+ assert.equal(Object.keys(byArea).length,Object.keys(plan.frequencies).length);
  const data=manifest.map(p=>{
   const id=String(p.municipioId);
   const known=multiplexFor(id);
@@ -48,7 +64,7 @@ export function makeTvIndex(manifest){
   assert.equal(known.mpe5,frequencies[6],p.name+' MPE5 inconsistente');
   return [id,p.name,p.province,canonicalPath(p.path),known.area,localById.get(id)??[]];
  });
- return {towns:data,frequencies:plan.frequencies,demarcations:Object.fromEntries(Object.entries(plan.demarcations).map(([id,row])=>[id,[row.name,row.uhf,localPrefix+row.source+'.pdf']])),stations};
+ return {towns:data,frequencies:plan.frequencies,demarcations:Object.fromEntries(Object.entries(plan.demarcations).map(([id,row])=>[id,[row.name,row.uhf,localPrefix+row.source+'.pdf']])),stations,autonomy:{regions,byArea,byProvince}};
 }
 
 function exampleRows(data){
@@ -57,14 +73,20 @@ function exampleRows(data){
   const name=data.towns.find(t=>t[0]===id)[1];
   const operator=data.stations.byTown[id]?.[0];
   const planUhf=codes.map(c=>data.demarcations[c][1]).join(' y ');
-  const known=[planUhf?'Plan local: UHF '+planUhf:'',operator?'Referencia de '+operator[0]+': UHF '+operator[1]:''].filter(Boolean).join(' · ');
-  return `<tr><th scope="row"><a href="${esc(url)}#sintonizar-tdt">${esc(name)}</a><small>${esc(province)}</small></th><td>UHF ${data.frequencies[area][7]}</td><td>${esc(known||'Sin referencia local en esta tabla')}</td></tr>`;
+  const namedLicenses=codes.flatMap(c=>(data.stations.licenseByZone[c]??[]).map(row=>row[0])).join(' · ');
+  const known=[planUhf?'Plan local: UHF '+planUhf:'',operator?'Referencia de '+operator[0]+': UHF '+operator[1]:'',namedLicenses?'Licencias: '+namedLicenses:''].filter(Boolean).join(' · ');
+  const auto=data.autonomy.regions[data.autonomy.byArea[area]];
+  const origin=data.autonomy.regions[data.autonomy.byProvince[id.slice(0,2)]];
+  const crossing=origin&&origin!==auto&&origin.channels;
+  const autoArea=(crossing?auto.label+': ':'')+(auto.channels||auto.label)+' · UHF '+data.frequencies[area][7];
+  const regionalNote=crossing?`<small>En tu comunidad: ${esc(origin.channels)}. Referencia aparte, sin UHF asignado aquí.</small>`:'';
+  return `<tr><th scope="row"><a href="${esc(url)}#sintonizar-tdt">${esc(name)}</a><small>${esc(province)}</small></th><td>${esc(autoArea)}${regionalNote}</td><td>${esc(known||'Sin referencia local en esta tabla')}</td></tr>`;
  }).join('');
 }
 export function renderTvFinder(data,nav){
  const header=nav.replace(/href="(#(?:servicios|porteros-videoporteros|zonas|contacto|cobertura-movil))"/g,'href="/$1"')
   .replace(/<div class="contact-top">[\s\S]*?<\/div>/,'<div class="contact-top"><a href="/#contacto">Contacto</a><small>Elige tu localidad</small></div>');
- return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${PRODUCTION_DOMAIN+route}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><link rel="icon" type="image/x-icon" sizes="96x96" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/assets/site.css?v=typography-20261024"><link rel="stylesheet" href="/assets/tv-finder.css?v=1"><link rel="stylesheet" href="/assets/regional-contact.css?v=20261015"><script src="/assets/site.js?v=consulta-telefono-20261209" defer></script><script type="module" src="/assets/tv-finder.js?v=1"></script></head><body><a class="skip" href="#contenido">Saltar al contenido</a>${header}<main id="contenido" class="tv-directory"><nav class="wrap breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Canales de TDT</span></nav>
+ return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${PRODUCTION_DOMAIN+route}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><link rel="icon" type="image/x-icon" sizes="96x96" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/assets/site.css?v=typography-20261024"><link rel="stylesheet" href="/assets/tv-finder.css?v=2"><link rel="stylesheet" href="/assets/regional-contact.css?v=20261015"><script src="/assets/site.js?v=consulta-telefono-20261209" defer></script><script type="module" src="/assets/tv-finder.js?v=2"></script></head><body><a class="skip" href="#contenido">Saltar al contenido</a>${header}<main id="contenido" class="tv-directory"><nav class="wrap breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Canales de TDT</span></nav>
 <section class="tv-hero"><div class="wrap"><span class="tv-kicker">Antenas Rapid · Consulta de sintonización</span><h1>Canales de TDT por pueblo</h1><p>Busca dónde está tu antena. Consulta las frecuencias de referencia y distingue la televisión estatal, autonómica y local.</p><div class="tv-hero-notes"><span>${new Intl.NumberFormat('es-ES',{useGrouping:'always'}).format(data.towns.length)} municipios</span><span>19 provincias</span><span>Sin registro ni ubicación GPS</span></div></div></section>
 <section class="wrap tv-search" id="buscar" aria-labelledby="tv-search-title">
  <div class="tv-card"><h2 id="tv-search-title">Encuentra tu municipio</h2>
@@ -77,9 +99,9 @@ export function renderTvFinder(data,nav){
  </div>
  <div data-tv-result hidden></div>
 </section>
-<section class="section wrap tv-guide" id="ejemplos"><h2>Ejemplos de canales autonómicos y locales</h2><p>El canal UHF es el número que se pone en una búsqueda manual, no el número del mando. Una demarcación describe una zona planificada, no la señal comprobada de tu vivienda.</p><div class="tv-table"><table><thead><tr><th scope="col">Municipio</th><th scope="col">Autonómica (MAUT)</th><th scope="col">TV local</th></tr></thead><tbody>${exampleRows(data)}</tbody></table></div></section>
+<section class="section wrap tv-guide" id="ejemplos"><h2>Ejemplos de canales autonómicos y locales</h2><p>El canal UHF es el número que se pone en una búsqueda manual, no el número del mando. Una demarcación describe una zona planificada, no la señal comprobada de tu vivienda.</p><div class="tv-table"><table><thead><tr><th scope="col">Municipio</th><th scope="col">Autonómica del área técnica</th><th scope="col">TV local</th></tr></thead><tbody>${exampleRows(data)}</tbody></table></div></section>
 <section class="section soft" id="sintonizar"><div class="wrap tv-guide"><h2>Antes de volver a sintonizar</h2><div class="tv-guide-grid"><article><h3>Si falta un solo grupo de canales</h3><p>Anota cuáles faltan y cuáles siguen funcionando. Si conoces el centro emisor de tu antena, mira si el televisor muestra señal en el UHF de ese grupo antes de guardar cambios.</p></article><article><h3>Si la señal se corta a ratos</h3><p>No borres la lista durante el corte. Compara el mismo canal en otra toma o con un vecino a la misma hora. Si les falla a varios, avisa al responsable de la antena colectiva.</p></article><article><h3>Si se ve HD pero no UHD</h3><p>Comprueba en el manual del televisor que su sintonizador admite DVB-T2 y HEVC. Que la pantalla sea 4K no basta para recibir la TDT en UHD.</p></article></div><p class="tv-guide-links"><a href="/#diagnostico-tdt">Asistente de averías TDT →</a><a href="/comunidades-de-vecinos/#diagnostico-comunidad">Diagnóstico de antena colectiva →</a><a href="/comunidades-de-vecinos/#guia-resintonizar-tdt">Guía de resintonización →</a></p>
-<details class="tv-sources"><summary>Fuentes de las frecuencias</summary><p>Referencias revisadas el 14 de diciembre de 2026. La recepción depende del emisor al que apunta la antena, el terreno y la instalación. Una licencia no confirma una emisión ni su recepción.</p><ul><li><a href="${sourcePlan}">BOE: frecuencias estatales y autonómicas</a></li><li><a href="${sourceLocal}">Ministerio: demarcaciones de TV local</a></li><li><a href="${primary}">Ministerio: cadenas de la TDT</a></li><li><a href="${official}">Ministerio: consulta orientativa de cobertura</a></li>${Object.values(stations.sources).map(([label,url])=>`<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}</ul></details></div></section>
+<details class="tv-sources"><summary>Fuentes de las frecuencias</summary><p>Referencias revisadas el 14 de diciembre de 2026. La recepción depende del emisor al que apunta la antena, el terreno y la instalación. Una licencia no confirma una emisión ni su recepción.</p><ul><li><a href="${sourcePlan}">BOE: frecuencias estatales y autonómicas</a></li><li><a href="${sourceLocal}">Ministerio: demarcaciones de TV local</a></li><li><a href="${primary}">Ministerio: cadenas de la TDT</a></li><li><a href="${official}">Ministerio: consulta orientativa de cobertura</a></li>${Object.values(autonomy.regions).filter(r=>r.source).map(r=>`<li><a href="${esc(r.source)}">TV autonómica: ${esc(r.label)}</a></li>`).join('')}${Object.values(stations.sources).map(([label,url])=>`<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('')}</ul></details></div></section>
 </main>${renderFooter()}</body></html>`;
 }
 

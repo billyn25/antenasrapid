@@ -1,0 +1,138 @@
+{
+  "regions": {
+    "madrid": {
+      "label": "Comunidad de Madrid",
+      "channels": "Telemadrid y laOtra",
+      "source": "https://www.telemadrid.es/donde-ver-telemadrid/",
+      "areas": [
+        "Madrid"
+      ],
+      "provinceCodes": [
+        "28"
+      ]
+    },
+    "castillalamancha": {
+      "label": "Castilla-La Mancha",
+      "channels": "CMM · Castilla-La Mancha Media",
+      "source": "https://www.cmmedia.es/noticias/castilla-mancha-media-emite-hd.html",
+      "areas": [
+        "Ciudad Real",
+        "Guadalajara",
+        "Toledo"
+      ],
+      "provinceCodes": [
+        "19",
+        "45"
+      ]
+    },
+    "euskadi": {
+      "label": "Euskadi",
+      "channels": "ETB1, ETB2, ETB1 ON y ETB2 ON",
+      "source": "https://www.eitb.eus/es/grupo-eitb/detalle/10183400/etb1-on-ofrecera-12-horas-ininterrumpidas-de-programacion-infantil-en-euskera-en-su-emision-por-tdt/",
+      "areas": [
+        "Álava",
+        "Bizkaia Este",
+        "Bizkaia Oeste",
+        "Gipuzkoa"
+      ],
+      "provinceCodes": [
+        "01",
+        "20",
+        "48"
+      ]
+    },
+    "asturias": {
+      "label": "Asturias",
+      "channels": "TPA · A7 y A8",
+      "source": "https://www.asturias.es/temas/infraestructuras-movilidad/telecomunicaciones-audiovisuales/tdt-difusion-adecuacion-4g-5g",
+      "areas": [
+        "Asturias"
+      ],
+      "provinceCodes": [
+        "33"
+      ]
+    },
+    "cantabria": {
+      "label": "Cantabria",
+      "channels": "",
+      "source": "",
+      "areas": [
+        "Cantabria"
+      ],
+      "provinceCodes": [
+        "39"
+      ]
+    },
+    "castillayleon": {
+      "label": "Castilla y León",
+      "channels": "CyLTV · La 7 y La 8",
+      "source": "https://www1.cyltv.es/informacioncorporativa",
+      "areas": [
+        "Ávila",
+        "Burgos Norte",
+        "Burgos Sur",
+        "León Este",
+        "León Oeste",
+        "Palencia",
+        "Salamanca",
+        "Segovia",
+        "Soria",
+        "Valladolid",
+        "Zamora"
+      ],
+      "provinceCodes": [
+        "05",
+        "09",
+        "24",
+        "34",
+        "37",
+        "40",
+        "42",
+        "47",
+        "49"
+      ]
+    },
+    "navarra": {
+      "label": "Navarra",
+      "channels": "Navarra TV",
+      "source": "https://www.navarra.es/es/-/nota-prensa/el-gobierno-foral-autoriza-una-nueva-ayuda-directa-de-1-7-millones-para-impulsar-la-programacion-propia-de-navarra-tv-durante-el-curso-2026-2027",
+      "areas": [
+        "Navarra"
+      ],
+      "provinceCodes": [
+        "31"
+      ]
+    },
+    "larioja": {
+      "label": "La Rioja",
+      "channels": "TVR y La 7 de La Rioja",
+      "source": "https://actualidad.larioja.org/noticia?n=not-la-reorganizacion-de-las-emisiones-de-tdt-provocada-por-incorporacion-de-la-ultra-alta-definic",
+      "areas": [
+        "Rioja Este",
+        "Rioja Oeste"
+      ],
+      "provinceCodes": [
+        "26"
+      ]
+    },
+    "galicia": {
+      "label": "Galicia",
+      "channels": "TVG y G2",
+      "source": "https://www.crtvg.es/gl/crtvg/portal-de-transparencia/preguntas-frecuentes",
+      "areas": [
+        "Ourense"
+      ],
+      "provinceCodes": []
+    },
+    "aragon": {
+      "label": "Aragón",
+      "channels": "Aragón TV",
+      "source": "https://licitacion.cartv.es/licitacion/documento?idDoc=R0126881&numExpediente=TVAA%2FRAA+2024%2F2#page=5",
+      "areas": [
+        "Teruel",
+        "Zaragoza Sur"
+      ],
+      "provinceCodes": []
+    }
+  }
+}

@@ -65,3 +65,7 @@
  .tv-table th,.tv-table td{padding:.45rem .35rem;font-size:.85rem}
 }
 @media(max-width:360px){.tv-choices,.tv-band-list{grid-template-columns:1fr}}
+
+.tv-auto-name{font-size:1.04rem;line-height:1.24;margin:.15rem 0 .45rem}
+.tv-area-note{padding:.75rem;margin:.75rem 0 0;background:#f4f6fb;border:1px solid #d5dce8;border-radius:10px}
+.tv-area-note p{font-size:.91rem}

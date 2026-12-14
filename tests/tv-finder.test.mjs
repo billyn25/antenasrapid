@@ -30,3 +30,14 @@ test('local allocations are not conflated with broadcaster data',()=>{
  assert.ok(plan.demarcations.TL03SS.municipalities.includes('01003'));
  assert.deepEqual(plan.frequencies.Madrid,[33,41,32,34,25,26,22,38]); // Verified data, not a town-by-province guess.
 });
+
+test('autonomous networks are attached to a technical area rather than guessed from the province',async()=>{
+ const {autonomyFor}=await import('../src/tv-finder.js');
+ const {default: labels}=await import('../content/rapid-tv-autonomous.json',{with:{type:'json'}});
+ const autonomy={regions:labels.regions,byArea:Object.fromEntries(Object.entries(labels.regions).flatMap(([k,r])=>r.areas.map(a=>[a,k]))),byProvince:Object.fromEntries(Object.entries(labels.regions).flatMap(([k,r])=>r.provinceCodes.map(a=>[a,k])))};
+ assert.equal(autonomyFor(['28079','','','','Madrid'],{autonomy}).technical.channels,'Telemadrid y laOtra');
+ assert.match(autonomyFor(['45121','','','','Madrid'],{autonomy}).homeRegion.channels,/^CMM/);
+ assert.equal(autonomyFor(['45168','','','','Toledo'],{autonomy}).homeRegion,null);
+ assert.match(autonomyFor(['48020','','','','Bizkaia Oeste'],{autonomy}).technical.channels,/ETB1 ON/);
+ assert.deepEqual(autonomyFor(['45168','','','','Toledo'],{}),{technical:null,homeRegion:null});
+});

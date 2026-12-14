@@ -12,6 +12,16 @@ export function normalize(value){
  return String(value).normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 }
 export const mhz=uhf=>474+8*(uhf-21);
+export function autonomyFor(town,index){
+ const [id,,,,area]=town;
+ const assignment=index.autonomy??{};
+ const fromArea=assignment.byArea?.[area];
+ const fromProvince=assignment.byProvince?.[id.slice(0,2)];
+ return {
+  technical:assignment.regions?.[fromArea]??null,
+  homeRegion:fromProvince&&fromProvince!==fromArea?assignment.regions?.[fromProvince]??null:null
+ };
+}
 export function matchTowns(towns,input,province=''){
  const query=normalize(input);
  if(!query||query.length<2)return [];
@@ -46,7 +56,7 @@ function init(root){
  const channel=number=>'UHF '+number+' · '+mhz(number)+' MHz';
  function load(){
   if(data)return Promise.resolve(data);
-  if(!pending)pending=fetch('/assets/rapid-tv-index-v1.json',{credentials:'omit'})
+  if(!pending)pending=fetch('/assets/rapid-tv-index-v1.json?v=2',{credentials:'omit'})
    .then(r=>{if(!r.ok)throw Error('Datos no disponibles');return r.json();})
    .then(index=>{if(!Array.isArray(index.towns)||index.towns.length===0)throw Error('Índice no disponible');data=index;return data;})
    .catch(err=>{pending=null;throw err;});
@@ -60,7 +70,20 @@ function init(root){
   header.append(el('span',region,'tv-label'),title,el('p','Área técnica de referencia: '+area+'. No es una medición en tu domicilio.'));
   const grid=el('div','','tv-result-grid');
   const auto=el('article','','tv-result-card');
-  auto.append(el('h3','Televisión autonómica'),el('strong',channel(freq[7]),'tv-channel'),el('p','Frecuencia del múltiple autonómico (MAUT) en esta área técnica.'));
+  const {technical,homeRegion}=autonomyFor(town,data);
+  auto.append(el('h3','Televisión autonómica'));
+  if(technical?.channels)auto.append(el('h4',technical.channels,'tv-auto-name'));
+  auto.append(el('strong',channel(freq[7]),'tv-channel'),
+    el('p','Referencia del grupo autonómico (MAUT) para '+(technical?.label??area)+'.'));
+  if(technical?.source)auto.append(ref('Información de la televisión autonómica',technical.source));
+  if(homeRegion?.channels){
+   const note=el('div','','tv-area-note');
+   note.append(el('strong','En tu comunidad: '+homeRegion.channels),
+    el('p','El área técnica de referencia es distinta de tu comunidad autónoma. No uses la frecuencia de arriba para buscar esta cadena sin confirmar el emisor.'),
+    ref('Información de '+homeRegion.label,homeRegion.source));
+   auto.append(note);
+  }
+
   const loc=el('article','','tv-result-card tv-local');
   loc.append(el('h3','Televisión local'));
   const published=data.stations.byTown[id]??[];
@@ -87,6 +110,17 @@ function init(root){
     const row=el('li');
     const [caption,href]=data.stations.sources[source];
     row.append(el('strong',name+' · '+channel(no),'tv-channel'),el('p',note),ref(caption,href));
+    list.append(row);
+   }
+   loc.append(list);
+  }
+  const other=data.stations.localWithoutChannelByProvince?.[id.slice(0,2)]??[];
+  if(other.length){
+   loc.append(el('h4','Emisoras de la zona sin UHF confirmado'));
+   const list=el('ul','','tv-local-list');
+   for(const [label,key,note] of other){
+    const row=el('li'), [caption,href]=data.stations.sources[key];
+    row.append(el('strong',label),el('p',note),ref(caption,href));
     list.append(row);
    }
    loc.append(list);

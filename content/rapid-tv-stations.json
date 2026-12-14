@@ -16,9 +16,17 @@
       "Gobierno Vasco: listado de adjudicaciones de TDT local",
       "https://www.euskadi.eus/contenidos/informacion/tdt/es_tdt/adjuntos/Adjudicatarios%20TDT%20Local%20-%20actualizado.pdf#page=2"
     ],
-    "navarra": [
-      "Gobierno de Navarra: registro de prestadores de televisión",
-      "https://www.navarra.es/documents/48192/2483161/Registro%2Bemisoras%2BTDT%2BNavarra%2B01_01_2019.pdf/a6796af3-7c74-0a52-ca56-3402696cc0d3?t=1561122405945#page=2"
+    "navarra2026": [
+      "Gobierno de Navarra: licencias locales 2026–2027",
+      "https://www.navarra.es/es/-/nota-prensa/el-gobierno-foral-autoriza-una-nueva-ayuda-directa-de-1-7-millones-para-impulsar-la-programacion-propia-de-navarra-tv-durante-el-curso-2026-2027"
+    ],
+    "bocm2026": [
+      "BOCM: renovación de licencias de TDT local (11/12/2026)",
+      "https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/11/BOCM-20261211-25.PDF#page=5"
+    ],
+    "cantabriatv": [
+      "Cantabria 7 Televisión: información de la emisora",
+      "https://www.cantabriatv.es/television1/cantabria-television-inicia-emisiones-uhd-partir-2-noviembre/20261021105945056393.html"
     ]
   },
   "byTown": {
@@ -98,14 +106,163 @@
       [
         "Telebilbao",
         "euskadi",
-        "Figura entre los titulares de la demarcación. La licencia no confirma que la señal llegue a tu toma."
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
       ]
     ],
     "TL02NA": [
       [
-        "Xaloa Telebista",
-        "navarra",
-        "El registro identifica a la asociación Xaloa en la demarcación de Pamplona/Iruña. Es un dato de licencia, no de recepción."
+        "Xaloa Telebista · Hamaika Telebista · Irundarra Telebista",
+        "navarra2026",
+        "El Gobierno de Navarra los identifica como operadores con licencia local en esta demarcación. No confirma la señal que llega a tu casa."
+      ]
+    ],
+    "TL04NA": [
+      [
+        "Zona Media TV · 30 TV",
+        "navarra2026",
+        "El Gobierno de Navarra los identifica como operadores con licencia local en esta demarcación. No confirma la señal que llega a tu casa."
+      ]
+    ],
+    "TL01BI": [
+      [
+        "Telebilbao",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL02BI": [
+      [
+        "Telebilbao",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL04BI": [
+      [
+        "Telebilbao",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL05BI": [
+      [
+        "Telebilbao",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL06BI": [
+      [
+        "Telebilbao",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL03SS": [
+      [
+        "Goiena Komunikazioa",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL05SS": [
+      [
+        "Tolosako Komunikabideak",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL06SS": [
+      [
+        "Teledonosti",
+        "euskadi",
+        "Adjudicación publicada por el Gobierno Vasco. No confirma la emisión actual ni la recepción."
+      ]
+    ],
+    "TL01M": [
+      [
+        "Televisión Digital Madrid · Valley TV",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL02M": [
+      [
+        "Iniciativas Radiofónicas y de Televisión · Televisión Digital Madrid · Valley TV",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL03M": [
+      [
+        "Kiss TV Digital · Televisión Digital Madrid",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL04M": [
+      [
+        "Iniciativas Radiofónicas y de Televisión · Kiss TV Digital · Televisión Digital Madrid",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL05M": [
+      [
+        "Televisión Digital Madrid · Valley TV",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL06M": [
+      [
+        "Farnesio Ventures · Iniciativas Radiofónicas y de Televisión · Kiss TV Digital · Televisión Digital Madrid",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL07M": [
+      [
+        "Valley TV",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL08M": [
+      [
+        "Iniciativas Radiofónicas y de Televisión · Televisión Digital Madrid · Valley TV",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL09M": [
+      [
+        "Iniciativas Radiofónicas y de Televisión · Kiss TV Digital · Televisión Digital Madrid",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL10M": [
+      [
+        "Televisión Digital Madrid",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ],
+    "TL11M": [
+      [
+        "Televisión Digital Madrid",
+        "bocm2026",
+        "Titulares con renovación publicada. Estos son los nombres de las empresas, no necesariamente los que verás en el televisor."
+      ]
+    ]
+  },
+  "localWithoutChannelByProvince": {
+    "39": [
+      [
+        "Cantabria 7 Televisión",
+        "cantabriatv",
+        "La emisora indica que ofrece TDT, pero no publica en esta referencia un UHF para tu municipio."
       ]
     ]
   }
