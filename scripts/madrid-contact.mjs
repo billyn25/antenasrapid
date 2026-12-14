@@ -117,7 +117,7 @@ export function auditMadridContact(root='dist'){
   if(central)assert.ok(centralRoutes.has(route),`${route}: página central fuera del inventario`);
   // Editorial pages serve the whole footprint: route enquiries through the
   // locality form, and keep both explicit zones in the shared footer.
-  const editorial=/^blog\/(?:[a-z0-9-]+\/)?index\.html$/.test(route);
+  const editorial=/^blog\/(?:[a-z0-9-]+\/)?index\.html$/.test(route)||route==='canales-tdt/index.html';
   if(editorial){
    const body=withoutFooter(html);
    assert.ok(body.includes('href="/#contacto"')&&!/href="(?:tel:|https:\/\/wa\.me\/)/.test(body),`${route}: la consulta editorial debe elegir zona`);

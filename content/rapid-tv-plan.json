@@ -1,0 +1,1369 @@
+{
+  "checkedOn": "2026-12-14",
+  "frequencies": {
+    "Álava": [
+      22,
+      43,
+      36,
+      33,
+      21,
+      27,
+      30,
+      45
+    ],
+    "Asturias": [
+      39,
+      42,
+      35,
+      32,
+      28,
+      27,
+      22,
+      45
+    ],
+    "Ávila": [
+      28,
+      31,
+      47,
+      37,
+      48,
+      30,
+      27,
+      21
+    ],
+    "Bizkaia Este": [
+      22,
+      28,
+      36,
+      38,
+      21,
+      27,
+      26,
+      35
+    ],
+    "Bizkaia Oeste": [
+      22,
+      28,
+      36,
+      38,
+      21,
+      27,
+      26,
+      35
+    ],
+    "Burgos Norte": [
+      41,
+      37,
+      36,
+      48,
+      31,
+      39,
+      30,
+      24
+    ],
+    "Burgos Sur": [
+      45,
+      38,
+      32,
+      48,
+      31,
+      39,
+      30,
+      35
+    ],
+    "Cantabria": [
+      25,
+      40,
+      46,
+      32,
+      29,
+      43,
+      47,
+      44
+    ],
+    "Ciudad Real": [
+      30,
+      21,
+      32,
+      48,
+      25,
+      28,
+      27,
+      43
+    ],
+    "Gipuzkoa": [
+      22,
+      28,
+      32,
+      31,
+      41,
+      40,
+      44,
+      48
+    ],
+    "Guadalajara": [
+      29,
+      43,
+      37,
+      47,
+      31,
+      40,
+      44,
+      28
+    ],
+    "León Este": [
+      21,
+      37,
+      26,
+      34,
+      31,
+      44,
+      30,
+      33
+    ],
+    "León Oeste": [
+      21,
+      24,
+      26,
+      34,
+      43,
+      27,
+      38,
+      40
+    ],
+    "Madrid": [
+      33,
+      41,
+      32,
+      34,
+      25,
+      26,
+      22,
+      38
+    ],
+    "Navarra": [
+      29,
+      34,
+      32,
+      37,
+      21,
+      23,
+      47,
+      26
+    ],
+    "Ourense": [
+      47,
+      42,
+      26,
+      39,
+      43,
+      35,
+      48,
+      25
+    ],
+    "Palencia": [
+      22,
+      37,
+      26,
+      48,
+      31,
+      39,
+      47,
+      23
+    ],
+    "Rioja Este": [
+      36,
+      34,
+      32,
+      43,
+      21,
+      25,
+      47,
+      38
+    ],
+    "Rioja Oeste": [
+      46,
+      34,
+      32,
+      48,
+      40,
+      25,
+      28,
+      44
+    ],
+    "Salamanca": [
+      22,
+      42,
+      47,
+      39,
+      29,
+      35,
+      45,
+      23
+    ],
+    "Segovia": [
+      28,
+      38,
+      47,
+      42,
+      44,
+      40,
+      27,
+      24
+    ],
+    "Soria": [
+      45,
+      33,
+      22,
+      27,
+      21,
+      42,
+      24,
+      41
+    ],
+    "Teruel": [
+      39,
+      41,
+      32,
+      23,
+      30,
+      34,
+      25,
+      26
+    ],
+    "Toledo": [
+      40,
+      31,
+      47,
+      37,
+      25,
+      29,
+      45,
+      23
+    ],
+    "Valladolid": [
+      22,
+      43,
+      26,
+      34,
+      29,
+      40,
+      46,
+      25
+    ],
+    "Zamora": [
+      22,
+      37,
+      26,
+      34,
+      29,
+      35,
+      38,
+      36
+    ],
+    "Zaragoza Sur": [
+      39,
+      33,
+      32,
+      27,
+      30,
+      34,
+      25,
+      38
+    ]
+  },
+  "demarcations": {
+    "TL01AS": {
+      "name": "AVILES",
+      "uhf": 47,
+      "municipalities": [
+        "33004",
+        "33016",
+        "33020",
+        "33021",
+        "33030",
+        "33039",
+        "33051",
+        "33069"
+      ],
+      "source": "asturias"
+    },
+    "TL02AS": {
+      "name": "CANGAS NARCEA",
+      "uhf": 25,
+      "municipalities": [
+        "33001",
+        "33011",
+        "33059",
+        "33073"
+      ],
+      "source": "asturias"
+    },
+    "TL03AS": {
+      "name": "GIJON",
+      "uhf": 38,
+      "municipalities": [
+        "33014",
+        "33019",
+        "33024",
+        "33025",
+        "33076"
+      ],
+      "source": "asturias"
+    },
+    "TL04AS": {
+      "name": "INFIESTO-PILOÑA",
+      "uhf": 44,
+      "municipalities": [
+        "33006",
+        "33009",
+        "33012",
+        "33040",
+        "33043",
+        "33045",
+        "33049",
+        "33065"
+      ],
+      "source": "asturias"
+    },
+    "TL05AS": {
+      "name": "LLANES",
+      "uhf": 37,
+      "municipalities": [
+        "33008",
+        "33013",
+        "33036",
+        "33046",
+        "33047",
+        "33055",
+        "33056"
+      ],
+      "source": "asturias"
+    },
+    "TL06AS": {
+      "name": "LUARCA-VALDES",
+      "uhf": 23,
+      "municipalities": [
+        "33007",
+        "33017",
+        "33018",
+        "33023",
+        "33034",
+        "33041",
+        "33070",
+        "33074",
+        "33077"
+      ],
+      "source": "asturias"
+    },
+    "TL07AS": {
+      "name": "MIERES",
+      "uhf": 46,
+      "municipalities": [
+        "33002",
+        "33031",
+        "33032",
+        "33033",
+        "33037",
+        "33060"
+      ],
+      "source": "asturias"
+    },
+    "TL08AS": {
+      "name": "OVIEDO",
+      "uhf": 43,
+      "municipalities": [
+        "33026",
+        "33035",
+        "33038",
+        "33042",
+        "33044",
+        "33057",
+        "33066"
+      ],
+      "source": "asturias"
+    },
+    "TL01S": {
+      "name": "CASTRO-URDIALES",
+      "uhf": 39,
+      "municipalities": [
+        "39002",
+        "39005",
+        "39006",
+        "39009",
+        "39011",
+        "39020",
+        "39023",
+        "39029",
+        "39030",
+        "39035",
+        "39036",
+        "39038",
+        "39043",
+        "39047",
+        "39079",
+        "39102"
+      ],
+      "source": "cantabria"
+    },
+    "TL02S": {
+      "name": "POTES",
+      "uhf": 33,
+      "municipalities": [
+        "39013",
+        "39015",
+        "39022",
+        "39055",
+        "39096"
+      ],
+      "source": "cantabria"
+    },
+    "TL03S": {
+      "name": "REINOSA",
+      "uhf": 23,
+      "municipalities": [
+        "39003",
+        "39004",
+        "39010",
+        "39017",
+        "39021",
+        "39027",
+        "39032",
+        "39046",
+        "39051",
+        "39059",
+        "39077",
+        "39092"
+      ],
+      "source": "cantabria"
+    },
+    "TL04S": {
+      "name": "SANTANDER",
+      "uhf": 30,
+      "municipalities": [
+        "39008",
+        "39016",
+        "39037",
+        "39040",
+        "39042",
+        "39044",
+        "39048",
+        "39052",
+        "39061",
+        "39073",
+        "39074",
+        "39075",
+        "39085",
+        "39099"
+      ],
+      "source": "cantabria"
+    },
+    "TL05S": {
+      "name": "SELAYA",
+      "uhf": 45,
+      "municipalities": [
+        "39071",
+        "39081",
+        "39082",
+        "39097",
+        "39098",
+        "39100"
+      ],
+      "source": "cantabria"
+    },
+    "TL06S": {
+      "name": "TORRELAVEGA",
+      "uhf": 41,
+      "municipalities": [
+        "39001",
+        "39012",
+        "39018",
+        "39024",
+        "39025",
+        "39041",
+        "39054",
+        "39056",
+        "39060",
+        "39068",
+        "39069",
+        "39076",
+        "39080",
+        "39087",
+        "39090",
+        "39091",
+        "39095"
+      ],
+      "source": "cantabria"
+    },
+    "TL01AV": {
+      "name": "AVILA",
+      "uhf": 32,
+      "municipalities": [
+        "05019",
+        "05238"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01BU": {
+      "name": "ARANDA DUERO",
+      "uhf": 23,
+      "municipalities": [
+        "09018",
+        "09174",
+        "09194",
+        "09321"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02BU": {
+      "name": "BRIVIESCA",
+      "uhf": 23,
+      "municipalities": [
+        "09048",
+        "09056"
+      ],
+      "source": "castillayleon"
+    },
+    "TL03BU": {
+      "name": "BURGOS",
+      "uhf": 33,
+      "municipalities": [
+        "09059",
+        "09177",
+        "09211",
+        "09363",
+        "09427"
+      ],
+      "source": "castillayleon"
+    },
+    "TL04BU": {
+      "name": "MEDINA POMAR",
+      "uhf": 38,
+      "municipalities": [
+        "09209",
+        "09238",
+        "09394",
+        "09412",
+        "09903"
+      ],
+      "source": "castillayleon"
+    },
+    "TL05BU": {
+      "name": "MIRANDA EBRO",
+      "uhf": 38,
+      "municipalities": [
+        "09109",
+        "09219"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01LE": {
+      "name": "ASTORGA",
+      "uhf": 41,
+      "municipalities": [
+        "24008",
+        "24010",
+        "24015",
+        "24026",
+        "24148",
+        "24157",
+        "24166",
+        "24223"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02LE": {
+      "name": "LEON",
+      "uhf": 22,
+      "municipalities": [
+        "24039",
+        "24065",
+        "24089",
+        "24142",
+        "24163",
+        "24189",
+        "24222"
+      ],
+      "source": "castillayleon"
+    },
+    "TL03LE": {
+      "name": "PONFERRADA",
+      "uhf": 33,
+      "municipalities": [
+        "24014",
+        "24030",
+        "24034",
+        "24038",
+        "24059",
+        "24070",
+        "24115",
+        "24169",
+        "24170",
+        "24196",
+        "24206",
+        "24209"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01P": {
+      "name": "AGUILAR CAMPOO",
+      "uhf": 25,
+      "municipalities": [
+        "34004",
+        "34027",
+        "34056"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02P": {
+      "name": "PALENCIA",
+      "uhf": 27,
+      "municipalities": [
+        "34023",
+        "34069",
+        "34120",
+        "34225"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01SA": {
+      "name": "BEJAR",
+      "uhf": 40,
+      "municipalities": [
+        "37046",
+        "37078",
+        "37156"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02SA": {
+      "name": "CIUDAD RODRIGO",
+      "uhf": 40,
+      "municipalities": [
+        "37107",
+        "37279"
+      ],
+      "source": "castillayleon"
+    },
+    "TL03SA": {
+      "name": "SALAMANCA",
+      "uhf": 44,
+      "municipalities": [
+        "37008",
+        "37067",
+        "37085",
+        "37274",
+        "37294",
+        "37322",
+        "37354",
+        "37362"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01SG": {
+      "name": "SEGOVIA",
+      "uhf": 23,
+      "municipalities": [
+        "40112",
+        "40155",
+        "40181",
+        "40194"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01SO": {
+      "name": "BURGO OSMA",
+      "uhf": 43,
+      "municipalities": [
+        "42043",
+        "42162"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02SO": {
+      "name": "SORIA",
+      "uhf": 26,
+      "municipalities": [
+        "42173"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01VA": {
+      "name": "MEDINA CAMPO",
+      "uhf": 23,
+      "municipalities": [
+        "47075",
+        "47085",
+        "47101",
+        "47104",
+        "47112"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02VA": {
+      "name": "VALLADOLID",
+      "uhf": 41,
+      "municipalities": [
+        "47010",
+        "47023",
+        "47027",
+        "47050",
+        "47052",
+        "47076",
+        "47122",
+        "47155",
+        "47161",
+        "47165",
+        "47175",
+        "47186",
+        "47231"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01ZA": {
+      "name": "BENAVENTE",
+      "uhf": 32,
+      "municipalities": [
+        "49021",
+        "49187",
+        "49200",
+        "49250",
+        "49260"
+      ],
+      "source": "castillayleon"
+    },
+    "TL02ZA": {
+      "name": "ZAMORA",
+      "uhf": 41,
+      "municipalities": [
+        "49053",
+        "49127",
+        "49219",
+        "49261",
+        "49275"
+      ],
+      "source": "castillayleon"
+    },
+    "TL01GU": {
+      "name": "AZUQUECA HENARES",
+      "uhf": 30,
+      "municipalities": [
+        "19024",
+        "19046",
+        "19319"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL02GU": {
+      "name": "GUADALAJARA",
+      "uhf": 23,
+      "municipalities": [
+        "19058",
+        "19105",
+        "19130",
+        "19143",
+        "19171"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL01TO": {
+      "name": "ILLESCAS",
+      "uhf": 44,
+      "municipalities": [
+        "45025",
+        "45051",
+        "45064",
+        "45081",
+        "45119",
+        "45128",
+        "45176",
+        "45188",
+        "45201",
+        "45203",
+        "45205"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL02TO": {
+      "name": "MADRIDEJOS",
+      "uhf": 39,
+      "municipalities": [
+        "45034",
+        "45053",
+        "45087",
+        "45177",
+        "45187"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL03TO": {
+      "name": "QUINTANAR ORDEN",
+      "uhf": 23,
+      "municipalities": [
+        "45054",
+        "45101",
+        "45135",
+        "45142",
+        "45167",
+        "45185",
+        "45186",
+        "45192"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL04TO": {
+      "name": "TALAVERA REINA",
+      "uhf": 46,
+      "municipalities": [
+        "45028",
+        "45045",
+        "45082",
+        "45097",
+        "45125",
+        "45132",
+        "45160",
+        "45165",
+        "45181"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL05TO": {
+      "name": "TOLEDO",
+      "uhf": 27,
+      "municipalities": [
+        "45001",
+        "45016",
+        "45019",
+        "45023",
+        "45052",
+        "45070",
+        "45102",
+        "45106",
+        "45107",
+        "45122",
+        "45124",
+        "45133",
+        "45163",
+        "45168"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL06TO": {
+      "name": "TORRIJOS",
+      "uhf": 42,
+      "municipalities": [
+        "45004",
+        "45024",
+        "45036",
+        "45037",
+        "45062",
+        "45066",
+        "45069",
+        "45095",
+        "45118",
+        "45134",
+        "45136",
+        "45158",
+        "45173",
+        "45901"
+      ],
+      "source": "castillalamancha"
+    },
+    "TL01LO": {
+      "name": "CALAHORRA",
+      "uhf": 22,
+      "municipalities": [
+        "26008",
+        "26011",
+        "26018",
+        "26021",
+        "26036",
+        "26117",
+        "26120",
+        "26125"
+      ],
+      "source": "larioja"
+    },
+    "TL02LO": {
+      "name": "HARO",
+      "uhf": 26,
+      "municipalities": [
+        "26061",
+        "26071",
+        "26102",
+        "26129",
+        "26138",
+        "26142"
+      ],
+      "source": "larioja"
+    },
+    "TL03LO": {
+      "name": "LOGROÑO",
+      "uhf": 42,
+      "municipalities": [
+        "26005",
+        "26006",
+        "26084",
+        "26089",
+        "26168"
+      ],
+      "source": "larioja"
+    },
+    "TL01M": {
+      "name": "ALCALA HENARES",
+      "uhf": 46,
+      "municipalities": [
+        "28005",
+        "28033",
+        "28049",
+        "28075",
+        "28083",
+        "28084",
+        "28130",
+        "28148",
+        "28154",
+        "28167",
+        "28172"
+      ],
+      "source": "madrid"
+    },
+    "TL02M": {
+      "name": "ALCOBENDAS",
+      "uhf": 27,
+      "municipalities": [
+        "28002",
+        "28006",
+        "28009",
+        "28041",
+        "28045",
+        "28053",
+        "28059",
+        "28086",
+        "28104",
+        "28129",
+        "28134",
+        "28903"
+      ],
+      "source": "madrid"
+    },
+    "TL03M": {
+      "name": "ARANJUEZ",
+      "uhf": 21,
+      "municipalities": [
+        "28013",
+        "28014",
+        "28043",
+        "28052",
+        "28091",
+        "28110",
+        "28123",
+        "28147",
+        "28170"
+      ],
+      "source": "madrid"
+    },
+    "TL04M": {
+      "name": "COLLADO VILLALBA",
+      "uhf": 29,
+      "municipalities": [
+        "28010",
+        "28018",
+        "28038",
+        "28044",
+        "28046",
+        "28047",
+        "28054",
+        "28061",
+        "28068",
+        "28072",
+        "28087",
+        "28090",
+        "28093",
+        "28131",
+        "28152"
+      ],
+      "source": "madrid"
+    },
+    "TL05M": {
+      "name": "FUENLABRADA",
+      "uhf": 42,
+      "municipalities": [
+        "28040",
+        "28058",
+        "28065",
+        "28106",
+        "28113",
+        "28132",
+        "28161"
+      ],
+      "source": "madrid"
+    },
+    "TL06M": {
+      "name": "MADRID",
+      "uhf": 39,
+      "municipalities": [
+        "28079"
+      ],
+      "source": "madrid"
+    },
+    "TL07M": {
+      "name": "MADRID",
+      "uhf": 48,
+      "municipalities": [
+        "28079"
+      ],
+      "source": "madrid"
+    },
+    "TL08M": {
+      "name": "MOSTOLES",
+      "uhf": 30,
+      "municipalities": [
+        "28007",
+        "28015",
+        "28073",
+        "28074",
+        "28089",
+        "28092",
+        "28096"
+      ],
+      "source": "madrid"
+    },
+    "TL09M": {
+      "name": "POZUELO ALARCON",
+      "uhf": 24,
+      "municipalities": [
+        "28022",
+        "28026",
+        "28080",
+        "28115",
+        "28127",
+        "28141",
+        "28176",
+        "28177",
+        "28181"
+      ],
+      "source": "madrid"
+    },
+    "TL10M": {
+      "name": "S MARTIN VALDEIGLESIAS",
+      "uhf": 43,
+      "municipalities": [
+        "28008",
+        "28031",
+        "28037",
+        "28051",
+        "28099",
+        "28109",
+        "28128",
+        "28133",
+        "28171"
+      ],
+      "source": "madrid"
+    },
+    "TL11M": {
+      "name": "SOTO REAL",
+      "uhf": 35,
+      "municipalities": [
+        "28023",
+        "28028",
+        "28029",
+        "28030",
+        "28067",
+        "28082",
+        "28085",
+        "28094",
+        "28144",
+        "28151",
+        "28158",
+        "28169"
+      ],
+      "source": "madrid"
+    },
+    "TL01NA": {
+      "name": "ESTELLA",
+      "uhf": 24,
+      "municipalities": [
+        "31002",
+        "31011",
+        "31041",
+        "31074",
+        "31097",
+        "31125",
+        "31168",
+        "31257"
+      ],
+      "source": "navarra"
+    },
+    "TL02NA": {
+      "name": "PAMPLONA",
+      "uhf": 39,
+      "municipalities": [
+        "31016",
+        "31023",
+        "31060",
+        "31086",
+        "31088",
+        "31122",
+        "31201",
+        "31258",
+        "31901",
+        "31903",
+        "31905",
+        "31907"
+      ],
+      "source": "navarra"
+    },
+    "TL03NA": {
+      "name": "SANGÜESA",
+      "uhf": 41,
+      "municipalities": [
+        "31009",
+        "31069",
+        "31124",
+        "31155",
+        "31159",
+        "31216",
+        "31261"
+      ],
+      "source": "navarra"
+    },
+    "TL04NA": {
+      "name": "TAFALLA",
+      "uhf": 31,
+      "municipalities": [
+        "31038",
+        "31051",
+        "31053",
+        "31104",
+        "31114",
+        "31142",
+        "31171",
+        "31191",
+        "31192",
+        "31197",
+        "31202",
+        "31205",
+        "31207",
+        "31217",
+        "31227"
+      ],
+      "source": "navarra"
+    },
+    "TL05NA": {
+      "name": "TUDELA",
+      "uhf": 39,
+      "municipalities": [
+        "31068",
+        "31070",
+        "31072",
+        "31077",
+        "31078",
+        "31176",
+        "31208",
+        "31232"
+      ],
+      "source": "navarra"
+    },
+    "TL01VI": {
+      "name": "LLODIO",
+      "uhf": 41,
+      "municipalities": [
+        "01002",
+        "01036"
+      ],
+      "source": "paisvasco"
+    },
+    "TL02VI": {
+      "name": "VITORIA",
+      "uhf": 42,
+      "municipalities": [
+        "01059"
+      ],
+      "source": "paisvasco"
+    },
+    "TL01SS": {
+      "name": "BEASAIN",
+      "uhf": 33,
+      "municipalities": [
+        "20015",
+        "20019",
+        "20035",
+        "20051",
+        "20057",
+        "20062",
+        "20076",
+        "20077",
+        "20080"
+      ],
+      "source": "paisvasco"
+    },
+    "TL02SS": {
+      "name": "EIBAR",
+      "uhf": 34,
+      "municipalities": [
+        "20030",
+        "20032",
+        "20065",
+        "48034"
+      ],
+      "source": "paisvasco"
+    },
+    "TL03SS": {
+      "name": "MONDRAGON",
+      "uhf": 25,
+      "municipalities": [
+        "01003",
+        "20011",
+        "20013",
+        "20033",
+        "20034",
+        "20055",
+        "20059",
+        "20068",
+        "20074"
+      ],
+      "source": "paisvasco"
+    },
+    "TL04SS": {
+      "name": "S SEBASTIAN",
+      "uhf": 23,
+      "municipalities": [
+        "20009",
+        "20040",
+        "20069",
+        "20072",
+        "20073",
+        "20902",
+        "20903"
+      ],
+      "source": "paisvasco"
+    },
+    "TL05SS": {
+      "name": "TOLOSA",
+      "uhf": 24,
+      "municipalities": [
+        "20010",
+        "20047",
+        "20071",
+        "20075"
+      ],
+      "source": "paisvasco"
+    },
+    "TL06SS": {
+      "name": "ZARAUTZ",
+      "uhf": 35,
+      "municipalities": [
+        "20017",
+        "20018",
+        "20061",
+        "20079",
+        "20081"
+      ],
+      "source": "paisvasco"
+    },
+    "TL07SS": {
+      "name": "IRUN",
+      "uhf": 29,
+      "municipalities": [
+        "20036",
+        "20045",
+        "20053",
+        "20063",
+        "20064",
+        "20067"
+      ],
+      "source": "paisvasco"
+    },
+    "TL01BI": {
+      "name": "BARAKALDO",
+      "uhf": 31,
+      "municipalities": [
+        "48002",
+        "48013",
+        "48071",
+        "48078",
+        "48080",
+        "48082",
+        "48083",
+        "48084",
+        "48913"
+      ],
+      "source": "paisvasco"
+    },
+    "TL02BI": {
+      "name": "BERMEO",
+      "uhf": 37,
+      "municipalities": [
+        "48017",
+        "48046",
+        "48057",
+        "48060",
+        "48073",
+        "48915"
+      ],
+      "source": "paisvasco"
+    },
+    "TL03BI": {
+      "name": "BILBAO",
+      "uhf": 23,
+      "municipalities": [
+        "48011",
+        "48015",
+        "48020",
+        "48029",
+        "48036"
+      ],
+      "source": "paisvasco"
+    },
+    "TL04BI": {
+      "name": "DURANGO",
+      "uhf": 46,
+      "municipalities": [
+        "48001",
+        "48003",
+        "48019",
+        "48027",
+        "48032"
+      ],
+      "source": "paisvasco"
+    },
+    "TL05BI": {
+      "name": "MUNGIA",
+      "uhf": 34,
+      "municipalities": [
+        "48010",
+        "48012",
+        "48035",
+        "48038",
+        "48040",
+        "48052",
+        "48053",
+        "48061",
+        "48064",
+        "48069",
+        "48081",
+        "48901",
+        "48903",
+        "48904",
+        "48905"
+      ],
+      "source": "paisvasco"
+    },
+    "TL06BI": {
+      "name": "GETXO",
+      "uhf": 48,
+      "municipalities": [
+        "48014",
+        "48016",
+        "48044",
+        "48054",
+        "48056",
+        "48077",
+        "48085",
+        "48089",
+        "48902"
+      ],
+      "source": "paisvasco"
+    }
+  }
+}

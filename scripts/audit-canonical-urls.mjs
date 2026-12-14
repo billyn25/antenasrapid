@@ -55,7 +55,8 @@ assert.ok(indexed.has(domain+'/trabajos/hendaya-dos-antenas/'), 'Falta la galer�
 assert.ok(indexed.has(domain+'/antenista-hendaya-francia/'), 'Falta la ficha de servicio de Hendaya, Francia');
 assert.ok(indexed.has(domain+'/comunidades-de-vecinos/'), 'Falta la página de servicios para comunidades');
 for(const route of blogRoutes)assert.ok(indexed.has(domain+route),'Guía fuera del conjunto indexable: '+route);
-const coreIndexable=4+blogRoutes.length; // portada, comunidades, dos páginas de Hendaya y el blog
+assert.ok(indexed.has(domain+'/canales-tdt/'), 'Falta el buscador público de frecuencias TDT');
+const coreIndexable=5+blogRoutes.length; // portada, comunidades, dos páginas de Hendaya, buscador y blog
 const expectedIndexable=manifest.length+provinces+madridDistricts.length+coreIndexable;
 assert.equal(provinces,19);
 assert.equal(madridDistricts.length,21);

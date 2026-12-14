@@ -1,0 +1,112 @@
+{
+  "sources": {
+    "guada": [
+      "GuadaTV: datos de sintonización",
+      "https://www.guadatv.tv/"
+    ],
+    "teletoledo": [
+      "TeleToledo: zonas de emisión",
+      "https://www.teletoledo.es/sintonizanos"
+    ],
+    "diocesano": [
+      "Canal Diocesano: frecuencias",
+      "https://rtvd.org/rtvd/nuestra-frecuencia/"
+    ],
+    "euskadi": [
+      "Gobierno Vasco: listado de adjudicaciones de TDT local",
+      "https://www.euskadi.eus/contenidos/informacion/tdt/es_tdt/adjuntos/Adjudicatarios%20TDT%20Local%20-%20actualizado.pdf#page=2"
+    ],
+    "navarra": [
+      "Gobierno de Navarra: registro de prestadores de televisión",
+      "https://www.navarra.es/documents/48192/2483161/Registro%2Bemisoras%2BTDT%2BNavarra%2B01_01_2019.pdf/a6796af3-7c74-0a52-ca56-3402696cc0d3?t=1561122405945#page=2"
+    ]
+  },
+  "byTown": {
+    "19130": [
+      [
+        "GuadaTV",
+        25,
+        "guada",
+        "El canal que anuncia GuadaTV no coincide con el UHF 23 del plan local. Confirma la señal que llega a tu toma antes de buscar manualmente."
+      ]
+    ],
+    "19046": [
+      [
+        "GuadaTV",
+        30,
+        "guada",
+        "Referencia que publica el canal para Azuqueca."
+      ]
+    ],
+    "45168": [
+      [
+        "TeleToledo",
+        27,
+        "teletoledo",
+        "El operador cita, entre otros, Cerro de los Palos y Toledo II."
+      ],
+      [
+        "Canal Diocesano",
+        27,
+        "diocesano",
+        "Coincide con la referencia que publica TeleToledo para Toledo."
+      ]
+    ],
+    "45081": [
+      [
+        "TeleToledo",
+        44,
+        "teletoledo",
+        "Referencia que publica el canal para Illescas."
+      ]
+    ],
+    "45121": [
+      [
+        "Canal Diocesano",
+        44,
+        "diocesano",
+        "Referencia que publica el canal para su emisor de Ocaña."
+      ]
+    ],
+    "45165": [
+      [
+        "Canal Diocesano",
+        48,
+        "diocesano",
+        "Referencia de esta emisora para Talavera. El UHF 46 del plan local es un dato distinto; no lo uses como sustituto."
+      ]
+    ],
+    "45173": [
+      [
+        "TeleToledo",
+        42,
+        "teletoledo",
+        "Referencia que publica el canal para Torrijos."
+      ]
+    ],
+    "45123": [
+      [
+        "TeleToledo",
+        44,
+        "teletoledo",
+        "Referencia que publica el canal para Ontígola."
+      ]
+    ]
+  },
+  "licenseByZone": {
+    "TL03BI": [
+      [
+        "Telebilbao",
+        "euskadi",
+        "Figura entre los titulares de la demarcación. La licencia no confirma que la señal llegue a tu toma."
+      ]
+    ],
+    "TL02NA": [
+      [
+        "Xaloa Telebista",
+        "navarra",
+        "El registro identifica a la asociación Xaloa en la demarcación de Pamplona/Iruña. Es un dato de licencia, no de recepción."
+      ]
+    ]
+  }
+}
