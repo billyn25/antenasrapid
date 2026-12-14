@@ -1,0 +1,28 @@
+.rapid-tdt{padding-block:1.15rem;scroll-margin-top:9rem}
+.rapid-tdt [hidden]{display:none!important}
+.rapid-tdt .tdt-box{background:#fff;border:1px solid #e3dedd;border-left:4px solid #a51733;border-radius:.9rem;box-shadow:0 6px 16px rgba(29,20,20,.05);overflow:hidden}
+.rapid-tdt .tdt-toggle{list-style:none;display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:.8rem;align-items:center;min-height:75px;padding:.9rem 1.15rem;cursor:pointer}
+.rapid-tdt .tdt-toggle::-webkit-details-marker{display:none}
+.rapid-tdt .tdt-icon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:.65rem;background:#f9edf0;color:#a51733}
+.rapid-tdt .tdt-name{display:block;color:#222327;font-weight:800;font-size:clamp(1rem,2.4vw,1.22rem);line-height:1.24}
+.rapid-tdt .tdt-caption{display:block;margin:.2rem 0 0;color:#565862;font-size:.88rem;line-height:1.35}
+.rapid-tdt .tdt-chevron{display:block;width:10px;height:10px;margin-inline:8px 3px;border:solid #a51733;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.rapid-tdt details[open] .tdt-chevron{transform:rotate(225deg)}
+.rapid-tdt .tdt-body{padding:1rem 1.15rem 1.15rem;border-top:1px solid #e8e4e3}
+.rapid-tdt .tdt-progress{margin:0 0 .45rem;font-size:.74rem;line-height:1.4;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:#a51733}
+.rapid-tdt .tdt-prompt,.rapid-tdt .tdt-result h3{margin:0 0 .75rem;font-size:clamp(1.18rem,2.5vw,1.52rem);line-height:1.25;color:#222327}
+.rapid-tdt .tdt-result p,.rapid-tdt .tdt-fallback p{max-width:70ch;margin:0 0 .7rem;line-height:1.57}
+.rapid-tdt .tdt-result .tdt-result-lead{font-weight:600}
+.rapid-tdt .tdt-choices,.rapid-tdt .tdt-controls{display:flex;flex-wrap:wrap;gap:.55rem}
+.rapid-tdt button{font:inherit;font-weight:650;cursor:pointer;min-height:44px}
+.rapid-tdt .tdt-choices button,.rapid-tdt .tdt-controls button,.rapid-tdt .tdt-prepare{border:1px solid #d5cdcf;border-radius:.6rem;padding:.65rem .82rem;background:#fff;color:#2c2429;text-align:start}
+.rapid-tdt .tdt-choices button:hover,.rapid-tdt .tdt-choices button.is-previous{background:#fff2f5;border-color:#a51733}
+.rapid-tdt :is(button,summary,a):focus-visible{outline:2px solid #a51733;outline-offset:3px}
+.rapid-tdt .tdt-controls{margin-top:.95rem}
+.rapid-tdt .tdt-result [data-tdt-summary]{max-width:70ch;padding:.7rem .8rem;margin:.75rem 0;background:#f5f3f4;border-radius:.5rem;color:#3e3740;font-size:.92rem}
+.rapid-tdt .tdt-prepare{color:#fff;background:#a51733;border-color:#a51733}
+.rapid-tdt .tdt-prepare:hover{background:#86152b}
+.rapid-tdt :is(.tdt-links,.tdt-fallback) a{color:#94132c;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+.rapid-tdt .tdt-note{margin-top:.55rem!important;font-size:.86rem;color:#505056}
+.rapid-tdt [data-tdt-info]:empty{display:none}
+@media(max-width:550px){.rapid-tdt .tdt-toggle{grid-template-columns:35px minmax(0,1fr) auto;gap:.55rem;padding:.8rem}.rapid-tdt .tdt-icon{width:35px;height:35px}.rapid-tdt .tdt-body{padding:.9rem}.rapid-tdt .tdt-choices{display:grid;grid-template-columns:minmax(0,1fr)}}
