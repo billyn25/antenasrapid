@@ -70,5 +70,23 @@
       {"title":"Qué pedir que revisen en la visita","paragraphs":["Entrega la lista de canales y tomas afectadas. Si el fallo se reproduce en varias tomas, pide que comprueben el tramo común, los conectores exteriores y, si lo hay, el amplificador de mástil. Conviene comparar la señal en la entrada de la instalación y en una toma afectada antes de decidir qué pieza cambiar.","Si se sustituye un tramo exterior, pide que revisen cómo se protege el conector y cómo evacúa el agua el cable antes de llegar al equipo. La revisión de la cubierta y el mástil corresponde al instalador."]}
     ],
     "sources":[{"name":"Televés: entrada de agua por conexiones exteriores y recorrido del cable","url":"https://www.televes.com/es/faqs?page=5"}]
+  },
+  {
+    "slug":"satelite-pierde-canales-dos-televisores",
+    "category":"Recepción por satélite",
+    "label":"Dos receptores",
+    "title":"Al cambiar de canal por satélite en una habitación, la otra pierde señal",
+    "description":"Prueba dos receptores en la misma parabólica y averigua qué datos necesita el instalador para que cada habitación pueda elegir sus canales.",
+    "intro":"En el salón se ve bien el satélite. Cambias de canal en el dormitorio y la imagen del salón se corta. Si se repite al elegir los mismos canales, apunta esa combinación. Le dice al instalador mucho más sobre el reparto de la parabólica que una búsqueda nueva de canales.",
+    "summary":"Comprueba qué combinación de canales provoca el corte y qué opciones permiten usar dos receptores a la vez.",
+    "town":{"name":"Lekeitio","path":"/antenas-bizkaia/lekeitio","file":"Antenas-Bizkaia/lekeitio.html","lead":"Si quieres aprovechar una parabólica como la de la foto en dos habitaciones, comprueba cómo llega la señal a cada receptor antes de añadir la segunda toma."},
+    "photo":"antenas-tdt-parabolica-astra-lekeitio.webp",
+    "case":"En Lekeitio instalamos dos antenas terrestres y una parabólica orientada a Astra. En la foto se distingue el equipo de satélite. La prueba de las dos habitaciones se puede aplicar a otras instalaciones y depende de cómo se haya repartido la señal en el interior.",
+    "sections":[
+      {"title":"Deja un canal fijo en el salón y cambia solo el del dormitorio","paragraphs":["Elige en el salón un canal de satélite que normalmente se vea. En el dormitorio cambia entre dos canales que ya tengas guardados, manteniendo encendidos ambos receptores. Anota qué canal hace que se corte el del salón y si la imagen vuelve al regresar al anterior. Si es posible, prueba también al revés.","Fíjate en el aviso de pantalla. Un mensaje de falta de señal durante esa combinación orienta la revisión de la instalación. Si aparece «canal codificado» siempre, incluso cuando el segundo receptor está fuera de uso, conviene comprobar antes la suscripción o el equipo con el que se intenta ver el canal."]},
+      {"title":"Qué puede pasar cuando ambos receptores comparten una salida","paragraphs":["En una instalación convencional, el receptor pide a la pieza situada en el brazo de la parabólica, el LNB, una combinación de banda y polarización. Dos receptores conectados mediante un repartidor a la misma salida pueden funcionar mientras pidan la misma combinación. Si uno cambia a un canal que necesita otra, el otro puede quedarse sin señal.","Por eso hay instalaciones en las que las dos habitaciones parecen funcionar bien con una lista de canales concreta y el fallo aparece al cambiar de programa. Anota también si el corte empezó después de añadir una toma, un receptor o un repartidor."]},
+      {"title":"Qué solución pedir para ver canales distintos a la vez","paragraphs":["Si es una parabólica individual y se puede pasar otro coaxial, pide que comprueben si hay una salida independiente para cada receptor, por ejemplo con un LNB de dos salidas. En una instalación comunitaria, el instalador debe identificar primero qué tipo de distribución llega a la vivienda y qué partes puede adaptar.","Si solo se puede aprovechar un coaxial, pregunta si el sistema puede trabajar con SCR o Unicable. Depende de la compatibilidad de la instalación y de los receptores. En ese sistema cada sintonizador debe usar su propia banda de usuario. Para la prueba final, dejad los dos equipos funcionando y repetid la combinación que provocaba el fallo."]}
+    ],
+    "sources":[{"name":"Televés: selección de banda y polarización con varios receptores satélite","url":"https://www.televes.com/es/faqs?url=por-que-no-pueden-coexistir-varios-receptores-satelite-totalmente-funcionales-en-una-instalacion-de-tv"},{"name":"Televés: distribución dCSS y asignación de bandas de usuario","url":"https://www.televes.com/es/servicios/descargas/informa/infoteleves-154-junio-2016"}]
   }
 ]
