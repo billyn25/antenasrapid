@@ -41,7 +41,14 @@ test('Las guías de entrega y llaveros enlazan trabajos existentes sin alterar e
  assert.match(tdt,/central-televes-avant-12-ocana-mini\.webp/);
  assert.match(tdt,/cabecera-tdt-residencia-gazteluondo-rekalde-mini\.webp/);
  const llaveros=html.match(/<article class="community-guide" id="guia-llavero-perdido">[\s\S]*?<\/article>/)?.[0];
- assert.match(llaveros,/En los sistemas que permiten la baja individual/);
+ assert.match(llaveros,/entregar otro no anula el anterior/);
+ assert.match(llaveros,/control-accesos-llaveros-torrejon-de-ardoz-mini\.webp/);
+ assert.doesNotMatch(html,/Qué hacer si se pierde un llavero del portal/);
+ assert(html.indexOf('id="diagnostico-comunidad"') < html.indexOf('id="galeria"'));
+ assert(html.indexOf('id="galeria"') < html.indexOf('id="servicios-comunidades"'));
+ const llodio=html.match(/<article class="community-guide" id="guia-reparar-renovar-portero">[\s\S]*?<\/article>/)?.[0];
+ assert.match(llodio,/cambio-a-videoportero-llodio-antes-mini\.webp/);
+ assert.match(llodio,/cambio-a-videoportero-llodio-despues-mini\.webp/);
  assert.match(llaveros,/\/Antenas-Madrid\/torrejon-de-ardoz\.html#galeria/);
  assert.equal((html.match(/id="contacto"/g)||[]).length,1);
 });

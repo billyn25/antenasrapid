@@ -170,16 +170,36 @@
     },
     {
       "id": "guia-reparar-renovar-portero",
-      "title": "Portero averiado: reparar, ampliar o cambiar a videoportero",
-      "intro": "Conviene separar la función que ha dejado de funcionar de las mejoras que desea la comunidad. Así se puede valorar cada actuación sin dar por hecho que todo el sistema necesita sustituirse.",
+      "title": "De portero a videoportero en Llodio: qué comparar antes de votar",
+      "intro": "En el mismo portal de Llodio, la placa Tegui de solo audio se sustituyó por un videoportero Tegui con cámara. Las dos fotos muestran el cambio en la entrada; qué cableado o terminales se pueden conservar hay que comprobarlo en cada edificio.",
       "steps": [
-        {"title":"Reparar una función concreta","text":"Indica si falla llamada, conversación, imagen o apertura, y en cuántas viviendas. La revisión debe localizar el elemento afectado y comprobar si hay un recambio compatible antes de decidir una renovación."},
-        {"title":"Definir la mejora que necesitáis","text":"Para añadir imagen, llaveros o un acceso adicional, concreta qué debe poder hacer cada vivienda y cada entrada. La elección se estudia con la placa, alimentación y distribución existentes."},
-        {"title":"Precisar qué se conserva","text":"El presupuesto debe distinguir los equipos que permanecen de los que cambian. Poder aprovechar un cable no demuestra que los telefonillos o monitores actuales sean compatibles con el sistema propuesto."}
+        {
+          "title": "Si la placa falla pero el audio basta",
+          "text": "Pedid primero una opción de reparación del portero. Si también queréis ver quién llama, comparadla con una propuesta aparte de renovación a vídeo."
+        },
+        {
+          "title": "Qué incluye el cambio en cada vivienda",
+          "text": "Que el presupuesto distinga el monitor de cada vivienda, la placa exterior, el cableado que se conserva o se cambia y el remate del hueco de la placa."
+        },
+        {
+          "title": "Qué probar al recibir el trabajo",
+          "text": "Acordad comprobar que la llamada llega a la vivienda correcta, que se ve y se oye desde el monitor y que la puerta abre y vuelve a cerrar."
+        }
       ],
+      "closing": "Una placa nueva es solo la parte visible: la junta debería saber qué recibe cada vivienda y qué queda pendiente antes de aprobar el presupuesto.",
       "references": [
-        {"file":"control-accesos-llaveros-torrejon-de-ardoz.webp","text":"En Torrejón de Ardoz conservamos la placa Fermax e instalamos debajo un lector de proximidad Golmar para abrir con llaveros.","label":"Ver la ampliación con llaveros en Torrejón de Ardoz"},
-        {"file":"cambio-a-videoportero-llodio-despues.webp","text":"En Llodio están documentados el portero Tegui anterior y el nuevo videoportero Tegui con cámara en el mismo portal.","label":"Ver el antes y el después de Llodio"}
+        {
+          "file": "cambio-a-videoportero-llodio-antes.webp",
+          "text": "Antes: placa Tegui de audio con pulsadores.",
+          "label": "Ver el portal de Llodio",
+          "showPhoto": true
+        },
+        {
+          "file": "cambio-a-videoportero-llodio-despues.webp",
+          "text": "Después: placa Tegui con cámara y pulsadores en el mismo portal.",
+          "label": "Ver el trabajo en la ficha de Llodio",
+          "showPhoto": true
+        }
       ]
     },
     {
@@ -209,21 +229,36 @@
     },
     {
       "id": "guia-llavero-perdido",
-      "title": "Qué hacer si se pierde un llavero del portal",
-      "intro": "Pedir otro llavero no anula el que se ha perdido. Avisad al administrador o responsable del acceso para que pueda revisar qué solución admite el lector.",
+      "title": "Torrejón de Ardoz: añadir llaveros sin cambiar la placa del portero",
+      "intro": "En esta comunidad de Torrejón conservamos la placa Fermax e instalamos debajo un lector de proximidad Golmar. La placa sigue llamando a las viviendas y el lector añade otra forma de abrir el portal.",
       "steps": [
-        {"title":"Indicar qué puertas abría","text":"Comunicad por privado si se usaba solo en el portal o también en el garaje u otros accesos. Si el responsable conserva un registro de entrega, puede comprobar qué llavero estaba asignado."},
-        {"title":"Comprobar si se puede dar de baja por separado","text":"En los sistemas que permiten la baja individual, el responsable autorizado puede gestionar la anulación sin cambiar los demás llaveros. Si no puede identificarlo o el lector no admite esa opción, debe valorar otra solución antes de tocar la configuración."},
-        {"title":"Probar el recambio y dejarlo registrado","text":"Al entregar el nuevo llavero, verificad los accesos que realmente debe abrir. Conviene acordar quién anota las altas, bajas y devoluciones para la próxima incidencia."}
+        {
+          "title": "Separad la mejora de una posible avería",
+          "text": "Si llamada, audio y apertura desde casa funcionan, pedid que se valore añadir solo el lector. Si ya hay fallos, anotad cuáles para que el presupuesto no los dé por resueltos con el lector."
+        },
+        {
+          "title": "Pedid un presupuesto que se pueda comprobar",
+          "text": "Que indique qué puertas abre el llavero, cuántos se entregan, dónde se monta el lector y si hay que adaptar el abrepuertas o su alimentación."
+        },
+        {
+          "title": "Acordad quién controla las altas y bajas",
+          "text": "Si se pierde un llavero, entregar otro no anula el anterior. Preguntad si el lector permite darlo de baja individualmente y quién quedará autorizado para hacerlo."
+        }
       ],
+      "closing": "Antes de darlo por terminado, comprobad que se puede seguir llamando desde la placa y abriendo desde un telefonillo, y que un llavero autorizado abre solo los accesos previstos.",
       "references": [
-        {"file":"control-accesos-llaveros-torrejon-de-ardoz.webp","text":"En Torrejón de Ardoz añadimos apertura con llaveros conservando la placa existente. La gestión de bajas depende del lector instalado.","label":"Ver el lector instalado en Torrejón"}
+        {
+          "file": "control-accesos-llaveros-torrejon-de-ardoz.webp",
+          "text": "El lector Golmar queda debajo de la placa Fermax conservada.",
+          "label": "Ver la instalación en Torrejón",
+          "showPhoto": true
+        }
       ]
     }
   ],
   "questions": [
     {"question":"¿Atendéis a administradores de fincas y presidentes de comunidad?","answer":"Sí. Puedes consultar una avería o una renovación indicando la localidad, la dirección del edificio, el número de viviendas y quién facilitará el acceso a las zonas comunes."},
-    {"question":"¿Hay que cambiar toda la antena si varios vecinos no ven la TV?","answer":"Primero se localiza el fallo. Puede estar en la recepción, una fuente, el amplificador o la distribución. Indica qué canales fallan y si afecta a todo el edificio, a una planta o solo a determinadas viviendas."},
+    {"question":"¿Cómo acoto el fallo si desaparece el mismo grupo de canales en varias plantas?","answer":"Anota un canal que falle y otro que siga funcionando. Comprueba esa pareja en dos viviendas de plantas distintas, sin resintonizar primero. La coincidencia orienta dónde empezar a medir, pero no demuestra por sí sola que haya que cambiar la antena o la central."},
     {"question":"¿Se puede reparar el portero y conservar los telefonillos?","answer":"Lo valoramos tras revisar el sistema y la disponibilidad de componentes compatibles. Si el fallo está en un pulsador, el grupo fónico o la alimentación, se estudia su reparación antes de proponer una renovación completa."},
     {"question":"¿Podemos pasar de telefonillo a videoportero aprovechando los cables?","answer":"Depende del sistema existente, el estado del cableado y el equipo elegido. Antes de preparar la sustitución revisamos la compatibilidad de la placa, la fuente y los terminales de las viviendas."},
     {"question":"¿Qué necesitáis para preparar un presupuesto para la comunidad?","answer":"Localidad y dirección, número de viviendas y portales, avería o mejora solicitada y fotos de la placa o los equipos accesibles. Con esa información concretamos la revisión y el alcance del presupuesto."},
