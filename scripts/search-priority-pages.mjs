@@ -14,10 +14,75 @@ export const searchPriorityPages = [
   },
   {
     "path": "Antenas-Bizkaia/bilbao.html",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Cabeceras de televisión y porteros revisados en Bilbao",
     "title": "Antenista en Bilbao | Reparación de TDT y antenas colectivas",
     "description": "Antenista en Bilbao para averías de TDT, parabólicas y antenas colectivas. Revisamos cabeceras y amplificadores. Llama al 641 589 394.",
     "section": "servicios",
-    "lead": "Atendemos averías de antena en viviendas y comunidades de Bilbao. Si el corte de TDT afecta a varios vecinos, revisamos la alimentación, la central y la distribución común. En <a href=\"/Antenas-Bizkaia/barakaldo.html#galeria\">una comunidad de Barakaldo sustituimos una central Triax por una Rover Digineo</a> tras perder la señal."
+    "lead": "En la residencia Gazteluondo de Rekalde sustituimos la cabecera que distribuía televisión a unas 100 habitaciones. Si el mismo grupo de canales falla en varias plantas, anota una toma donde todavía funcione. Ese contraste ayuda a localizar si el fallo está en la cabecera o en un ramal. <a href=\"#galeria\">Ver la cabecera anterior en Bilbao</a>."
+  },
+  {
+    "path": "Antenas-Bizkaia/getxo.html",
+    "section": "porteros-videoporteros",
+    "galleryAfter": "porteros-videoporteros",
+    "galleryHeading": "Placa Tegui valorada en una comunidad de Getxo",
+    "leadAddition": "En Getxo valoramos el paso de portero de audio a videoportero en un portal con placa Tegui. Para preparar una valoración similar, apunta cuántos accesos y viviendas hay y si queréis conservar terminales interiores. <a href=\"#galeria\">Ver la placa que había en el portal</a>."
+  },
+  {
+    "path": "Antenas-Bizkaia/lekeitio.html",
+    "section": "servicios",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Dos antenas TDT y una parabólica Astra en Lekeitio",
+    "leadAddition": "En una instalación de Lekeitio montamos dos antenas terrestres y una parabólica orientada a Astra. Si te interesa recibir ambas señales, anota en qué habitaciones quieres usar cada una. Esa decisión permite valorar el recorrido del cable y el tipo de toma. <a href=\"#galeria\">Ver el montaje de Lekeitio</a>."
+  },
+  {
+    "path": "Antenas-Bizkaia/mungia.html",
+    "section": "servicios",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Cambio de antena por pixelación en Mungia",
+    "leadAddition": "En el trabajo de Mungia la imagen se pixelaba con la antena antigua y los cortes cesaron al sustituirla. Si te pasa, apunta dos canales que se cortan y uno que siga viéndose. Así podemos comprobar si el fallo afecta a un grupo concreto y medirlo antes de presupuestar un cambio. <a href=\"#galeria\">Ver la antena instalada</a>."
+  },
+  {
+    "path": "Antenas-Guipuzcoa/eibar.html",
+    "section": "servicios",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Instalación de dos antenas para captar la TDT en Eibar",
+    "leadAddition": "En un montaje de Eibar hicieron falta dos antenas terrestres para captar todos los canales. Si en tu vivienda faltan unos grupos y otros se ven bien, prepara la lista de los que fallan para comprobar qué señales llegan y cómo combinarlas. <a href=\"#galeria\">Ver las dos antenas del trabajo de Eibar</a>."
+  },
+  {
+    "path": "Antenas-Cantabria/santona.html",
+    "section": "servicios",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Instalación de antena TDT con dipolo activo en Santoña",
+    "leadAddition": "En Santoña instalamos una antena TDT con dipolo activo. Al valorar una instalación de este tipo, conviene identificar dónde se alimenta el equipo exterior y comprobar qué señal llega a la toma más alejada. <a href=\"#galeria\">Ver el trabajo de antena en Santoña</a>."
+  },
+  {
+    "path": "Antenas-Asturias/cangas-de-onis.html",
+    "section": "servicios",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Adaptación de TDT y cobertura móvil en Cangas de Onís",
+    "leadAddition": "En Cangas de Onís adaptamos una antena terrestre y montamos antenas para señal móvil en la misma torreta. Si fallan la televisión y el móvil, indica cuál falla, dónde y desde cuándo. Compartir el mástil permite aprovechar el soporte y cada servicio requiere su propia comprobación. <a href=\"#galeria\">Ver la intervención en la torreta</a>."
+  },
+  {
+    "path": "Antenas-Toledo/ocana.html",
+    "section": "servicios",
+    "galleryAfter": "servicios",
+    "galleryHeading": "Central programable de televisión en Ocaña",
+    "leadAddition": "En Ocaña fotografiamos la central programable del armario de televisión. Si varios vecinos pierden los mismos canales, apunta una vivienda afectada y otra que siga recibiendo bien. Esos dos puntos permiten comparar la distribución después de medir en la central. <a href=\"#galeria\">Ver el equipo de Ocaña</a>."
+  },
+  {
+    "path": "Antenas-Toledo/toledo.html",
+    "section": "porteros-videoporteros",
+    "galleryAfter": "porteros-videoporteros",
+    "galleryHeading": "Reparación de monitor de videoportero en Toledo",
+    "leadAddition": "En Toledo reparamos un videoportero Tegui con monitor y auricular. Si el tuyo llama pero deja la pantalla en negro, comprueba si puedes hablar y abrir. Una foto del modelo interior y el síntoma exacto ayudan a decidir qué comprobar durante la visita. <a href=\"#galeria\">Ver el monitor del trabajo de Toledo</a>."
+  },
+  {
+    "path": "Antenas-Guadalajara/guadalajara.html",
+    "section": "porteros-videoporteros",
+    "galleryAfter": "porteros-videoporteros",
+    "galleryHeading": "Reparación de una placa de portero comunitario en Guadalajara",
+    "leadAddition": "En Guadalajara reparamos un portero Tegui con pulsadores por vivienda. Si unas llamadas funcionan y otras no, anota qué botones dan fallo y si en esos mismos pisos todavía se puede hablar o abrir. Esa información permite comprobar la placa y las conexiones que afectan a esas viviendas. <a href=\"#galeria\">Ver la placa del trabajo de Guadalajara</a>."
   },
   {
     "path": "Antenas-Salamanca/index.html",
