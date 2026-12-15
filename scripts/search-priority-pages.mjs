@@ -26,7 +26,7 @@ export const searchPriorityPages = [
     "title": "Antenistas en Salamanca | Antenas TDT y videoporteros",
     "description": "Instalación y reparación de antenas TDT y videoporteros en Salamanca. Revisamos pérdidas de señal, centrales programables y porteros de comunidades.",
     "section": "servicios",
-    "lead": "Si se corta la TDT en varias viviendas a la vez, conviene revisar primero la cabecera comunitaria. En Salamanca sustituimos una central programable que había dejado de dar señal. <a href=\"#galeria\">Ver el trabajo con la central Rover Digineo</a>."
+    "lead": "Si se corta la TDT en varias viviendas a la vez, conviene revisar primero la cabecera comunitaria. En Salamanca sustituimos una central programable que había dejado de dar señal. <a href=\"#galeria\">Ver el trabajo con la central Rover Digineo</a>. Si vais a renovar una central, consultad <a href=\"/blog/cambio-central-antena-guardar-configuracion/\">qué datos conviene guardar antes y después del cambio</a>."
   },
   {
     "path": "Antenas-Asturias/oviedo.html",
@@ -42,7 +42,9 @@ export const searchPriorityPages = [
     "title": "Antenista en Oviedo | Reparación TDT y videoporteros",
     "description": "Antenista en Oviedo para averías de TDT, antenas colectivas y parabólicas. Instalación y reparación de porteros y videoporteros. Llama al 641 589 394.",
     "section": "porteros-videoporteros",
-    "lead": "Si el videoportero llama pero no da imagen, dinos si también les ocurre a otros vecinos. Una avería en un solo piso puede requerir revisar su monitor o derivación. Si afecta a varios pisos, conviene comprobar la placa y la instalación común antes de valorar un recambio. <a href=\"#galeria\">Ver una instalación en la calle Francisco Grande Covián</a>."
+    "lead": "Si el videoportero llama pero no da imagen, dinos si también les ocurre a otros vecinos. Una avería en un solo piso puede requerir revisar su monitor o derivación. Si afecta a varios pisos, conviene comprobar la placa y la instalación común antes de valorar un recambio. <a href=\"#galeria\">Ver una instalación en la calle Francisco Grande Covián</a>.",
+    "leadAdditionSection": "servicios",
+    "leadAddition": "Si la imagen se corta cada vez que llueve, anota si el fallo aparece a la vez en varias tomas. En la <a href=\"/blog/tdt-se-corta-cuando-llueve/\">guía sobre cortes de TDT con lluvia</a> explicamos cómo comparar los televisores y qué datos ayudan a revisar el cable exterior."
   },
   {
     "path": "Antenas-Madrid/galapagar.html",
@@ -217,7 +219,7 @@ export function applySearchPriorityPage(html, page) {
     html = html.replace(original, () => updated);
   }
   if (page.leadAddition) {
-    const original = existingSection(html, page.section, page.path);
+    const original = existingSection(html, page.leadAdditionSection ?? page.section, page.path);
     const introduction = /<p class="section-lead">[\s\S]*?<\/p>/;
     assert.match(original, introduction, page.path + ': falta introducción para ampliar');
     if (!original.includes('data-search-priority-detail="1"')) {
