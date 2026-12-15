@@ -12,6 +12,10 @@ function trustAndBrands(page, esc) {
 }
 
 function mobileCoverage(page, phone, tel, esc) {
+  // Keep the local service anchor and contact; the full explanation lives on the home page.
+  if (page.type === 'town') {
+    return `<section class="mobile-coverage section" id="cobertura-movil"><div class="wrap"><h2>Cobertura móvil 4G/5G en ${esc(page.name)}</h2><p><a href="/#cobertura-movil">Ver opciones de cobertura en vivienda</a> · <a class="contact-service-link" href="#contacto" data-contact-service="cobertura-movil-servicio">Consultar por mi instalación</a></p></div></section>`;
+  }
   const local = page.type === 'home' ? '' : ` en ${esc(page.name)}`;
   return `<section class="mobile-coverage section" id="cobertura-movil"><div class="wrap two-col"><div><span class="eyebrow">Vivienda individual</span><h2>Cobertura móvil 4G/5G${local}</h2><p class="section-lead">Estudio y mejora de cobertura para casas y viviendas individuales con mala recepción móvil o conexión de datos. Podemos valorar antenas exteriores para router 4G/5G y la distribución interior adecuada según la señal disponible.</p><p class="town-intro">Los repetidores de señal móvil para llamadas no se instalan de forma indiscriminada: su uso debe ajustarse a la normativa y a las condiciones del operador. Primero comprobamos qué solución encaja en la vivienda.</p></div><aside class="help-box"><h3>Consulta la cobertura de tu vivienda</h3><p>Indica localidad, operador, si el problema es de llamadas, datos o ambos y en qué zonas de la casa ocurre.</p>${['home','province','town'].includes(page.type)?'<a class="contact-service-link" href="#contacto" data-contact-service="cobertura-movil-servicio">Consultar cobertura <span aria-hidden="true">→</span></a>':`<a class="text-call" href="${esc(tel)}">${esc(phone)}<span>Consultar cobertura móvil</span></a>`}</aside></div></section>`;
 }
