@@ -42,6 +42,7 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
   assert.ok(!town.includes(g.intro));
   assert.ok(article.includes('href="'+g.town.path+'#galeria"'));
   assert.ok(article.includes('href="https://www.antenasrapid.com'+route+'"'));
+  for(const reference of g.sources)assert.ok(!article.includes(reference.url));
   assert.equal((article.match(/<h1>/g)||[]).length,1);
  }
  applyRapidBlog(root);

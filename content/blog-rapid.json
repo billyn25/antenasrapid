@@ -52,5 +52,23 @@
       {"title":"Qué guardar junto al parte de la nueva central","paragraphs":["Dejad una ficha corta que pueda conservar el administrador: fecha, equipo retirado y equipo instalado, servicios mantenidos, dónde se midió y qué quedó pendiente. Si el mismo archivo describe la configuración nueva, marcad cuál es el anterior y cuál se dejó en servicio.","Si la antigua central no era legible, anotadlo en vez de dar por hecha la copia. La puesta en marcha se puede documentar con el inventario actual y con las comprobaciones que permita el acceso."]}
     ],
     "sources":[{"name":"Televés: guardado y carga de configuraciones en una AVANT 12","url":"https://www.televes.com/es/532201-central-programable-avant-12-para-terrestre-32-filtros-digitales-y-programacion-mediante-asuite-bluetoothr.html"}]
+  },
+  {
+    "slug":"tdt-se-corta-cuando-llueve",
+    "category":"Averías de televisión",
+    "label":"Cortes con lluvia",
+    "title":"La TDT se corta cuando llueve: qué comprobar desde casa",
+    "description":"Si la TDT se pixela con la lluvia, compara tomas, canales y horarios para orientar la revisión del cable y la antena.",
+    "intro":"Si la TDT se pixela al llover y vuelve cuando escampa, apunta qué ocurre antes de tocar nada. Saber cuándo empieza el corte y a qué tomas afecta ayuda a decidir si conviene revisar primero el cable de una habitación o la instalación que comparten varios televisores.",
+    "summary":"Compara la misma emisión en dos tomas y anota si el corte coincide con lluvia, viento o las horas posteriores.",
+    "town":{"name":"Mieres","path":"/antenas-asturias/mieres","file":"Antenas-Asturias/mieres.html","lead":"Si los cortes de TDT coinciden con la lluvia, anota cuánto tarda en volver la imagen y comprueba si fallan varias tomas. Esos datos ayudan a orientar la revisión del cable exterior."},
+    "photo":"cambio-cable-exterior-tdt-mieres.webp",
+    "case":"En un trabajo de Antenas Rapid en Mieres sustituimos el cable por coaxial de exterior y revisamos la instalación de TDT. La foto muestra el mástil y el recorrido del cableado en la cubierta.",
+    "sections":[
+      {"title":"Comprueba qué televisores fallan a la vez","paragraphs":["Durante el corte, pon el mismo canal de TDT en dos televisores conectados a tomas distintas, si tienes esa posibilidad. Anota si ambas imágenes se congelan a la vez. Si falla solo una toma, puedes probar otro cable corto entre el televisor y la pared. En un edificio con antena colectiva, pregunta también a un vecino si le falla el mismo canal.","Guarda el canal en la lista y compara su imagen cuando vuelva el buen tiempo. Borrar la lista durante el corte puede dejar fuera servicios que el televisor no consigue detectar en ese momento."]},
+      {"title":"Anota cuándo empieza y cuándo se recupera la señal","paragraphs":["Indica si el corte empieza al caer las primeras gotas, tras un rato de lluvia o con las rachas de viento. Anota cuánto tarda en volver la imagen y qué canales fallan. Si puedes, guarda una foto del aviso del televisor y apunta la hora.","Ese patrón orienta la visita. El agua puede entrar por un conector expuesto o seguir el recorrido del cable hasta un equipo exterior. Una instalación con poca señal también puede fallar de forma intermitente. Para localizar el origen hace falta comprobar el estado de los elementos y medir la recepción."]},
+      {"title":"Qué pedir que revisen en la visita","paragraphs":["Entrega la lista de canales y tomas afectadas. Si el fallo se reproduce en varias tomas, pide que comprueben el tramo común, los conectores exteriores y, si lo hay, el amplificador de mástil. Conviene comparar la señal en la entrada de la instalación y en una toma afectada antes de decidir qué pieza cambiar.","Si se sustituye un tramo exterior, pide que revisen cómo se protege el conector y cómo evacúa el agua el cable antes de llegar al equipo. La revisión de la cubierta y el mástil corresponde al instalador."]}
+    ],
+    "sources":[{"name":"Televés: entrada de agua por conexiones exteriores y recorrido del cable","url":"https://www.televes.com/es/faqs?page=5"}]
   }
 ]
