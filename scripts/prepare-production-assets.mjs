@@ -13,6 +13,7 @@ import {applyHendayaService} from './hendaya-service.mjs';
 import {applyRapidBlog} from './blog-rapid.mjs';
 import {applyTdtAssistant} from './tdt-assistant.mjs';
 import {applyTvFinder} from './tv-finder.mjs';
+import {applyRapidHomeCoverage} from './rapid-home-coverage.mjs';
 
 if (process.env.CONFIRM_PRODUCTION_PREP !== '1') {
   throw new Error('Preparación de producción bloqueada. Usa CONFIRM_PRODUCTION_PREP=1 solo en el cambio final o en la auditoría aislada.');
@@ -55,6 +56,7 @@ applyImportantSeoFixes(root);
 applyRapidBlog(root);
 applyTdtAssistant(root);
 applyTvFinder(root);
+applyRapidHomeCoverage(root);
 normalizeCanonicalHtml(root);
 const urls = [];
 for (const file of walk(root).filter(f => f.endsWith('.html'))) {
