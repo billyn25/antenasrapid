@@ -1,5 +1,65 @@
 [
   {
+    "slug": "ver-castilla-la-mancha-tv-alcala-de-henares",
+    "category": "Sintonización de televisión",
+    "label": "Castilla-La Mancha TV",
+    "title": "Cómo ver Castilla-La Mancha TV en Alcalá de Henares",
+    "description": "Ve CMM en directo, comprueba el UHF 28 sin borrar tus canales y descubre por qué Astra o Hispasat no garantizan la autonómica en Madrid.",
+    "intro": "Si solo quieres ver Castilla-La Mancha TV hoy desde Alcalá de Henares, empieza por el directo oficial de CMMPlay. En el navegador es gratis y no pide registro. Puedes conectar un portátil a la tele por HDMI. Si quieres recibir la cadena con el mando de la tele y sin internet, sigue las comprobaciones de abajo antes de comprar una antena.",
+    "summary": "El directo oficial para verla hoy y una prueba de TDT que no obliga a borrar tu lista de canales.",
+    "watch": {
+      "label": "Ver CMM en directo en CMMPlay",
+      "url": "https://www.cmmplay.es/live/469/Television"
+    },
+    "town": {
+      "name": "Alcalá de Henares",
+      "path": "/antenas-madrid/alcala-de-henares",
+      "file": "Antenas-Madrid/alcala-de-henares.html",
+      "lead": "¿Buscas Castilla-La Mancha TV? Prueba el directo oficial o comprueba si a tu toma llega el canal de referencia de Guadalajara."
+    },
+    "sections": [
+      {
+        "title": "Qué canal comprobar por TDT si estás en Alcalá",
+        "paragraphs": [
+          "El plan de TDT asigna a Alcalá de Henares el área de Madrid. Su múltiple autonómico es el UHF 38 (610 MHz), con Telemadrid y laOtra. El UHF 28 (530 MHz) es la referencia del múltiple autonómico del área de Guadalajara, no una frecuencia de CMM asignada a Alcalá ni garantía de que llegue a tu vivienda.",
+          "En el menú de tu tele elige Antena o TDT, no Satélite. Si permite consultar la señal sin guardar ni borrar la lista, entra en Sintonización manual y selecciona UHF 28. No es el botón 28 del mando. Si detecta señal, comprueba que la cadena encontrada sea CMM y que se vea sin cortes. Una barra de potencia por sí sola no confirma que estés recibiendo el canal correcto."
+        ]
+      },
+      {
+        "title": "Si antes se veía: prueba en otra toma o pregunta en el portal",
+        "paragraphs": [
+          "Antes de resintonizar, busca si CMM sigue guardada. Comprueba en otra tele conectada a la misma antena y anota si falta solo CMM o también otros canales que veías normalmente.",
+          "Si tienes antena comunitaria, pregunta si algún vecino del mismo portal recibe CMM por la toma de TDT, no por una app ni un descodificador. Si falla solo tu vivienda, empieza por comparar sus tomas. Si varios vecinos la han perdido, díselo al administrador. Una sola toma sin señal no permite distinguir si no llega señal desde Guadalajara o si no se reparte bien dentro del edificio. Para eso hay que medir en la antena y en la cabecera; no subas a cubierta ni compres un amplificador por esa lectura."
+        ]
+      },
+      {
+        "title": "¿Se puede ver CMM por Astra o por Hispasat?",
+        "paragraphs": [
+          "CMM figura en el catálogo del servicio comercial ASTRA TV, pero el operador limita las autonómicas a la comunidad del cliente. Que aparezca en la lista no significa que se abra con una parabólica normal ni al activar el servicio en Madrid.",
+          "El servicio SAT-TDT por Hispasat sirve para viviendas elegibles con cobertura terrestre insuficiente. Los canales autonómicos disponibles dependen de la comunidad donde se activa el receptor. No es un atajo para ver CMM en Madrid. Si solo buscas esa cadena y no llega una señal terrestre aprovechable, empieza por el directo oficial."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "CMM: directos en navegador y aplicación",
+        "url": "https://www.cmmedia.es/noticias/castilla-la-mancha/como-actualizar-cmmplay-y-acceder-a-los-directos-desde-tu-mo.html"
+      },
+      {
+        "name": "BOE: plan nacional de TDT, áreas Madrid y Guadalajara",
+        "url": "https://boe.es/buscar/act.php?id=BOE-A-2025-6004"
+      },
+      {
+        "name": "ASTRA TV: catálogo y límite territorial de los canales autonómicos",
+        "url": "https://www.astratv.es/channel-list"
+      },
+      {
+        "name": "Ministerio: cobertura por satélite SAT-TDT",
+        "url": "https://television.digital.gob.es/television-digital/tdt/sattdt"
+      }
+    ]
+  },
+  {
     "slug": "tdt-regleta-amplificador-mastil",
     "category": "Averías de televisión",
     "label": "Señal y alimentación",

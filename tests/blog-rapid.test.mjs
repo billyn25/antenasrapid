@@ -10,7 +10,10 @@ test('catálogo original: rutas únicas y fotos atribuidas al trabajo correcto',
  assert.doesNotThrow(()=>validateBlog());
  assert.deepEqual(blogRoutes,['/blog/',...guides.map(g=>'/blog/'+g.slug+'/')]);
  assert.throws(()=>validateBlog([guides[0],guides[0]]),/repetidas/);
- assert.throws(()=>validateBlog([{...guides[0],photo:guides[1].photo}]),/no atribuida/);
+ const work=guides.filter(g=>g.photo);
+ assert.throws(()=>validateBlog([{...work[0],photo:work[1].photo}]),/no atribuida/);
+ const stream=guides.find(g=>g.watch);
+ assert.throws(()=>validateBlog([{...stream,watch:{...stream.watch,url:'https://example.com'}}]),/no autorizado/);
 });
 
 test('publicación: enlaces específicos, misma ficha y mismo formulario, sin distribución automática',t=>{
@@ -40,7 +43,11 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
   assert.ok(catalogue.includes('href="'+route+'"'));
   assert.ok(town.includes('href="'+route+'"')&&town.includes(form));
   assert.ok(!town.includes(g.intro));
-  assert.ok(article.includes('href="'+g.town.path+'#galeria"'));
+  assert.ok(article.includes('href="'+g.town.path+(g.photo?'#galeria':'')+'"'));
+  if(g.watch){
+   assert.ok(article.includes('href="'+g.watch.url+'"'));
+   assert.doesNotMatch(article,/<img[^>]+\/galeria\/|"image":|Trabajo de Antenas Rapid/);
+  }
   assert.ok(article.includes('href="https://www.antenasrapid.com'+route+'"'));
   for(const reference of g.sources)assert.ok(!article.includes(reference.url));
   assert.equal((article.match(/<h1>/g)||[]).length,1);
