@@ -6,9 +6,16 @@ const pages=JSON.parse(fs.readFileSync(root+'/local-pages-manifest.json','utf8')
 assert.equal(pages.length,3797);
 const districts=JSON.parse(fs.readFileSync('content/madrid-districts.json','utf8')).districts;
 assert.equal(districts.length,21);
+const provinceAliases={'Bizkaia':'Vizcaya','Gipuzkoa':'Guipúzcoa','Guipúzcoa':'Gipuzkoa','Álava':'Araba'};
+const localityAliases={
+ '20029':'Itziar Lastur Goia Lastur Behea',
+ '48090':'Pandozales Valmaseda',
+ '48905':'Geldo Sandoni'
+};
+for(const id of Object.keys(localityAliases))assert.equal(pages.filter(p=>p.municipioId===id).length,1,id);
 const municipalities=pages.map(p=>({
  name:p.name,province:p.province,url:canonicalPath(p.path),
- aliases:({'Bizkaia':'Vizcaya','Gipuzkoa':'Guipúzcoa','Guipúzcoa':'Gipuzkoa','Álava':'Araba'})[p.province]||''
+ aliases:[provinceAliases[p.province],localityAliases[p.municipioId]].filter(Boolean).join(' ')
 }));
 const data=[...municipalities,...districts.map(d=>({
  name:d.name,province:'Distrito de Madrid',url:canonicalPath('/Antenas-Madrid/'+d.slug+'.html'),
