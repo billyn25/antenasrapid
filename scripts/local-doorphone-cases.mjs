@@ -16,9 +16,14 @@ const cases=[
 const hash=s=>{let n=2166136261;for(const c of s)n=Math.imul(n^c.charCodeAt(0),16777619);n=Math.imul(n^(n>>>16),0x45d9f3b);return(n^(n>>>16))>>>0;};
 export function localDoorphoneCases(html,code){
  const selected=cases.map((c,i)=>({c,rank:hash(code+':doorphone:'+i)})).sort((a,b)=>a.rank-b.rank).slice(0,3).map(x=>x.c);
+ // Only this municipality has the documented job linked here.
+ const localWork=String(code)==='48090'
+  ? '<article><span class="work-number" aria-hidden="true">01</span><h3>Videoportero de una comunidad en Balmaseda</h3><p>En la foto del trabajo se ve la placa exterior con dos columnas de pulsadores. Si en tu portal falla la llamada, comprueba si pasa con un solo piso o con varios. Si son varios, anota si fallan los botones de un mismo lado. Ese detalle ayuda a orientar la revisión antes de cambiar la placa.</p><p><a href="#galeria">Ver la foto del trabajo en Balmaseda</a></p></article>'
+  : '';
+ const diagnoses=selected.slice(localWork?1:0).map(([title,text],i)=>`<article><span class="work-number" aria-hidden="true">0${i+(localWork?2:1)}</span><h3>${title}</h3><p>${text}</p></article>`).join('');
  return html.replace(/<section class="doorphones section" id="porteros-videoporteros">[\s\S]*?<\/section>/,section=>{
   section=section.replace(/<p class="section-lead">[\s\S]*?<\/p>/,'<p class="section-lead">Consulta el síntoma de tu portero automático o videoportero.</p>');
-  section=section.replace(/<div class="doorphone-work">[\s\S]*?<\/div>/,`<div class="doorphone-work">${selected.map(([title,text],i)=>`<article><span class="work-number" aria-hidden="true">0${i+1}</span><h3>${title}</h3><p>${text}</p></article>`).join('')}</div>`);
+  section=section.replace(/<div class="doorphone-work">[\s\S]*?<\/div>/,`<div class="doorphone-work">${localWork}${diagnoses}</div>`);
   return section.replace(/<p class="doorphone-note">[\s\S]*?<\/p>/,'');
  });
 }
