@@ -1,5 +1,61 @@
 [
   {
+    "slug": "sintonizar-canal-sur-andalucia-astra",
+    "scope": "general",
+    "category": "Televisión por satélite",
+    "label": "Canal Sur Andalucía en Astra",
+    "title": "Cómo sintonizar Canal Sur Andalucía en Astra: frecuencia y búsqueda manual",
+    "description": "Recupera Canal Sur Andalucía y Canal 24 Horas en Astra 19,2° Este: 10847 MHz vertical, tasa 22000 y búsqueda solo de canales libres.",
+    "intro": "Si Canal Sur Andalucía o Canal 24 Horas han desaparecido pero sigues viendo otros canales de Astra, busca primero esta frecuencia en el equipo que recibe la parabólica: Astra 19,2° Este, 10847 MHz, vertical (V), tasa de símbolos 22000 y solo canales libres. Los dos están en abierto y en definición estándar (SD). No hace falta mover la parabólica para hacer la prueba.",
+    "summary": "Comprueba la frecuencia de los dos canales libres y búscalos sin borrar toda la lista.",
+    "watch": {
+      "label": "Si prefieres verlo por internet: directo de Canal Sur",
+      "url": "https://www.canalsur.es/television/directo-television/"
+    },
+    "sections": [
+      {
+        "title": "¿En qué aparato haces la búsqueda?",
+        "paragraphs": [
+          "Si ves la tele desde un descodificador conectado por HDMI, usa el menú de ese descodificador, no la búsqueda de TDT del televisor. Si es un equipo gestionado por el operador y no permite añadir frecuencias, consulta su lista de canales o el menú de actualización.",
+          "Si el cable de la parabólica entra en la toma de satélite de la propia tele, elige Satélite en su menú. El número 22000 es la tasa de símbolos: no cambies el ajuste de tono de 22 kHz ni la configuración de la antena."
+        ]
+      },
+      {
+        "title": "Cómo buscar solo la frecuencia y elegir la copia libre",
+        "paragraphs": [
+          "Abre la búsqueda manual por frecuencia o transpondedor. Introduce 10847 MHz, vertical y 22000. Selecciona solo canales libres y, si el equipo lo permite, añadir en vez de reemplazar. No hagas un restablecimiento. A veces los canales que acabas de encontrar quedan al final de la lista.",
+          "Si aparece dos veces el mismo nombre o ves un candado, abre el resultado en abierto de 10847 V. El listado de Astra también distingue copias codificadas en 10729 V; la de 24 Horas en esa otra frecuencia figura en HD. No necesitas contratar esas copias para ver las emisiones libres en SD."
+        ]
+      },
+      {
+        "title": "Qué comprobar si no aparece ningún canal del grupo",
+        "paragraphs": [
+          "En esa frecuencia también figura Canal Portada. Si ves cualquiera de los canales de ese grupo, revisa los resultados de la búsqueda y los duplicados. Si no ves ninguno, pero otros canales de Astra funcionan, no des por hecho que falla la orientación.",
+          "Si tienes parabólica comunitaria, pregunta si un vecino ve esos mismos canales por la toma de satélite, no por una app. Que llegue otro canal de Astra no garantiza que ese grupo llegue a tu toma. Antes de pedir presupuesto, anota el modelo del receptor y dos canales que sí se vean y dos que falten.",
+          "Si necesitas verlo hoy por internet, prueba el directo oficial de Canal Sur o busca 24 Horas en la sección Directos de RTVE Play. La programación por internet puede no coincidir con la señal de satélite."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "SES Astra: listado de Canal Sur Andalucía, Canal 24 Horas y Canal Portada",
+        "url": "https://astra.de/tv-radio-mehr/senderuebersicht?filter%5Borbital_position%5D=19.20&filter%5Bquality%5D=&filter%5Bservice_type%5D=&layout=list&more_filters=no&page=3&text_search_input="
+      },
+      {
+        "name": "LG: cambiar entre la toma de antena y la de satélite",
+        "url": "https://www.lg.com/es/soporte/guias-y-soluciones/television/cambiar-entre-antena-satelite-cable/"
+      },
+      {
+        "name": "Televés: distribución de satélite en una antena comunitaria",
+        "url": "https://www.televes.com/es/faqs?url=por-que-no-pueden-coexistir-varios-receptores-satelite-totalmente-funcionales-en-una-instalacion-de-tv"
+      },
+      {
+        "name": "Junta de Andalucía: opciones oficiales de directo de Canal Sur",
+        "url": "https://www.juntadeandalucia.es/organismos/cstv/areas/radio-television/sintoniza-canalsur.html"
+      }
+    ]
+  },
+  {
     "slug": "ver-castilla-la-mancha-tv-alcala-de-henares",
     "category": "Sintonización de televisión",
     "label": "Castilla-La Mancha TV",

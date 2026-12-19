@@ -12,8 +12,19 @@ test('catálogo original: rutas únicas y fotos atribuidas al trabajo correcto',
  assert.throws(()=>validateBlog([guides[0],guides[0]]),/repetidas/);
  const work=guides.filter(g=>g.photo);
  assert.throws(()=>validateBlog([{...work[0],photo:work[1].photo}]),/no atribuida/);
- const stream=guides.find(g=>g.watch);
+ const stream=guides.find(g=>g.watch&&g.town);
  assert.throws(()=>validateBlog([{...stream,watch:{...stream.watch,url:'https://example.com'}}]),/no autorizado/);
+});
+
+test('guía general: sin ficha ni foto; los enlaces de directo se autorizan por destino exacto',()=>{
+ const guide=guides.find(g=>g.scope==='general');
+ assert.ok(guide);
+ const {watch,...withoutWatch}=guide;
+ assert.doesNotThrow(()=>validateBlog([withoutWatch]));
+ assert.throws(()=>validateBlog([{...guide,town:guides.find(g=>g.town).town}]),/sin ficha/);
+ assert.throws(()=>validateBlog([{...guide,photo:'inventada.webp'}]),/sin ficha/);
+ assert.throws(()=>validateBlog([{...guide,watch:{...watch,url:'https://www.canalsur.es/otra-pagina/'}}]),/no autorizado/);
+ assert.throws(()=>validateBlog([{...guide,watch:{...watch,url:'https://www.canalsur.es.example.org/television/directo-television/'}}]),/no autorizado/);
 });
 
 test('publicación: enlaces específicos, misma ficha y mismo formulario, sin distribución automática',t=>{
@@ -26,7 +37,7 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
  const fiche='<html><head><title>Ficha existente</title></head><body><main><h1>Antenas</h1><section id="galeria"></section><section id="preguntas"></section>'+form+'</main></body></html>';
  const header='<header><nav id="primary-nav"><a href="#servicios">Antenas</a><a href="#contacto">Contacto</a></nav><div class="contact-top"><a href="tel:+34641589394">Llamar</a></div></header>';
  write('index.html',fiche.replace('<main>',header+'<main>'));
- for(const g of guides)write(g.town.file,fiche);
+ for(const g of guides)if(g.town)write(g.town.file,fiche);
  write('Antenas-Burgos/lerma.html',fiche);
  applyRapidBlog(root);
  const catalogue=read('blog/index.html');
@@ -39,11 +50,20 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
  assert.equal(read('Antenas-Burgos/lerma.html'),fiche);
  for(const g of guides){
   const route='/blog/'+g.slug+'/';
-  const town=read(g.town.file),article=read(route.slice(1)+'index.html');
-  assert.ok(catalogue.includes('href="'+route+'"'));
-  assert.ok(town.includes('href="'+route+'"')&&town.includes(form));
-  assert.ok(!town.includes(g.intro));
-  assert.ok(article.includes('href="'+g.town.path+(g.photo?'#galeria':'')+'"'));
+  const article=read(route.slice(1)+'index.html');
+  assert.equal(catalogue.split('href="'+route+'"').length,2);
+  if(g.town){
+   const town=read(g.town.file);
+   assert.ok(town.includes('href="'+route+'"')&&town.includes(form));
+   assert.ok(!town.includes(g.intro));
+   assert.ok(article.includes('href="'+g.town.path+(g.photo?'#galeria':'')+'"'));
+  }else{
+   const editorial=article.split('<article')[1];
+   assert.doesNotMatch(editorial,/Alcalá|CMM|blog-case|blog-local/);
+   assert.ok(editorial.includes('href="/#contacto"'));
+   assert.ok(!read('index.html').includes('href="'+route+'"'));
+   for(const local of guides.filter(g=>g.town)) assert.ok(!read(local.town.file).includes(route));
+  }
   if(g.watch){
    assert.ok(article.includes('href="'+g.watch.url+'"'));
    assert.doesNotMatch(article,/<img[^>]+\/galeria\/|"image":|Trabajo de Antenas Rapid/);
