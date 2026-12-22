@@ -16,6 +16,9 @@ const faq=/<section\b[^>]*\bid="preguntas"[^>]*>/;
 const mainNav=/(<nav id="primary-nav"[^>]*>[\s\S]*?)(<\/nav>)/;
 const homeLink='<a href="/blog/">Guías</a>';
 const generalWatch='https://www.canalsur.es/television/directo-television/';
+const ownPhotoURL=g=>'/assets/blog-fotos/'+g.casePhoto.file;
+const ownPhotoSource=g=>new URL('../src/blog-fotos/'+g.casePhoto.file,import.meta.url);
+const imageURL=g=>g.casePhoto?ownPhotoURL(g):g.photo?'/assets/galeria/'+g.photo:'';
 
 export function validateBlog(entries=articles){
  assert(entries.length>0&&new Set(entries.map(g=>g.slug)).size===entries.length,'Guías vacías o rutas repetidas');
@@ -26,7 +29,7 @@ export function validateBlog(entries=articles){
   assert(g.sources.length&&g.sources.every(s=>s.name?.trim()&&new URL(s.url).protocol==='https:'),g.slug);
   assert(!Object.hasOwn(g,'scope')||g.scope==='general','Ámbito editorial desconocido: '+g.slug);
   if(g.scope==='general'){
-   assert(['town','photo','case'].every(key=>!Object.hasOwn(g,key)),'Guía general sin ficha ni trabajo atribuido: '+g.slug);
+   assert(['town','photo','case','casePhoto','caseTitle','help'].every(key=>!Object.hasOwn(g,key)),'Guía general sin ficha ni trabajo atribuido: '+g.slug);
    if(Object.hasOwn(g,'watch'))assert(g.watch?.label?.trim()&&g.watch.url===generalWatch,'Enlace al directo no autorizado: '+g.slug);
    continue;
   }
@@ -35,15 +38,23 @@ export function validateBlog(entries=articles){
    const url=new URL(g.watch.url);
    assert(g.watch.label?.trim()&&url.protocol==='https:'&&url.hostname==='www.cmmplay.es','Enlace al directo no autorizado: '+g.slug);
   }
-  if(g.photo||g.case||!g.watch){
+  if(g.help){
+   assert(g.help.label?.trim()&&g.help.url==='https://www.llega700.es/','Enlace de asistencia no autorizado: '+g.slug);
+  }
+  if(g.casePhoto){
+   const p=g.casePhoto;
+   assert(!g.photo&&g.case?.trim()&&g.caseTitle?.trim()&&p.alt?.trim()&&/^[a-z0-9-]+\.webp$/.test(p.file)&&Number.isSafeInteger(p.width)&&p.width>0&&Number.isSafeInteger(p.height)&&p.height>0,'Foto editorial sin atribución: '+g.slug);
+   assert(fs.statSync(ownPhotoSource(g)).size<350000,'Foto editorial demasiado pesada: '+g.slug);
+  } else if(g.photo||g.case||!g.watch){
    const photo=photos.localPhotos.find(p=>p.file===g.photo);
    assert(g.case?.trim()&&photo&&photo.alt&&photo.width&&photo.height&&photo.town===g.town.name&&canonicalPath(photo.townPath)===g.town.path,'Foto no atribuida en Rapid: '+g.slug);
   }
  }
 }
 function picture(g,{small=false}={}){
- const p=photos.localPhotos.find(p=>p.file===g.photo);
- return `<img src="/assets/galeria/${esc(small&&p.thumbnail?p.thumbnail:p.file)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async">`;
+ const p=g.casePhoto??photos.localPhotos.find(p=>p.file===g.photo);
+ const url=g.casePhoto?ownPhotoURL(g):'/assets/galeria/'+(small&&p.thumbnail?p.thumbnail:p.file);
+ return `<img src="${esc(url)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async">`;
 }
 function linkHeader(h,articlePage=false){
  assert(mainNav.test(h),'Menú principal no localizado');
@@ -56,18 +67,20 @@ function sharedHeader(h){
 }
 function layout({title,description,route,header,body,article}){
  const url=site.domain+route;
- const metadata=article?{'@context':'https://schema.org','@type':'Article',headline:article.title,description,url,mainEntityOfPage:url,inLanguage:'es',author:{'@type':'Organization',name:site.brand},...(article.photo?{image:site.domain+'/assets/galeria/'+article.photo}:{})}:{'@context':'https://schema.org','@type':'CollectionPage',url,name:title,description,inLanguage:'es'};
+ const metadata=article?{'@context':'https://schema.org','@type':'Article',headline:article.title,description,url,mainEntityOfPage:url,inLanguage:'es',author:{'@type':'Organization',name:site.brand},...(imageURL(article)?{image:site.domain+imageURL(article)}:{})}:{'@context':'https://schema.org','@type':'CollectionPage',url,name:title,description,inLanguage:'es'};
  const crumb='<a href="/">Inicio</a><span aria-hidden="true">/</span>'+(article?'<a href="/blog/">Blog</a><span aria-hidden="true">/</span><span aria-current="page">'+esc(article.label)+'</span>':'<span aria-current="page">Blog</span>');
  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:site_name" content="Antenas Rapid"><meta name="theme-color" content="#222327"><link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/assets/site.css?v=typography-20261024">${css}<link rel="stylesheet" href="/assets/regional-contact.css?v=20261015"><script src="/assets/site.js?v=consulta-telefono-20261209" defer></script><script type="application/ld+json">${JSON.stringify(metadata).replace(/</g,'\\u003c')}</script></head><body class="rapid-editorial-page"><a class="skip" href="#contenido">Saltar al contenido</a>${header}<main id="contenido"><nav class="wrap blog-breadcrumb" aria-label="Ruta de navegación">${crumb}</nav>${body}</main>${renderFooter()}</body></html>`;
 }
 function indexBody(){
- return `<section class="blog-masthead"><div class="wrap"><p class="blog-kicker">Blog de Antenas Rapid</p><h1>Guías de antenas y televisión</h1><p>Qué probar cuando falla la señal, qué acordar antes de una obra y qué conviene dejar anotado en una instalación comunitaria.</p></div></section><section class="wrap blog-shelf" aria-labelledby="temas"><h2 id="temas">Guías para averías, obras y comunidades</h2><ul class="blog-grid">${articles.map(g=>`<li class="blog-card">${g.photo?picture(g,{small:true}):''}<div class="blog-card-content"><p class="blog-kicker">${esc(g.category)}</p><h3><a href="${blogArticleRoute(g)}">${esc(g.title)}</a></h3><p>${esc(g.summary)}</p>${g.town?`<p class="blog-card-town">${g.photo?'Trabajo ilustrado: ':''}${esc(g.town.name)}</p>`:''}</div></li>`).join('')}</ul></section>`;
+ return `<section class="blog-masthead"><div class="wrap"><p class="blog-kicker">Blog de Antenas Rapid</p><h1>Guías de antenas y televisión</h1><p>Qué probar cuando falla la señal, qué acordar antes de una obra y qué conviene dejar anotado en una instalación comunitaria.</p></div></section><section class="wrap blog-shelf" aria-labelledby="temas"><h2 id="temas">Guías para averías, obras y comunidades</h2><ul class="blog-grid">${articles.map(g=>`<li class="blog-card">${imageURL(g)?picture(g,{small:true}):''}<div class="blog-card-content"><p class="blog-kicker">${esc(g.category)}</p><h3><a href="${blogArticleRoute(g)}">${esc(g.title)}</a></h3><p>${esc(g.summary)}</p>${g.town?`<p class="blog-card-town">${imageURL(g)?'Trabajo ilustrado: ':''}${esc(g.town.name)}</p>`:''}</div></li>`).join('')}</ul></section>`;
 }
 function articleBody(g){
  const watch=g.watch?`<p><a href="${esc(g.watch.url)}">${esc(g.watch.label)} →</a></p>`:'';
- const local=g.scope==='general'?'':g.photo?`<aside class="blog-case" aria-labelledby="blog-caso"><a href="${g.town.path}#galeria">${picture(g)}</a><div><p class="blog-kicker">Trabajo de Antenas Rapid</p><h2 id="blog-caso">${esc(g.town.name)}</h2><p>${esc(g.case)}</p><a href="${g.town.path}#galeria">Ver el trabajo y la ficha de ${esc(g.town.name)} →</a></div></aside>`:
+ const help=g.help?`<p><a href="${esc(g.help.url)}">${esc(g.help.label)} →</a></p>`:'';
+ const local=g.scope==='general'?'':g.casePhoto?`<aside class="blog-case" aria-labelledby="blog-caso">${picture(g)}<div><p class="blog-kicker">Trabajo de Antenas Rapid</p><h2 id="blog-caso">${esc(g.caseTitle)}</h2><p>${esc(g.case)}</p><a href="${g.town.path}#guia-rapid">Servicio de antenas en ${esc(g.town.name)} →</a></div></aside>`:
+  g.photo?`<aside class="blog-case" aria-labelledby="blog-caso"><a href="${g.town.path}#galeria">${picture(g)}</a><div><p class="blog-kicker">Trabajo de Antenas Rapid</p><h2 id="blog-caso">${esc(g.town.name)}</h2><p>${esc(g.case)}</p><a href="${g.town.path}#galeria">Ver el trabajo y la ficha de ${esc(g.town.name)} →</a></div></aside>`:
   `<section class="blog-text" aria-labelledby="blog-local"><h2 id="blog-local">Si necesitas ayuda en ${esc(g.town.name)}</h2><p>Indica si antes veías CMM, si tienes antena propia o comunitaria y si alguien más del portal ha perdido el canal.</p><p><a href="${g.town.path}">Volver a la ficha de ${esc(g.town.name)} →</a></p></section>`;
- return `<article class="wrap blog-story"><p class="blog-kicker">${esc(g.category)} · Antenas Rapid</p><h1>${esc(g.title)}</h1><p class="blog-article-intro">${esc(g.intro)}</p>${watch}<nav class="blog-contents" aria-label="En esta guía"><strong>En esta guía</strong><ol>${g.sections.map((s,i)=>`<li><a href="#paso-${i+1}">${esc(s.title)}</a></li>`).join('')}</ol></nav>${g.sections.map((s,i)=>`<section class="blog-text" id="paso-${i+1}"><h2>${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}${local}<div class="blog-end"><a href="/blog/">← Todas las guías</a><a href="/#contacto">Consultar con Antenas Rapid →</a></div></article>`;
+ return `<article class="wrap blog-story"><p class="blog-kicker">${esc(g.category)} · Antenas Rapid</p><h1>${esc(g.title)}</h1><p class="blog-article-intro">${esc(g.intro)}</p>${watch}${g.casePhoto?local:''}<nav class="blog-contents" aria-label="En esta guía"><strong>En esta guía</strong><ol>${g.sections.map((s,i)=>`<li><a href="#paso-${i+1}">${esc(s.title)}</a></li>`).join('')}</ol></nav>${g.sections.map((s,i)=>`<section class="blog-text" id="paso-${i+1}"><h2>${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}${help}${g.casePhoto?'':local}<div class="blog-end"><a href="/blog/">← Todas las guías</a><a href="/#contacto">Consultar con Antenas Rapid →</a></div></article>`;
 }
 function writePage(root,route,html){
  const file=path.join(root,route.slice(1),'index.html');
@@ -88,6 +101,11 @@ export function applyRapidBlog(root){
  const header=sharedHeader(h);
  writePage(root,BLOG_ROUTE,layout({title:'Blog de guías de antenas y televisión | Antenas Rapid',description:'Guías de Antenas Rapid para averías de TDT, obras de cubierta y televisión comunitaria, con ejemplos de instalaciones propias.',route:BLOG_ROUTE,header,body:indexBody()}));
  for (const g of articles){
+  if(g.casePhoto){
+   const dest=path.join(root,ownPhotoURL(g).slice(1));
+   fs.mkdirSync(path.dirname(dest),{recursive:true});
+   fs.copyFileSync(ownPhotoSource(g),dest);
+  }
   const route=blogArticleRoute(g);
   writePage(root,route,layout({title:g.title+' | Antenas Rapid',description:g.description,route,header,article:g,body:articleBody(g)}));
  }

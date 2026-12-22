@@ -1,0 +1,22 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {applyMieresSignalNote,mieresPage,mieresPhoto} from '../scripts/mieres-tdt-caso.mjs';
+test('Mieres: añade solo el diagnóstico local y una foto, sin repetir la guía anterior', t=>{
+ const root=fs.mkdtempSync(path.join(os.tmpdir(),'rapid-mieres-'));
+ t.after(()=>fs.rmSync(root,{recursive:true,force:true}));
+ const file=path.join(root,mieresPage), old='<aside class="wrap section blog-town-link" id="guia-rapid"><a href="/blog/tdt-se-corta-cuando-llueve/">Guía de lluvia</a></aside>';
+ fs.mkdirSync(path.dirname(file),{recursive:true});
+ fs.writeFileSync(file,old);
+ assert.equal(applyMieresSignalNote(root),true);
+ assert.equal(applyMieresSignalNote(root),false);
+ const html=fs.readFileSync(file,'utf8');
+ assert.equal(html.replace(/<section[\s\S]*?<\/section>\n/,''),old);
+ assert.match(html,/MPE2 \(UHF 32\)/);
+ assert.match(html,/MPE3 \(UHF 28\)/);
+ assert.match(html,/RGE2 \(UHF 42\)/);
+ assert.match(html,/no resintonices mientras falla/);
+ assert.equal(fs.readFileSync(path.join(root,mieresPhoto)).subarray(0,4).toString(),'RIFF');
+});

@@ -1,5 +1,69 @@
 [
   {
+    "slug": "tdt-interferencias-4g-5g-laredo",
+    "category": "Averías de televisión",
+    "label": "TDT e interferencias móviles",
+    "title": "La TDT se pixela o pierde canales en Laredo: ¿puede ser el 5G?",
+    "description": "Una instalación real de antena en el restaurante Ruiloba de Laredo. Cómo distinguir interferencias 4G/5G de fallos de toma, cable o amplificador.",
+    "intro": "Si la TDT se pixela o pierde canales en Laredo, no resintonices mientras falla ni compres un filtro a ciegas. Primero comprueba si el mismo canal falla a la vez en dos tomas. Ese dato ayuda a distinguir una avería de un televisor o su toma de un problema en la instalación que comparten.",
+    "summary": "Compara dos tomas antes de resintonizar y averigua cuándo tiene sentido pedir una revisión de interferencias o probar un filtro.",
+    "town": {
+      "name": "Laredo",
+      "path": "/antenas-cantabria/laredo",
+      "file": "Antenas-Cantabria/laredo.html",
+      "lead": "Un trabajo de antena en el restaurante Ruiloba ilustra qué revisar cuando desaparecen canales de TDT y se sospecha de interferencias móviles."
+    },
+    "caseTitle": "Instalación en el restaurante Ruiloba, Laredo",
+    "casePhoto": {
+      "file": "tdt-televes-ruiloba-laredo.webp",
+      "alt": "Antena terrestre Televés instalada sobre la cubierta del restaurante Ruiloba en Laredo, con la playa al fondo",
+      "width": 864,
+      "height": 1536
+    },
+    "case": "En el restaurante Ruiloba de Laredo instalamos la antena terrestre Televés de la foto tras un fallo de canales de TDT relacionado con interferencias 5G. Que un caso requiera instalar una antena no significa que otro necesite cambiarla: un filtro puede bastar si la instalación está en buen estado y la interferencia se confirma.",
+    "sections": [
+      {
+        "title": "Compara el mismo canal sin borrar la lista",
+        "paragraphs": [
+          "En un bar o restaurante, comprueba que ambas pantallas estén viendo la TDT por antena, no una aplicación ni un receptor por HDMI. Pon la misma cadena en dos tomas y anota si se corta a la vez. Si falla solo una pantalla, empieza por probar otro cable corto en esa toma. Si podéis intercambiar los televisores sin moverlos de forma insegura, comprueba si el fallo sigue al aparato o se queda en la toma.",
+          "Si desaparecen juntos varios canales que antes funcionaban, apunta sus nombres. Pueden compartir una misma frecuencia de emisión: caer a la vez es una pista para medirla, no una prueba de 5G. Si también falla el mismo grupo en otro edificio con antena independiente, conviene comprobar si hay una incidencia de zona antes de cambiar piezas."
+        ]
+      },
+      {
+        "title": "Cuándo ayuda un filtro LTE700 y cuándo no",
+        "paragraphs": [
+          "Una señal móvil intensa puede saturar el amplificador de antena aunque el televisor marque mucha potencia. El técnico puede comparar el nivel y la calidad de la señal en la entrada, a la salida del amplificador y en una toma afectada. Si la calidad cae después de amplificar, medir con y sin filtrado ayuda a distinguir una interferencia de un mal ajuste. Subir la ganancia no arregla un equipo saturado.",
+          "Si la interferencia entra antes de un amplificador separado, el filtro se coloca antes de ese amplificador. Ponerlo junto al televisor no corrige una señal que ya llega degradada. Si la antena integra amplificación, hay que comprobar dónde se puede filtrar y si el equipo está preparado. Si el fallo sigue a una sola toma o hay conexiones exteriores deterioradas, toca revisar esa parte: un filtro no repara un cable."
+        ]
+      },
+      {
+        "title": "A quién llamar en Laredo y qué datos dar",
+        "paragraphs": [
+          "Si sospechas que el fallo empezó tras la activación de un nodo 4G o 5G, consulta primero a Llega700 en el 900 833 999. Pueden comprobar la dirección y confirmar si corresponde una actuación sin coste. Si el local comparte antena con el edificio, avisa al administrador o responsable de la instalación antes de tocar la cabecera.",
+          "Si no hay una afectación cubierta o el fallo se limita a tu instalación, facilita al antenista tres datos: qué canales fallan, en qué tomas y desde cuándo. Por ejemplo: «En la barra y el comedor se corta la misma cadena, pero otras siguen funcionando». Esa comparación ayuda a decidir si empezar por el punto común de la señal o por una toma, sin desmontar nada ni subir al tejado."
+        ]
+      }
+    ],
+    "help": {
+      "label": "Consultar una posible interferencia con Llega700",
+      "url": "https://www.llega700.es/"
+    },
+    "sources": [
+      {
+        "name": "Llega700: interferencias, atención e instalación del filtro",
+        "url": "https://www.llega700.es/faq.php"
+      },
+      {
+        "name": "Televés: filtrado de señales LTE y banda de 700 MHz",
+        "url": "https://www.televes.com/lm/distribucion-tv/filtrado-y-amplificacion/filtros-lte.html"
+      },
+      {
+        "name": "Turismo de Laredo: nombre público del restaurante Ruiloba",
+        "url": "https://www.laredoturismo.es/organiza-tu-viaje/donde-comer/"
+      }
+    ]
+  },
+  {
     "slug": "sintonizar-canal-sur-andalucia-astra",
     "scope": "general",
     "category": "Televisión por satélite",

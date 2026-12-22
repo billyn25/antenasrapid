@@ -56,13 +56,23 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
    const town=read(g.town.file);
    assert.ok(town.includes('href="'+route+'"')&&town.includes(form));
    assert.ok(!town.includes(g.intro));
-   assert.ok(article.includes('href="'+g.town.path+(g.photo?'#galeria':'')+'"'));
+   assert.ok(article.includes('href="'+g.town.path+(g.casePhoto?'#guia-rapid':g.photo?'#galeria':'')+'"'));
   }else{
    const editorial=article.split('<article')[1];
    assert.doesNotMatch(editorial,/Alcalá|CMM|blog-case|blog-local/);
    assert.ok(editorial.includes('href="/#contacto"'));
    assert.ok(!read('index.html').includes('href="'+route+'"'));
    for(const local of guides.filter(g=>g.town)) assert.ok(!read(local.town.file).includes(route));
+  }
+  if(g.casePhoto){
+   assert.ok(article.includes('/assets/blog-fotos/'+g.casePhoto.file));
+   assert.ok(read('assets/blog-fotos/'+g.casePhoto.file).startsWith('RIFF'));
+   assert.ok(catalogue.includes('/assets/blog-fotos/'+g.casePhoto.file));
+   assert.throws(()=>validateBlog([{...g,casePhoto:{...g.casePhoto,file:'../privado.webp'}}]),/sin atribución/);
+  }
+  if(g.help){
+   assert.ok(article.includes('href="'+g.help.url+'"'));
+   assert.throws(()=>validateBlog([{...g,help:{...g.help,url:'https://example.com'}}]),/no autorizado/);
   }
   if(g.watch){
    assert.ok(article.includes('href="'+g.watch.url+'"'));
