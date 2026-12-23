@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import {homeTownLabel} from './home-town-label.mjs';
 
 const root = path.resolve('dist');
 
@@ -125,19 +126,52 @@ const featuredByProvince={
   'Antenas-Asturias':['Langreo','Gijón','Oviedo','Avilés','Siero','Mieres','Llanes','Ribadesella'],
   'Antenas-Avila':['Ávila','Arévalo','Arenas de San Pedro','Las Navas del Marqués','Candeleda','El Tiemblo','Sotillo de la Adrada','Cebreros']
 };
+// Añadir accesos destacados de las fichas ya existentes, conservando el listado anterior.
+// Selección editorial acotada: municipios relevantes y casos locales prioritarios.
+const additionalFeaturedByProvince={
+  'Antenas-Guadalajara':['casar-el','villanueva-de-la-torre','torrejon-del-rey','yebes','pioz'],
+  'Antenas-Toledo':['yuncos','fuensalida','bargas','quintanar-de-la-orden'],
+  'Antenas-Madrid':['san-sebastian-de-los-reyes','fuenlabrada','parla','aranjuez'],
+  'Antenas-Alava':['iruna-oka-iruna-de-oca','oyon-oion','ayala-aiara','valdegovia-gaubea'],
+  'Antenas-Bizkaia':['lekeitio','balmaseda','zamudio','basauri'],
+  'Antenas-Burgos':['valle-de-mena','villarcayo-de-merindad-de-castilla-la-vieja','roa','valle-de-tobalina'],
+  'Antenas-Cantabria':['pielagos','astillero-el','suances','cabezon-de-la-sal'],
+  'Antenas-Guipuzcoa':['deba','arrasate-mondragon','tolosa','mutriku'],
+  'Antenas-La-Rioja':['villamediana-de-iregua','autol','rincon-de-soto','albelda-de-iregua'],
+  'Antenas-Leon':['baneza-la','villaquilambre','valverde-de-la-virgen','sariegos','cacabelos'],
+  'Antenas-Navarra':['olite-erriberri','valle-de-egues-eguesibar','aranguren','berriozar'],
+  'Antenas-Palencia':['saldana','grijota','paredes-de-nava','santibanez-de-la-pena'],
+  'Antenas-Salamanca':['carbajosa-de-la-sagrada','villares-de-la-reina','cabrerizos','terradillos'],
+  'Antenas-Segovia':['espinar-el','real-sitio-de-san-ildefonso','palazuelos-de-eresma','lastrilla-la','san-cristobal-de-segovia','coca'],
+  'Antenas-Soria':['burgo-de-osma-ciudad-de-osma','covaleda','arcos-de-jalon','duruelo-de-la-sierra','berlanga-de-duero'],
+  'Antenas-Valladolid':['cisterniga','zaratan','simancas','medina-de-rioseco'],
+  'Antenas-Zamora':['moraleja-del-vino','villalpando','alcanices','coreses'],
+  'Antenas-Asturias':['castrillon','villaviciosa','cangas-del-narcea','cangas-de-onis'],
+  'Antenas-Avila':['navas-del-marques-las','tiemblo-el','adrada-la','barco-de-avila-el','hoyo-de-pinares-el','navaluenga']
+};
 const normTown=v=>String(v||'').toLocaleLowerCase('es').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 const localByProvince=new Map();
 for(const page of localPages){const seg=String(page.path||'').replace(/^\//,'').split('/')[0];if(!localByProvince.has(seg))localByProvince.set(seg,[]);localByProvince.get(seg).push(page);}
 const featuredCards=[...provinceSegments].sort((a,b)=>a.localeCompare(b,'es')).map(seg=>{
  const pagesFor=localByProvince.get(seg)||[],byName=new Map(pagesFor.map(p=>[normTown(p.name),p]));
  const requested=featuredByProvince[seg]||[];
- const chosen=requested.map(n=>byName.get(normTown(n))).filter(Boolean).slice(0,8);
+ const previousChosen=requested.map(n=>byName.get(normTown(n))).filter(Boolean).slice(0,8);
+ const previousPaths=new Set(previousChosen.map(p=>p.path));
+ const previousExtra=pagesFor.filter(p=>!previousPaths.has(p.path)).sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'})).slice(0,12);
+ const byPath=new Map(pagesFor.map(p=>[p.path,p]));
+ const added=(additionalFeaturedByProvince[seg]||[]).map(slug=>{
+  const page=byPath.get(`/${seg}/${slug}.html`);
+  if(!page) throw new Error(`Portada: municipio destacado inexistente ${seg}/${slug}`);
+  return page;
+ });
+ const chosen=[...new Map([...previousChosen,...added].map(p=>[p.path,p])).values()];
  const chosenPaths=new Set(chosen.map(p=>p.path));
- const extra=pagesFor.filter(p=>!chosenPaths.has(p.path)).sort((a,b)=>a.name.localeCompare(b.name,'es',{sensitivity:'base'})).slice(0,12);
+ const extra=previousExtra.filter(p=>!chosenPaths.has(p.path));
+ const townLink=p=>`<a href="${p.path}">${homeTownLabel(p.name)}</a>`;
  const provinceName=seg.replace(/^Antenas-/,'').replace('Guipuzcoa','Gipuzkoa').replace('Alava','Álava').replaceAll('-',' ');
- if(chosen.length<4) throw new Error(`Portada: faltan pueblos destacados válidos para ${seg} (${chosen.length}/8)`);
- if(extra.length<12) throw new Error(`Portada: faltan pueblos adicionales válidos para ${seg} (${extra.length}/12)`);
- return `<article class="featured-province"><h3><a href="/${seg}/">${provinceName}</a></h3><div class="featured-towns">${chosen.map(p=>`<a href="${p.path}">${seg === 'Antenas-Asturias' && p.name === 'Langreo' ? 'Antenista en Langreo' : p.name}</a>`).join('')}</div><details class="featured-more"><summary>Más pueblos con servicio</summary><div class="featured-more-links">${extra.map(p=>`<a href="${p.path}">${p.name}</a>`).join('')}</div></details><a class="featured-all" href="/${seg}/">Ver todos los pueblos →</a></article>`;
+ if(chosen.length!==12) throw new Error(`Portada: se requieren 12 pueblos destacados válidos para ${seg} (${chosen.length}/12)`);
+ if(previousExtra.length!==12 || extra.length<1) throw new Error(`Portada: faltan pueblos adicionales válidos para ${seg}`);
+ return `<article class="featured-province"><h3><a href="/${seg}/">${provinceName}</a></h3><div class="featured-towns">${chosen.map(townLink).join('')}</div><details class="featured-more"><summary>Más pueblos con servicio</summary><div class="featured-more-links">${extra.map(townLink).join('')}</div></details><a class="featured-all" href="/${seg}/">Ver todos los pueblos →</a></article>`;
 }).join('');
 const featuredHtml=`<section class="featured-localities" id="pueblos-destacados"><div class="wrap"><span class="eyebrow">Localidades principales</span><h2>Pueblos y ciudades con servicio</h2><p class="featured-lead">Accesos directos a algunas de las localidades principales de cada provincia. Consulta la provincia para ver el listado completo.</p><div class="featured-province-grid">${featuredCards}</div></div></section>`;
 

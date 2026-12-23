@@ -1,4 +1,5 @@
 import {madridGeographyContent} from './madrid-geography.mjs';
+import {homeTownLabel} from './home-town-label.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
@@ -52,7 +53,7 @@ export function enrichMadridDirectory(html, locals, lookup, data) {
   return output;
 }
 
-// Un mismo municipio conserva el mismo servicio en portada y directorio.
+// El directorio alterna servicios; la portada usa un rótulo claro de antenista.
 export const MADRID_LINK_SERVICES = Object.freeze([
   'Antenista', 'Reparación de porteros automáticos', 'Instalación de videoporteros'
 ]);
@@ -65,7 +66,7 @@ export function madridServiceIndexes(locals) {
 export function madridServiceLink(page,index,compact=false) {
   assert.ok(Number.isInteger(index) && index >= 0, 'Madrid: falta el índice del servicio');
   const label = MADRID_LINK_SERVICES[index % MADRID_LINK_SERVICES.length];
-  if (compact) return `<a class="madrid-service-link" href="${esc(page.path)}" aria-label="${esc(label+' en '+page.name)}">${esc(page.name)}</a>`;
+  if (compact) return `<a class="madrid-service-link" href="${esc(page.path)}" aria-label="${esc(homeTownLabel(page.name))}">${esc(homeTownLabel(page.name))}</a>`;
   return `<a class="madrid-service-link" href="${esc(page.path)}"><span class="madrid-service-label">${label} en</span> <strong class="madrid-service-town">${esc(page.name)}<span aria-hidden="true"> →</span></strong></a>`;
 }
 export function labelMadridHomeLinks(html,locals) {

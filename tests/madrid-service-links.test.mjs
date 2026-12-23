@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {homeTownLabel} from '../scripts/home-town-label.mjs';
 import {MADRID_LINK_SERVICES,madridServiceIndexes,madridServiceLink,labelMadridHomeLinks,enrichMadridDirectory} from '../scripts/madrid-postal.mjs';
 const locals=[{name:'Madrid',path:'/Antenas-Madrid/madrid.html',municipioId:'28079'},{name:'Alcalá de Henares',path:'/Antenas-Madrid/alcala-de-henares.html',municipioId:'28005'},{name:'Móstoles',path:'/Antenas-Madrid/mostoles.html',municipioId:'28092'}];
 const indexes=madridServiceIndexes(locals);
@@ -18,6 +19,7 @@ test('portada: conserva destinos, pueblos, desplegable y otras provincias',()=>{
   const result=labelMadridHomeLinks(html,locals);
   assert.deepEqual(hrefs(result),hrefs(html));assert.ok(result.includes(other));
   assert.equal((result.match(/class="madrid-service-link"/g)||[]).length,3);
+  for(const town of locals) assert.ok(result.includes(`aria-label="Antenista en ${town.name}">Antenista en ${town.name}</a>`));
   assert.equal((result.match(/href="\/assets\/madrid-postal.css"/g)||[]).length,1);
   assert.ok(result.includes('<title>Original</title>'));assert.ok(result.includes('<details class="featured-more">'));
   assert.equal(labelMadridHomeLinks(result,locals),result);
@@ -38,4 +40,12 @@ test('escapa nombres y rechaza destinos duplicados e índices ausentes',()=>{
   assert.ok(madridServiceLink({name:'"El Álamo" & <valle>',path:'/Antenas-Madrid/el-alamo.html'},0).includes('&quot;El Álamo&quot; &amp; &lt;valle&gt;'));
   assert.throws(()=>madridServiceIndexes([locals[0],locals[0]]),/duplicados/);
   assert.throws(()=>madridServiceLink(locals[0],undefined));
+});
+
+test('la portada muestra artículos naturales sin cambiar el destino ni la etiqueta accesible',()=>{
+  const page={name:'Álamo, El',path:'/Antenas-Madrid/alamo-el.html'};
+  assert.equal(homeTownLabel('Astillero, El'),'Antenista en El Astillero');
+  assert.equal(homeTownLabel('Lekeitio'),'Antenista en Lekeitio');
+  assert.ok(madridServiceLink(page,0,true).includes('aria-label="Antenista en El Álamo">Antenista en El Álamo</a>'));
+  assert.deepEqual(hrefs(madridServiceLink(page,0,true)),[page.path]);
 });
