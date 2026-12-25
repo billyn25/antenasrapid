@@ -1441,6 +1441,84 @@
       "townPath": "/Antenas-Bizkaia/ugao-miraballes.html",
       "provincePath": "/Antenas-Bizkaia/",
       "publishedOn": "2026-11-10"
+    },
+    {
+      "file": "torreta-tdt-satelite-cobertura-movil-nates-voto.webp",
+      "thumbnail": "torreta-tdt-satelite-cobertura-movil-nates-voto-mini.webp",
+      "title": "Torreta con antena TDT, parabólica Televés y cobertura móvil 5G en Nates (Voto)",
+      "alt": "Torreta de antenas en Nates, Cantabria, sobre una base de hormigón, con parabólica amarilla Televés, antena UHF y equipos de señal móvil",
+      "caption": "Instalación realizada en Nates, localidad del municipio de Voto (Cantabria): torreta para televisión terrestre, parabólica de satélite y solución de cobertura móvil 5G. La fotografía muestra la estructura, la parabólica Televés y las antenas a diferentes alturas. Al reunir servicios distintos hay que comprobar por separado la recepción de televisión y la conectividad móvil.",
+      "width": 845,
+      "height": 1500,
+      "original": "91D12121-422E-4304-8145-30F4A6EB942A.jpg",
+      "sha256": "a3603de4f80942ad3cccc634d61897c03dd4a98dea6e24a9ffc5b2fb01faa3d5",
+      "town": "Voto",
+      "locality": "Nates",
+      "photoCreditUnconfirmed": true,
+      "townPath": "/Antenas-Cantabria/voto.html",
+      "provincePath": "/Antenas-Cantabria/",
+      "nearbyNotes": {
+        "/Antenas-Cantabria/limpias.html": {
+          "heading": "¿TDT y satélite por el mismo cable?",
+          "text": "Una toma TV/SAT con dos salidas puede separar las señales de televisión terrestre y parabólica si el cableado y los dispositivos intermedios admiten ambas bandas. Antes de cambiar el receptor, distingue qué entrada de la tele estás utilizando.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        },
+        "/Antenas-Cantabria/colindres.html": {
+          "heading": "¿Una antena para varias habitaciones?",
+          "text": "Cuenta cuántos televisores se van a usar a la vez. Distribuir la TDT no es lo mismo que repartir satélite con sintonización independiente: un simple repartidor no garantiza que dos receptores puedan elegir libremente cualquier canal.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        },
+        "/Antenas-Cantabria/ampuero.html": {
+          "heading": "¿Solo hay cobertura de móvil en el exterior?",
+          "text": "Compara una llamada normal y la navegación dentro y fuera de la casa con la misma SIM, sin subir a la cubierta. Si el problema es principalmente de voz en interiores y ya tienes Internet, comprueba si tu línea admite llamadas Wi-Fi.",
+          "guideSlug": "mejorar-cobertura-movil-casa-campo-4g-5g"
+        },
+        "/Antenas-Cantabria/rasines.html": {
+          "heading": "¿Puedes aprovechar un mástil existente?",
+          "text": "Una segunda antena o una parabólica añaden carga y superficie al viento. Antes de aprovechar un mástil antiguo, pide que revisen base, corrosión, fijaciones y la capacidad del conjunto en lugar de suponer que basta con que quepa.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        },
+        "/Antenas-Cantabria/solorzano.html": {
+          "heading": "¿La conexión móvil es lenta aunque marque 5G?",
+          "text": "Compara la velocidad en la misma ubicación a distintas horas y verifica también cuánto tarda en responder la conexión. El icono 5G no acredita por sí solo una buena conexión; pueden influir cobertura, congestión y equipo.",
+          "guideSlug": "mejorar-cobertura-movil-casa-campo-4g-5g"
+        },
+        "/Antenas-Cantabria/barcena-de-cicero.html": {
+          "heading": "¿Instalación de antena en una vivienda próxima a Nates?",
+          "text": "En una instalación combinada conviene decidir por separado qué canales TDT necesitas, qué satélite recibe el equipo y si el problema de móvil es de voz o datos. La torreta de Nates es un ejemplo de un trabajo en el municipio vecino de Voto, no una prueba de cobertura en tu domicilio.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        },
+        "/Antenas-Cantabria/laredo.html": {
+          "heading": "Dos problemas que no son lo mismo: TDT y móvil",
+          "text": "Si la televisión falla al mismo tiempo que necesitas más cobertura de móvil, comprueba ambas averías por separado. Un filtro LTE de televisión protege el receptor de TV; no mejora las llamadas ni la conexión 5G.",
+          "guideSlug": "mejorar-cobertura-movil-casa-campo-4g-5g"
+        },
+        "/Antenas-Cantabria/escalante.html": {
+          "heading": "¿La parabólica se ve afectada después de viento?",
+          "text": "Si la TDT se mantiene pero el satélite ha desaparecido después de viento fuerte, anota si fallan todas las cadenas de satélite. Desde un lugar seguro puedes ver si el soporte parece desplazado; la orientación y fijación requieren revisión técnica.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        },
+        "/Antenas-Cantabria/hazas-de-cesto.html": {
+          "heading": "¿Internet funciona junto al router pero no en otras habitaciones?",
+          "text": "Prueba primero la conexión cerca del router. Si ahí funciona y el fallo aparece al alejarte, quizá necesites mejorar la red interior mediante cable y un punto de acceso Wi-Fi, no amplificar la señal móvil.",
+          "guideSlug": "mejorar-cobertura-movil-casa-campo-4g-5g"
+        },
+        "/Antenas-Cantabria/ruesga.html": {
+          "heading": "¿Necesitas una antena para datos de una vivienda aislada?",
+          "text": "Antes de elegir una antena exterior comprueba si algún operador ofrece una señal utilizable en el exterior y qué conexiones admite tu router. La ganancia del dispositivo no crea una red donde no existe señal aprovechable.",
+          "guideSlug": "mejorar-cobertura-movil-casa-campo-4g-5g"
+        },
+        "/Antenas-Cantabria/santona.html": {
+          "heading": "¿Canales de satélite sin señal, pero la TDT funciona?",
+          "text": "Comprueba que el aparato esté en modo satélite y que el fallo no siga solo a una toma. No gires la parabólica ni cambies la configuración del LNB sin identificar el equipo y la señal que quieres recibir.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        },
+        "/Antenas-Cantabria/liendo.html": {
+          "heading": "¿Qué pedir en un presupuesto de torreta?",
+          "text": "Separa estructura, antenas de televisión, distribución y conectividad móvil. Pide que se concrete el soporte, protección del cable exterior, acceso de mantenimiento y pruebas de recepción de cada servicio.",
+          "guideSlug": "instalacion-antenas-tdt-satelite-torreta-nates-voto"
+        }
+      }
     }
   ],
   "regionalPhotos": [

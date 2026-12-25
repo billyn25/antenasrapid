@@ -6,6 +6,7 @@ import {renderWorkDate} from './work-publication.mjs';
 
 export const work = JSON.parse(fs.readFileSync(new URL('../content/trabajos-reales.json', import.meta.url), 'utf8'));
 const localPhotos = work.localPhotos ?? [];
+const blogGuides = JSON.parse(fs.readFileSync(new URL('../content/blog-rapid.json', import.meta.url), 'utf8'));
 const pendingPhotos = work.pendingPhotos ?? [];
 const regionalPhotos = work.regionalPhotos ?? [];
 const domain = 'https://www.antenasrapid.com';
@@ -62,14 +63,18 @@ function addNearbyWorkNotes(root, manifest) {
   for (const photo of localPhotos.filter(item => item.nearbyNotes)) {
     if (!routes.has(photo.townPath)) throw new Error('Trabajo cercano sin ficha: ' + photo.townPath);
     for (const [route, note] of Object.entries(photo.nearbyNotes)) {
-      if (!routes.has(route) || route === photo.townPath || !note.trim()) {
+      const structured=typeof note==='object'&&note!==null;
+      const body=structured?note.text:note;
+      const heading=structured?note.heading:'Qué comprobar cuando falla la TDT';
+      const guide=structured?blogGuides.find(g=>g.slug===note.guideSlug&&(g.scope==='general'||g.town?.file===photo.townPath.slice(1))):null;
+      if (!routes.has(route) || route === photo.townPath || !body?.trim() || !heading?.trim() || (structured&&!guide)) {
         throw new Error('Nota de trabajo cercano no válida: ' + route);
       }
       const file = path.join(root, route.slice(1));
       const html = fs.readFileSync(file, 'utf8');
       const diagnostics = /<section\b[^>]*id="soluciones-tecnicas"[^>]*>[\s\S]*?<\/section>/;
       if (!diagnostics.test(html)) throw new Error('Falta el bloque de diagnóstico en ' + route);
-      const noteBlock = `<div class="town-extra-diagnostics" data-nearby-work-note="${esc(photo.file)}"><h3>Qué comprobar cuando falla la TDT</h3><p>${esc(note)}</p><p><a href="${esc(photo.townPath)}#galeria">Ver el trabajo de televisión en ${esc(photo.town)} →</a></p></div>`;
+      const noteBlock = `<div class="town-extra-diagnostics" data-nearby-work-note="${esc(photo.file)}"${guide?` data-nearby-guide="${esc(guide.slug)}"`:''}><h3>${esc(heading)}</h3><p>${esc(body)}</p><p><a href="${esc(photo.townPath)}#galeria">Ver el trabajo de televisión en ${esc(photo.town)} →</a></p></div>`;
       fs.writeFileSync(file, html.replace(diagnostics, section => section.replace(/<\/section>$/, noteBlock + '</section>')));
     }
   }
@@ -108,16 +113,22 @@ export function renderWorkGallery({home=false,photos=work.photos,route='/',town=
   const regionalBlock = regionalGrid && (home
     ? `<details class="gallery-more"><summary>Ver trabajos de la zona norte</summary><p>Fotografías de nuestros trabajos de antenas, amplificación y porteros en la zona norte.</p>${regionalGrid}</details>`
     : `<div class="gallery-more" data-regional-work><h3>Trabajos de Antenas Rapid en la zona norte</h3><p>Fotografías de nuestros trabajos en distintas localidades de la zona norte.</p>${regionalGrid}</div>`);
-  // Preserve the gallery's image URLs and use the confirmed credit in its description.
+  // Preserve previously credited photos without assigning that credit to newly supplied photos of unknown authorship.
+  const galleryPhotos = [...photos, ...otherPhotos, ...regional];
+  const uncreditedPhotos = galleryPhotos.filter(photo => photo.photoCreditUnconfirmed);
+  const credit = uncreditedPhotos.length === 0 ? photoCredit :
+    uncreditedPhotos.length === galleryPhotos.length ? '' :
+      'Fotografías de Roberto Fuentes González, excepto las de ' +
+      new Intl.ListFormat('es').format([...new Set(uncreditedPhotos.map(photo => photo.locality ?? photo.town ?? photo.title))]) + '.';
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'ImageGallery',
     '@id': domain + route + '#galeria',
     name: title ?? 'Trabajos reales de Antenas Rapid',
-    description: (pending ? intro : 'Trabajos de antenas, amplificación y porteros.') + ' ' + photoCredit,
+    description: (pending ? intro : 'Trabajos de antenas, amplificación y porteros.') + (credit ? ' ' + credit : ''),
     image: [...photos, ...otherPhotos, ...regional].map(photo => domain + asset(photo.file))
   };
-  return `<section class="gallery-section" id="galeria" data-real-work="20261106"${portraitCase ? ' data-featured-local-photo="1"' : ''}><div class="wrap"><div class="gallery-head"><div><span class="eyebrow">${pending ? 'Aviso de reparación' : 'Instalaciones de Antenas Rapid'}</span><h2>${esc(title ?? 'Trabajos reales de Antenas Rapid')}</h2></div><p>${intro}<br><strong>${photoCredit}</strong></p></div>${shown.length?`<div class="gallery-grid">${shown.map(photoCard).join('')}</div>`:''}${rest.length?`<details class="gallery-more"><summary>${moreLabel}</summary><div class="gallery-grid">${rest.map(photoCard).join('')}</div></details>`:''}${homeExamples}${regionalBlock}${townLinks}</div></section>${galleryDialog}<script type="application/ld+json" id="real-work-schema">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`;
+  return `<section class="gallery-section" id="galeria" data-real-work="20261106"${portraitCase ? ' data-featured-local-photo="1"' : ''}><div class="wrap"><div class="gallery-head"><div><span class="eyebrow">${pending ? 'Aviso de reparación' : 'Instalaciones de Antenas Rapid'}</span><h2>${esc(title ?? 'Trabajos reales de Antenas Rapid')}</h2></div><p>${intro}${credit ? `<br><strong>${esc(credit)}</strong>` : ''}</p></div>${shown.length?`<div class="gallery-grid">${shown.map(photoCard).join('')}</div>`:''}${rest.length?`<details class="gallery-more"><summary>${moreLabel}</summary><div class="gallery-grid">${rest.map(photoCard).join('')}</div></details>`:''}${homeExamples}${regionalBlock}${townLinks}</div></section>${galleryDialog}<script type="application/ld+json" id="real-work-schema">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`;
 }
 
 const serviceExamples = {
@@ -128,7 +139,7 @@ const serviceExamples = {
     ['portero-tegui-guadalajara.webp', 'Reparación de placa comunitaria Tegui en Guadalajara']
   ],
   videoporteros: [['cambio-a-videoportero-llodio-despues.webp', 'Antes y después en Llodio'], ['monitor-tegui-toledo.webp', 'Reparación de videoportero Tegui en Toledo']],
-  parabolicas: [['lnb-parabolica-leon.webp', 'Trabajo en una parabólica en León']],
+  parabolicas: [['lnb-parabolica-leon.webp', 'Trabajo en una parabólica en León'],['torreta-tdt-satelite-cobertura-movil-nates-voto.webp','Torreta con TDT y parabólica en Nates (Voto)']],
   amplificacion: [['amplificador-puebla-de-sanabria.webp', 'Cambio de amplificador en Puebla de Sanabria']],
   tomas: [['revision-antena-calle-mayor-avila.webp', 'Cambio de antena y cableado en Ávila']]
 };
@@ -229,7 +240,7 @@ export function applyLocalWork(root='dist') {
       : photo.examplePath === target.route);
     const featuredCase = ['/Antenas-Madrid/san-fernando-de-henares.html', '/Antenas-Madrid/valdilecha.html', '/Antenas-Madrid/loeches.html', '/Antenas-Madrid/alcala-de-henares.html', '/Antenas-Madrid/colmenar-de-oreja.html', '/Antenas-Madrid/aranjuez.html', '/Antenas-Madrid/alcobendas.html', '/Antenas-Madrid/colmenarejo.html', '/Antenas-Madrid/torrejon-de-ardoz.html'].includes(target.route);
     const otherPhotos = featuredCase ? photos.slice(townPhotos.length) : [];
-    const gallery=renderWorkGallery({photos:target.pendingPhoto ? [target.pendingPhoto] : featuredCase ? townPhotos : photos,route:target.route,town:target.town,regional,otherPhotos,pending: Boolean(target.pendingPhoto),townLinks:target.coverage,portraitCase:['/Antenas-Toledo/toledo.html','/Antenas-Guadalajara/guadalajara.html','/Antenas-Palencia/santibanez-de-la-pena.html','/Antenas-Burgos/cubillo-del-campo.html','/Antenas-Madrid/torrejon-de-ardoz.html','/Antenas-Palencia/pina-de-campos.html','/Antenas-Salamanca/ciudad-rodrigo.html','/Antenas-Burgos/valle-de-tobalina.html'].includes(target.route)}).replace(/<script type="application\/ld\+json" id="real-work-schema">([\s\S]*?)<\/script>/,(_,json)=>{html=html.replace('</head>',`<script type="application/ld+json" id="real-work-schema">${json}</script></head>`);return '';});
+    const gallery=renderWorkGallery({photos:target.pendingPhoto ? [target.pendingPhoto] : featuredCase ? townPhotos : photos,route:target.route,town:target.town,regional,otherPhotos,pending: Boolean(target.pendingPhoto),townLinks:target.coverage,portraitCase:['/Antenas-Cantabria/voto.html','/Antenas-Toledo/toledo.html','/Antenas-Guadalajara/guadalajara.html','/Antenas-Palencia/santibanez-de-la-pena.html','/Antenas-Burgos/cubillo-del-campo.html','/Antenas-Madrid/torrejon-de-ardoz.html','/Antenas-Palencia/pina-de-campos.html','/Antenas-Salamanca/ciudad-rodrigo.html','/Antenas-Burgos/valle-de-tobalina.html'].includes(target.route)}).replace(/<script type="application\/ld\+json" id="real-work-schema">([\s\S]*?)<\/script>/,(_,json)=>{html=html.replace('</head>',`<script type="application/ld+json" id="real-work-schema">${json}</script></head>`);return '';});
     const marker=html.match(/<section\b[^>]*id="preguntas"[^>]*>/)?.[0];
     if(!marker)throw new Error(target.path+': falta el punto de inserción');
     html=html.replace(marker,gallery+marker).replace('</head>',galleryStyle+'</head>').replace('</body>',galleryScript+'</body>');

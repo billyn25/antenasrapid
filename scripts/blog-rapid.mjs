@@ -119,6 +119,34 @@ export function applyRapidBlog(root){
   const panel=`<aside class="wrap section blog-town-link" id="guia-rapid" aria-labelledby="titulo-guia-rapid"><div class="blog-town-box"><p class="blog-kicker">Guías de Antenas Rapid</p><h2 id="titulo-guia-rapid">Para preparar tu consulta en ${esc(group[0].town.name)}</h2>${group.map(g=>`<div><p>${esc(g.town.lead)}</p><a href="${blogArticleRoute(g)}">${esc(g.title)} →</a></div>`).join('')}</div></aside>`;
   fs.writeFileSync(target,insertPanel(html,'guia-rapid',panel));
  }
+ // The gallery is built before the guides, so guide links are added here, after the destinations exist.
+ const bySlug=new Map(articles.map(g=>[g.slug,g]));
+ for(const photo of photos.localPhotos.filter(p=>p.nearbyNotes)){
+  for(const [route,note] of Object.entries(photo.nearbyNotes)){
+   if(typeof note!=='object'||!note?.guideSlug)continue;
+   const target=path.join(root,route.slice(1));
+   assert(fs.existsSync(target),'Falta ficha cercana: '+route);
+   const html=fs.readFileSync(target,'utf8');
+   const guide=bySlug.get(note.guideSlug);
+   assert(guide,'Guía cercana inexistente: '+note.guideSlug);
+   const tag=`data-nearby-work-note="${esc(photo.file)}" data-nearby-guide="${esc(guide.slug)}"`;
+   const start=html.indexOf(tag);
+   assert(start!==-1,'Falta la nota cercana: '+route);
+   const end=html.indexOf('</div>',start);
+   assert(end>start,'Nota cercana sin cierre: '+route);
+   const href=blogArticleRoute(guide);
+   if(html.slice(start,end).includes(href))continue;
+   fs.writeFileSync(target,html.slice(0,end)+`<p><a href="${href}">${esc(guide.title)} →</a></p>`+html.slice(end));
+  }
+ }
+ const mobileGuide=bySlug.get('mejorar-cobertura-movil-casa-campo-4g-5g');
+ const localGuide=bySlug.get('instalacion-antenas-tdt-satelite-torreta-nates-voto');
+ if(mobileGuide&&localGuide){
+  const home=fs.readFileSync(file,'utf8');
+  const mobileSection=/(<section class="mobile-coverage section" id="cobertura-movil">[\s\S]*?<p class="town-intro">[\s\S]*?<\/p>)/;
+  const coverageText = 'Una antena exterior compatible con el router 4G/5G puede ayudar con los datos si hay señal fuera, pero no amplifica las llamadas de los móviles de la casa. Si necesitas un repetidor activo de telefonía o datos móviles, consulta primero con tu operador: le corresponde tramitar la instalación y la autorización para ponerlo en funcionamiento.';
+  if(mobileSection.test(home)&&!home.includes('data-nates-mobile-guides="1"'))fs.writeFileSync(file,home.replace(mobileSection, section=>section.replace(/<p class="town-intro">[\s\S]*?<\/p>/,`<p class="town-intro">${coverageText}</p>`)+`<p data-nates-mobile-guides="1"><a href="${blogArticleRoute(mobileGuide)}">Cómo mejorar la cobertura móvil en una casa de campo →</a><br><a href="${localGuide.town.path}#galeria">Ver el trabajo de TDT, satélite y 5G en Nates (Voto) →</a></p>`));
+ }
  fs.copyFileSync(new URL('../src/blog-rapid.css',import.meta.url),path.join(root,'assets/blog-rapid.css'));
  console.log('BLOG RAPID OK: '+articles.length+' guías y '+townGroups.size+' fichas enlazadas; sin entradas de terceros.');
 }

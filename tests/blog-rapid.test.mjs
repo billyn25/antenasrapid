@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import guides from '../content/blog-rapid.json' with {type:'json'};
+import work from '../content/trabajos-reales.json' with {type:'json'};
 import {applyRapidBlog,blogRoutes,validateBlog} from '../scripts/blog-rapid.mjs';
 
 test('catálogo original: rutas únicas y fotos atribuidas al trabajo correcto',()=>{
@@ -38,6 +39,16 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
  const header='<header><nav id="primary-nav"><a href="#servicios">Antenas</a><a href="#contacto">Contacto</a></nav><div class="contact-top"><a href="tel:+34641589394">Llamar</a></div></header>';
  write('index.html',fiche.replace('<main>',header+'<main>'));
  for(const g of guides)if(g.town)write(g.town.file,fiche);
+ const related=new Map();
+ for(const photo of work.localPhotos.filter(p=>p.nearbyNotes)){
+  for(const [route,note] of Object.entries(photo.nearbyNotes)){
+   if(typeof note!=='object'||!note?.guideSlug)continue;
+   const file=route.slice(1);
+   const html=fs.existsSync(path.join(root,file))?read(file):fiche;
+   write(file,html.replace('</main>',`<div data-nearby-work-note="${photo.file}" data-nearby-guide="${note.guideSlug}"><p>Nota contextual</p></div></main>`));
+   related.set(file,note.guideSlug);
+  }
+ }
  write('Antenas-Burgos/lerma.html',fiche);
  applyRapidBlog(root);
  const catalogue=read('blog/index.html');
@@ -62,7 +73,7 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
    assert.doesNotMatch(editorial,/Alcalá|CMM|blog-case|blog-local/);
    assert.ok(editorial.includes('href="/#contacto"'));
    assert.ok(!read('index.html').includes('href="'+route+'"'));
-   for(const local of guides.filter(g=>g.town)) assert.ok(!read(local.town.file).includes(route));
+   for(const local of guides.filter(g=>g.town)) assert.equal(read(local.town.file).includes(route),related.get(local.town.file)===g.slug);
   }
   if(g.casePhoto){
    assert.ok(article.includes('/assets/blog-fotos/'+g.casePhoto.file));
@@ -83,5 +94,6 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
   assert.equal((article.match(/<h1>/g)||[]).length,1);
  }
  applyRapidBlog(root);
+ for(const [file,slug] of related)assert.equal(read(file).split('href="/blog/'+slug+'/"').length,2);
  assert.equal((read('index.html').match(/id="guias-rapid"/g)||[]).length,1);
 });

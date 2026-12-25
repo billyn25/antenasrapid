@@ -1,5 +1,131 @@
 [
   {
+    "slug": "instalacion-antenas-tdt-satelite-torreta-nates-voto",
+    "category": "Instalaciones de antenas",
+    "label": "Torreta TDT y satélite en Nates",
+    "title": "Instalación de antenas en Nates (Voto): TDT, parabólica y torreta con cobertura móvil",
+    "description": "Trabajo real en Nates, Cantabria. Qué revisar al instalar una torreta con antena TDT, parabólica de satélite y una solución de cobertura móvil 4G/5G en una vivienda rural.",
+    "intro": "En Nates, dentro del municipio de Voto, instalamos un conjunto de antenas sobre una torreta para resolver tres necesidades: recibir la TDT, disponer de televisión por satélite y mejorar la cobertura móvil. Aunque los equipos comparten soporte, cada servicio requiere su propia comprobación. Esta guía explica qué conviene definir y comprobar antes de realizar un montaje similar.",
+    "summary": "Un trabajo real en Nates muestra cómo organizar una instalación de televisión terrestre, satélite y cobertura móvil sin confundir las tres señales.",
+    "town": {
+      "name": "Voto",
+      "path": "/antenas-cantabria/voto",
+      "file": "Antenas-Cantabria/voto.html",
+      "lead": "En Nates instalamos una torreta con antena terrestre y parabólica Televés, junto con equipos de cobertura móvil. Descubre qué revisar en un montaje combinado."
+    },
+    "photo": "torreta-tdt-satelite-cobertura-movil-nates-voto.webp",
+    "case": "Trabajo realizado en Nates, localidad de Voto. En la fotografía se aprecia la torreta sobre su base, una parabólica Televés, antena UHF y equipos para cobertura móvil. La actuación incluía una solución de cobertura móvil 5G, además de la televisión terrestre y por satélite.",
+    "sections": [
+      {
+        "title": "Antes de montar la torreta: ubicación y soporte",
+        "paragraphs": [
+          "En una vivienda rural, una torreta permite situar las antenas donde tengan una trayectoria de señal más favorable. La altura no se elige a ojo: hay que considerar obstáculos, estabilidad, superficie expuesta al viento, capacidad del soporte y acceso para mantenimiento. El tamaño de una parabólica influye en la carga y no debe añadirse sin valorar el conjunto.",
+          "La base y los anclajes deben ser adecuados al tipo de estructura y terreno. En exteriores importan también la corrosión, la protección de los conectores, los recorridos de los cables y la puesta a tierra cuando corresponda. No subas a comprobar el mástil tras una tormenta; desde un lugar seguro anota qué ha dejado de funcionar."
+        ]
+      },
+      {
+        "title": "TDT y satélite son dos recepciones diferentes",
+        "paragraphs": [
+          "La antena UHF recibe emisiones terrestres, mientras que la parabólica recibe las del satélite al que se orienta. Antes de elegir equipos, decide qué cadenas necesitas, cuántas tomas quieres y qué televisores o receptores vas a utilizar. Tener una parabólica no significa que se reciban todos los canales nacionales de la TDT en abierto.",
+          "La señal terrestre y la de satélite pueden distribuirse por coaxial mediante componentes compatibles; no todo amplificador o toma admite la banda de satélite y el paso de corriente necesario. En dos habitaciones con receptores SAT independientes, pide que se compruebe si habrá sintonización independiente. No des por hecho que cualquier repartidor sirve."
+        ]
+      },
+      {
+        "title": "No confundir cobertura móvil, Wi-Fi e interferencias de TV",
+        "paragraphs": [
+          "Si el objetivo es mejorar Internet con SIM, se puede valorar un router 4G/5G compatible con antena exterior y una buena red Wi-Fi interior, si hay señal útil. Si el problema son las llamadas, comprueba si el operador y el teléfono permiten llamadas Wi-Fi. Un filtro LTE de televisión no aumenta la señal del móvil.",
+          "Los repetidores activos de telefonía móvil necesitan autorización del operador titular y la tramitación de la estación correspondiente. No se deben instalar ni activar por cuenta propia. Una antena externa compatible con el router no es un repetidor activo de la señal celular."
+        ]
+      },
+      {
+        "title": "Qué pedir en el presupuesto y en la prueba final",
+        "paragraphs": [
+          "Pide un desglose por estructura y fijaciones, antena terrestre, parabólica y distribución, componentes de conectividad y mano de obra. Aclara si se aprovecha cableado, cuántas habitaciones habrá y qué operador móvil utilizas. Si ya hay una torreta, una foto tomada desde el suelo ayuda a preparar la revisión.",
+          "La recepción terrestre se comprueba por calidad y estabilidad del grupo de canales, el satélite por la señal y recepción de los servicios elegidos y la conexión móvil según su uso real. No basta con que el televisor marque mucha potencia o que el teléfono muestre 5G: hay que comprobar cada servicio en el punto donde se utilizará."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ayuntamiento de Voto, memoria del PGOU: Nates",
+        "url": "https://ayuntamiento-voto.com/files/TOMO-I-MEMORIA.pdf#page=44"
+      },
+      {
+        "name": "Televés: mezcla terrestre y satélite",
+        "url": "https://www.televes.com/es/distribucion-tv/filtrado-y-amplificacion/mezcladores.html"
+      },
+      {
+        "name": "Ministerio: autorización para repetidores móviles",
+        "url": "https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/equipos-telecomunicacion/repetidores-senal-telefonia-movil"
+      },
+      {
+        "name": "Televés: torretas, orientación y viento",
+        "url": "https://www.televes.com/es/faqs"
+      }
+    ]
+  },
+  {
+    "slug": "mejorar-cobertura-movil-casa-campo-4g-5g",
+    "scope": "general",
+    "category": "Cobertura móvil e Internet",
+    "label": "Cobertura móvil en casas rurales",
+    "title": "Cómo mejorar la cobertura móvil 4G y 5G en una casa de campo",
+    "description": "Qué comprobar si no hay cobertura de móvil dentro de casa: llamadas Wi-Fi, router 4G/5G con antena exterior, red Wi-Fi y repetidores autorizados.",
+    "intro": "Si tienes poca cobertura móvil dentro de casa, primero distingue si fallan las llamadas, la conexión de datos o el Wi-Fi de la vivienda. Son problemas diferentes. La mejor solución depende de la señal que llega desde el exterior, el servicio contratado y dónde necesitas utilizarlo.",
+    "summary": "Distingue llamadas, datos de una SIM y Wi-Fi antes de gastar en un amplificador de señal móvil.",
+    "sections": [
+      {
+        "title": "1. Comprueba qué falla dentro y fuera de casa",
+        "paragraphs": [
+          "Con el mismo teléfono y SIM, realiza una llamada normal desde una zona exterior segura y después dentro. Para comparar datos móviles, desactiva temporalmente el Wi-Fi y prueba la misma página o una prueba de velocidad en ambos puntos. Anota si el problema cambia con la hora y si también sucede con otra SIM de un operador distinto, si dispones de ella.",
+          "Si ya tienes Internet en casa, repite la prueba conectado al Wi-Fi al lado del router y en la habitación afectada. Si el problema solo aparece lejos del router, la conexión con el proveedor puede estar bien y lo que falla es la cobertura inalámbrica dentro del inmueble."
+        ]
+      },
+      {
+        "title": "2. Si el problema son las llamadas",
+        "paragraphs": [
+          "Consulta con tu operador y comprueba en los ajustes del móvil si ofrece llamadas por Wi-Fi (VoWiFi). Con un dispositivo y línea compatibles y una conexión a Internet estable, puedes cursar llamadas incluso donde la señal móvil es débil. No aumenta realmente la cobertura de la red celular y no todos los operadores, líneas o equipos lo admiten.",
+          "Si la voz sigue fallando fuera de casa, informa al operador de la zona y desde cuándo ocurre. Un cambio de operador puede tener sentido tras comprobar cobertura real, pero no se puede garantizar que otro funcione mejor sin probarlo."
+        ]
+      },
+      {
+        "title": "3. Si necesitas Internet con un router 4G/5G",
+        "paragraphs": [
+          "Una antena exterior compatible con el router puede ayudar cuando hay señal aprovechable fuera del edificio. Conviene verificar operador, bandas disponibles, conectores, compatibilidad del equipo y pérdida del cable. En algunos casos un equipo exterior con enlace de datos a la vivienda evita una tirada coaxial larga; hay que elegirlo según el lugar y la instalación.",
+          "Después distribuye Internet dentro con cable Ethernet, puntos de acceso o malla Wi-Fi, según las habitaciones. Si ya hay una conexión de fibra estable, mejorar el Wi-Fi puede ser más útil que instalar una segunda línea de datos móviles. Si no llega una señal celular útil, estudia con el proveedor otras opciones de conexión disponibles."
+        ]
+      },
+      {
+        "title": "4. ¿Puedo comprar e instalar un repetidor de móvil?",
+        "paragraphs": [
+          "Un repetidor activo reemite en las bandas de telefonía móvil. En España el operador que dispone de los derechos de espectro debe autorizar previamente la instalación y encargarse de los trámites de la estación y su puesta en servicio. No basta con comprar un equipo con marcado CE. Consulta al operador antes de instalarlo o encenderlo.",
+          "Un repetidor Wi-Fi doméstico amplía la red local y es distinto de un repetidor activo de telefonía. Tampoco es lo mismo que una antena pasiva compatible con un router. No confundas esos productos ni sus objetivos."
+        ]
+      },
+      {
+        "title": "5. Datos que ayudan al instalador a valorar la solución",
+        "paragraphs": [
+          "Indica municipio, operador, si tienes fibra o router con SIM, si necesitas llamadas, Internet o ambos, y en qué habitaciones o zonas exteriores se pierde la señal. Señala si tienes una antena o mástil ya instalado. No hace falta enviar capturas con números de teléfono, contraseñas ni datos del abonado.",
+          "Una visita técnica debe comprobar el funcionamiento en el lugar y diferenciar un fallo de la red del operador de las pérdidas de la instalación interior. Solicita presupuesto con los equipos y el alcance de las pruebas, sin promesas de cobertura universal ni de velocidades fijas."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "Ministerio para la Transformación Digital: repetidores de señal de telefonía móvil",
+        "url": "https://digital.gob.es/telecomunicaciones-infraestructuras-digitales/areas-interes/equipos-telecomunicacion/repetidores-senal-telefonia-movil"
+      },
+      {
+        "name": "Movistar: llamadas Wi-Fi y compatibilidad",
+        "url": "https://www.movistar.es/atencion-cliente/llamadas-wifi"
+      },
+      {
+        "name": "Oficina de Atención al Usuario de Telecomunicaciones: telefonía móvil",
+        "url": "https://usuariosteleco.digital.gob.es/derechos-usuario/telefonia-movil"
+      }
+    ]
+  },
+  {
     "slug": "tdt-interferencias-4g-5g-laredo",
     "category": "Averías de televisión",
     "label": "TDT e interferencias móviles",
