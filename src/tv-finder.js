@@ -1,3 +1,4 @@
+import {diagnose} from './tv-channel-guide.js?v=1';
 const bands=[
  ['RGE1','RTVE · señales de alcance estatal'],
  ['RGE2','Emisiones UHD · comprueba DVB-T2 y HEVC'],
@@ -61,6 +62,89 @@ function init(root){
    .then(index=>{if(!Array.isArray(index.towns)||index.towns.length===0)throw Error('Índice no disponible');data=index;return data;})
    .catch(err=>{pending=null;throw err;});
   return pending;
+ }
+ const channelForm=root.querySelector('[data-channel-form]');
+ if(channelForm){
+  const missing=channelForm.querySelector('#tv-missing'), symptom=channelForm.querySelector('#tv-symptom'), locality=channelForm.querySelector('#tv-check-town');
+  const box=root.querySelector('[data-channel-answer]'), note=root.querySelector('[data-channel-status]'), picks=root.querySelector('[data-channel-towns]');
+  let request=0, selected=null;
+  function show(town,extra=''){
+   const answer=diagnose(missing.value,symptom.value,town,data);
+   if(!answer){box.hidden=true;return;}
+   const {channel:guide,uhf,steps}=answer;
+   const title=el('h3','Qué comprobar si no ves '+guide.label);title.tabIndex=-1;
+   const area=town?town[1]+' ('+town[2]+')':null;
+   const list=el('ol');
+   for(const step of steps)list.append(el('li',step));
+   const links=el('div','','tv-result-links');
+   if(guide.direct)links.append(link('Ver el directo oficial (puede pedir acceso)',guide.direct));
+   if(town){
+    const all=link('Ver todos los canales de '+town[1],'#municipio-'+town[0]);
+    all.addEventListener('click',e=>{if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){e.preventDefault();openId(town[0]);}});
+    links.append(all);
+   }
+   links.append(link('Consultar cobertura oficial por código postal',official));
+   box.replaceChildren(title,el('p',area&&uhf!==null
+    ?area+' · UHF '+uhf+' ('+guide.group[0]+'), referencia del área técnica. No confirma la señal en tu domicilio.'
+    :'Comprobación para TDT terrestre. La frecuencia y la recepción dependen de la zona.'),list,links);
+   box.hidden=false;
+   note.textContent=extra||(area?'Resultado para '+area+'.':'Comprobación disponible, sin indicar municipio.');
+  }
+  function reveal(target){
+   if(!target)return;
+   target.focus({preventScroll:true});
+   const r=target.getBoundingClientRect();
+   if(r.top<96||r.bottom>innerHeight-24)target.scrollIntoView({block:'center',behavior:'instant'});
+  }
+  async function check({activate=false}={}){
+   const token=++request;
+   picks.replaceChildren();
+   if(!diagnose(missing.value,symptom.value,null,null)){
+    box.hidden=true;
+    missing.setAttribute('aria-invalid','true');
+    note.textContent='Elige primero el canal que te falta.';
+    if(activate)reveal(missing);
+    return;
+   }
+   missing.removeAttribute('aria-invalid');
+   const renderAnswer=(town,extra='')=>{
+    show(town,extra);
+    if(activate)reveal(box.querySelector('h3'));
+   };
+   const query=normalize(locality.value);
+   if(!query){selected=null;renderAnswer(null);return;}
+   if(selected&&query===normalize(selected[1])){renderAnswer(selected);return;}
+   selected=null;
+   if(query.length<2){renderAnswer(null,'Escribe al menos dos letras del municipio para buscar una referencia.');return;}
+   show(null,'Buscando el municipio…');
+   let index;
+   try{index=await load();}catch {if(token===request)renderAnswer(null,'No se han cargado los municipios. Puedes usar la comprobación general.');return;}
+   if(token!==request)return;
+   const matches=matchTowns(index.towns,locality.value);
+   if(matches.length===1&&[normalize(matches[0][1]),normalize(matches[0][3].split('/').at(-1)),normalize(matches[0][1]+' '+matches[0][2])].includes(query)){
+    selected=matches[0];locality.value=selected[1];renderAnswer(selected);return;
+   }
+   if(!matches.length){renderAnswer(null,'Ese municipio no está en el buscador. Usa la comprobación general o consulta tu código postal.');return;}
+   show(null,matches.length>12?'Escribe también la provincia o elige un resultado.':'Elige el municipio exacto para ver su frecuencia de referencia.');
+   for(const town of matches.slice(0,12)){
+    const row=el('li'),button=el('button');
+    button.type='button';button.append(el('strong',town[1]),el('span',town[2]));
+    button.addEventListener('click',()=>{selected=town;locality.value=town[1];picks.replaceChildren();show(town);reveal(box.querySelector('h3'));});
+    row.append(button);picks.append(row);
+   }
+   if(activate)reveal(picks.querySelector('button'));
+  }
+  channelForm.noValidate=true;
+  channelForm.addEventListener('submit',e=>{e.preventDefault();check({activate:true});});
+  for(const field of [missing,symptom])field.addEventListener('change',()=>{
+   if(field===missing&&missing.value)missing.removeAttribute('aria-invalid');
+   if(!box.hidden)check();
+  });
+  locality.addEventListener('input',()=>{
+   request++;selected=null;picks.replaceChildren();
+   if(!box.hidden)show(null,'Municipio cambiado. Pulsa «Ver qué comprobar» para consultar otra referencia.');
+  });
+  channelForm.hidden=false;
  }
  function render(town,{scroll=true,push=true}={}){
   const [id,name,region,url,area,codes]=town;

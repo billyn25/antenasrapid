@@ -69,3 +69,16 @@
 .tv-auto-name{font-size:1.04rem;line-height:1.24;margin:.15rem 0 .45rem}
 .tv-area-note{padding:.75rem;margin:.75rem 0 0;background:#f4f6fb;border:1px solid #d5dce8;border-radius:10px}
 .tv-area-note p{font-size:.91rem}
+
+.tv-directory #canal-que-falta{scroll-margin-top:6rem}
+.tv-channel-help .tv-channel-fields{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.tv-channel-examples{margin-top:1rem}
+.tv-channel-answer{margin-top:1rem;padding:clamp(.85rem,3vw,1.3rem);background:var(--tv-soft);border-radius:12px;border:1px solid var(--tv-line)}
+.tv-channel-answer h3{margin:0 0 .45rem}
+.tv-channel-answer ol{padding-inline-start:1.35rem}
+.tv-channel-answer li+li{margin-top:.45rem}
+.tv-channel-help+.tv-search{margin-top:0}
+@media(max-width:850px){.tv-channel-help .tv-channel-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tv-channel-help .tv-channel-fields{grid-template-columns:1fr}}
+
+.tv-channel-fields select[aria-invalid=true]{border:2px solid #aa4621}

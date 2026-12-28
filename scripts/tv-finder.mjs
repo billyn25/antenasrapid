@@ -7,6 +7,7 @@ import autonomy from '../content/rapid-tv-autonomous.json' with {type:'json'};
 import {multiplexFor} from './tdt-multiplex.mjs';
 import {canonicalPath,PRODUCTION_DOMAIN} from './canonical-urls.mjs';
 import {renderFooter} from './footer.mjs';
+import {networkGuide,symptoms} from '../src/tv-channel-guide.js';
 
 export const route='/canales-tdt/';
 const dir='canales-tdt';
@@ -83,11 +84,34 @@ function exampleRows(data){
   return `<tr><th scope="row"><a href="${esc(url)}#sintonizar-tdt">${esc(name)}</a><small>${esc(province)}</small></th><td>${esc(autoArea)}${regionalNote}</td><td>${esc(known||'Sin referencia local en esta tabla')}</td></tr>`;
  }).join('');
 }
+function channelHelp(){
+ const opts=Object.entries(networkGuide).map(([id,ch])=>`<option value="${id}">${esc(ch.label)}</option>`).join('');
+ const signals=Object.entries(symptoms).map(([id,label])=>`<option value="${id}">${esc(label)}</option>`).join('');
+ return `<section class="section wrap tv-guide tv-channel-help" id="canal-que-falta" aria-labelledby="tv-help-title">
+ <div class="tv-card"><h2 id="tv-help-title">¿No ves un canal de la TDT?</h2>
+ <p>Elige el canal y te decimos qué probar primero. El municipio es opcional: solo se usa para consultar la frecuencia de referencia.</p>
+ <form data-channel-form hidden><div class="tv-fields tv-channel-fields">
+ <div><label for="tv-missing">Canal que falta</label><select id="tv-missing" aria-describedby="tv-check-status" required><option value="">Elige HD o UHD</option>${opts}</select></div>
+ <div><label for="tv-symptom">¿Qué ocurre?</label><select id="tv-symptom">${signals}</select></div>
+ <div><label for="tv-check-town">Municipio (opcional)</label><input id="tv-check-town" type="search" maxlength="90" autocomplete="off" placeholder="Ej.: Mungia" aria-controls="tv-check-towns"></div>
+ <button class="tv-primary" type="submit">Ver qué comprobar</button></div></form>
+ <p class="tv-status" id="tv-check-status" data-channel-status role="status"></p><ul class="tv-choices" id="tv-check-towns" data-channel-towns></ul>
+ <div class="tv-channel-answer" data-channel-answer hidden></div></div>
+ <div class="tv-guide-grid tv-channel-examples">
+ <article><h3>No veo laSexta</h3><p>Prueba Antena 3 HD en la misma tele. Si se ve bien, revisa si laSexta quedó al final de la lista o fuera de favoritos.</p></article>
+ <article><h3>No veo Antena 3</h3><p>Compara Antena 3 HD con laSexta HD. Si solo te falta Antena 3 UHD, comprueba que el equipo admite DVB-T2 y HEVC.</p></article>
+ <article><h3>No veo Telecinco</h3><p>Prueba Cuatro HD si te falta Telecinco HD. Para Telecinco UHD, la comparación es con Antena 3 UHD, no con la versión HD.</p></article>
+ </div>
+ <p class="tv-guide-links"><a href="#buscar">Ver todos los canales por municipio →</a><a href="${official}">Comprobar cobertura oficial por código postal →</a></p>
+ <details class="tv-sources"><summary>Referencias de estos canales</summary><ul><li><a href="https://www.asturias.es/temas/infraestructuras-movilidad/telecomunicaciones-audiovisuales/tdt-difusion-adecuacion-4g-5g">Principado de Asturias: canales estatales por grupo</a></li><li><a href="https://television.digital.gob.es/atencion-a-la-ciudadania/notas-prensa/tdt/la-nueva-tdt-en-dvb-t2---que-hacer-si-el-dia-5-de-noviembre-no-p">Ministerio: recepción de la TDT en UHD</a></li></ul></details>
+ </section>`;
+}
 export function renderTvFinder(data,nav){
  const header=nav.replace(/href="(#(?:servicios|porteros-videoporteros|zonas|contacto|cobertura-movil))"/g,'href="/$1"')
   .replace(/<div class="contact-top">[\s\S]*?<\/div>/,'<div class="contact-top"><a href="/#contacto">Contacto</a><small>Elige tu localidad</small></div>');
- return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${PRODUCTION_DOMAIN+route}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><link rel="icon" type="image/x-icon" sizes="96x96" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/assets/site.css?v=typography-20261024"><link rel="stylesheet" href="/assets/tv-finder.css?v=2"><link rel="stylesheet" href="/assets/regional-contact.css?v=20261015"><script src="/assets/site.js?v=consulta-telefono-20261209" defer></script><script type="module" src="/assets/tv-finder.js?v=2"></script></head><body><a class="skip" href="#contenido">Saltar al contenido</a>${header}<main id="contenido" class="tv-directory"><nav class="wrap breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Canales de TDT</span></nav>
+ return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${PRODUCTION_DOMAIN+route}"><meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><link rel="icon" type="image/x-icon" sizes="96x96" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/assets/site.css?v=typography-20261024"><link rel="stylesheet" href="/assets/tv-finder.css?v=4"><link rel="stylesheet" href="/assets/regional-contact.css?v=20261015"><script src="/assets/site.js?v=consulta-telefono-20261209" defer></script><script type="module" src="/assets/tv-finder.js?v=4"></script></head><body><a class="skip" href="#contenido">Saltar al contenido</a>${header}<main id="contenido" class="tv-directory"><nav class="wrap breadcrumb" aria-label="Ruta de navegación"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">Canales de TDT</span></nav>
 <section class="tv-hero"><div class="wrap"><span class="tv-kicker">Antenas Rapid · Consulta de sintonización</span><h1>Canales de TDT por pueblo</h1><p>Busca dónde está tu antena. Consulta las frecuencias de referencia y distingue la televisión estatal, autonómica y local.</p><div class="tv-hero-notes"><span>${new Intl.NumberFormat('es-ES',{useGrouping:'always'}).format(data.towns.length)} municipios</span><span>19 provincias</span><span>Sin registro ni ubicación GPS</span></div></div></section>
+${channelHelp()}
 <section class="wrap tv-search" id="buscar" aria-labelledby="tv-search-title">
  <div class="tv-card"><h2 id="tv-search-title">Encuentra tu municipio</h2>
   <div data-tv-fallback><p>También puedes ver los ejemplos de la tabla o consultar el comprobador del Ministerio.</p><a href="${official}">Consultar cobertura oficial por código postal →</a></div>
@@ -115,7 +139,7 @@ export function applyTvFinder(root){
  fs.mkdirSync(path.join(root,dir),{recursive:true});
  fs.writeFileSync(path.join(root,dir,'index.html'),renderTvFinder(data,header));
  fs.writeFileSync(path.join(root,'assets/rapid-tv-index-v1.json'),JSON.stringify(data));
- for(const asset of ['tv-finder.css','tv-finder.js'])fs.copyFileSync(new URL('../src/'+asset,import.meta.url),path.join(root,'assets',asset));
+ for(const asset of ['tv-finder.css','tv-finder.js','tv-channel-guide.js'])fs.copyFileSync(new URL('../src/'+asset,import.meta.url),path.join(root,'assets',asset));
  const marker='<p class="community-local-link" data-tdt-update-link="1">';
  assert(home.includes(marker),'Falta acceso de portada para el buscador');
  if(!home.includes('href="'+baseInteractive+'"'))fs.writeFileSync(homeFile,home.replace(marker,`<p class="community-local-link"><a href="${baseInteractive}">Consultar canales de TDT y TV local por pueblo →</a></p>`+marker));
