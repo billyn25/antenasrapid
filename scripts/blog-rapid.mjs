@@ -16,6 +16,28 @@ const faq=/<section\b[^>]*\bid="preguntas"[^>]*>/;
 const mainNav=/(<nav id="primary-nav"[^>]*>[\s\S]*?)(<\/nav>)/;
 const homeLink='<a href="/blog/">Guías</a>';
 const generalWatch='https://www.canalsur.es/television/directo-television/';
+const officialDirectos = new Set([
+ 'https://www.cmmplay.es/live/469/Television','https://www.canalsur.es/television/directo-television/',
+ 'https://www.telemadrid.es/emision-en-directo/','https://etbon.eus/directos'
+]);
+const autonomicas='ver-canales-autonomicos-fuera-de-tu-comunidad';
+const groups = [
+ {id:'buscar-canal',title:'Buscar y ver un canal',slugs:[autonomicas,'ver-castilla-la-mancha-tv-alcala-de-henares','sintonizar-canal-sur-andalucia-astra']},
+ {id:'averia-senal',title:'Cuando falla la señal',slugs:['tdt-interferencias-4g-5g-laredo','tdt-regleta-amplificador-mastil','tdt-se-corta-cuando-llueve','satelite-pierde-canales-dos-televisores']},
+ {id:'obra-comunidad',title:'Obras, instalaciones y comunidades',slugs:['antena-antes-reformar-tejado','cambio-central-antena-guardar-configuracion','instalacion-antenas-tdt-satelite-torreta-nates-voto']},
+ {id:'cobertura-movil',title:'Cobertura móvil e Internet',slugs:['mejorar-cobertura-movil-casa-campo-4g-5g']}
+];
+const relatedGuides = {
+ [autonomicas]: ['ver-castilla-la-mancha-tv-alcala-de-henares','sintonizar-canal-sur-andalucia-astra'],
+ 'ver-castilla-la-mancha-tv-alcala-de-henares':[autonomicas],
+ 'sintonizar-canal-sur-andalucia-astra':[autonomicas],
+ 'tdt-interferencias-4g-5g-laredo':['tdt-regleta-amplificador-mastil','tdt-se-corta-cuando-llueve'],
+ 'tdt-regleta-amplificador-mastil':['tdt-interferencias-4g-5g-laredo','tdt-se-corta-cuando-llueve'],
+ 'tdt-se-corta-cuando-llueve':['tdt-regleta-amplificador-mastil','tdt-interferencias-4g-5g-laredo'],
+ 'satelite-pierde-canales-dos-televisores':['sintonizar-canal-sur-andalucia-astra'],
+ 'antena-antes-reformar-tejado':['cambio-central-antena-guardar-configuracion'],
+ 'cambio-central-antena-guardar-configuracion':['antena-antes-reformar-tejado']
+};
 const ownPhotoURL=g=>'/assets/blog-fotos/'+g.casePhoto.file;
 const ownPhotoSource=g=>new URL('../src/blog-fotos/'+g.casePhoto.file,import.meta.url);
 const imageURL=g=>g.casePhoto?ownPhotoURL(g):g.photo?'/assets/galeria/'+g.photo:'';
@@ -28,6 +50,9 @@ export function validateBlog(entries=articles){
   assert(g.sections.length>=3&&g.sections.every(s=>s.title?.trim()&&s.paragraphs.length&&s.paragraphs.every(p=>p.trim())),g.slug);
   assert(g.sources.length&&g.sources.every(s=>s.name?.trim()&&new URL(s.url).protocol==='https:'),g.slug);
   assert(!Object.hasOwn(g,'scope')||g.scope==='general','Ámbito editorial desconocido: '+g.slug);
+  if(Object.hasOwn(g,'directos')){
+   assert(g.scope==='general'&&g.slug===autonomicas&&Array.isArray(g.directos)&&g.directos.length===officialDirectos.size&&new Set(g.directos.map(x=>x.url)).size===officialDirectos.size&&g.directos.every(x=>x.label?.trim()&&officialDirectos.has(x.url)),'Enlace al directo no autorizado: '+g.slug);
+  }
   if(g.scope==='general'){
    assert(['town','photo','case','casePhoto','caseTitle','help'].every(key=>!Object.hasOwn(g,key)),'Guía general sin ficha ni trabajo atribuido: '+g.slug);
    if(Object.hasOwn(g,'watch'))assert(g.watch?.label?.trim()&&g.watch.url===generalWatch,'Enlace al directo no autorizado: '+g.slug);
@@ -72,15 +97,28 @@ function layout({title,description,route,header,body,article}){
  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>${esc(title)}</title><meta name="description" content="${esc(description)}"><meta name="robots" content="noindex,nofollow"><link rel="canonical" href="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="${article?'article':'website'}"><meta property="og:site_name" content="Antenas Rapid"><meta name="theme-color" content="#222327"><link rel="icon" href="/favicon.ico"><link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"><link rel="stylesheet" href="/assets/site.css?v=typography-20261024">${css}<link rel="stylesheet" href="/assets/regional-contact.css?v=20261015"><script src="/assets/site.js?v=consulta-telefono-20261209" defer></script><script type="application/ld+json">${JSON.stringify(metadata).replace(/</g,'\\u003c')}</script></head><body class="rapid-editorial-page"><a class="skip" href="#contenido">Saltar al contenido</a>${header}<main id="contenido"><nav class="wrap blog-breadcrumb" aria-label="Ruta de navegación">${crumb}</nav>${body}</main>${renderFooter()}</body></html>`;
 }
 function indexBody(){
- return `<section class="blog-masthead"><div class="wrap"><p class="blog-kicker">Blog de Antenas Rapid</p><h1>Guías de antenas y televisión</h1><p>Qué probar cuando falla la señal, qué acordar antes de una obra y qué conviene dejar anotado en una instalación comunitaria.</p></div></section><section class="wrap blog-shelf" aria-labelledby="temas"><h2 id="temas">Guías para averías, obras y comunidades</h2><ul class="blog-grid">${articles.map(g=>`<li class="blog-card">${imageURL(g)?picture(g,{small:true}):''}<div class="blog-card-content"><p class="blog-kicker">${esc(g.category)}</p><h3><a href="${blogArticleRoute(g)}">${esc(g.title)}</a></h3><p>${esc(g.summary)}</p>${g.town?`<p class="blog-card-town">${imageURL(g)?'Trabajo ilustrado: ':''}${esc(g.town.name)}</p>`:''}</div></li>`).join('')}</ul></section>`;
+ const bySlug=new Map(articles.map(g=>[g.slug,g]));
+ const all=groups.flatMap(group=>group.slugs);
+ assert.equal(new Set(all).size,articles.length,'Grupo de guía duplicado o ausente');
+ assert(all.every(slug=>bySlug.has(slug))&&all.length===articles.length,'Grupo de guía incorrecto');
+ const card=g=>`<li class="blog-card">${imageURL(g)?picture(g,{small:true}):''}<div class="blog-card-content"><p class="blog-kicker">${esc(g.category)}</p><h3><a href="${blogArticleRoute(g)}">${esc(g.title)}</a></h3><p>${esc(g.summary)}</p>${g.town?`<p class="blog-card-town">${imageURL(g)?'Trabajo ilustrado: ':''}${esc(g.town.name)}</p>`:''}</div></li>`;
+ return `<section class="blog-masthead"><div class="wrap"><p class="blog-kicker">Blog de Antenas Rapid</p><h1>Guías de antenas y televisión</h1><p>Encuentra una respuesta según lo que necesitas: ver un canal, resolver un fallo de señal, preparar una instalación o mejorar la cobertura móvil.</p></div></section><nav class="wrap blog-contents" aria-label="Temas de las guías"><strong>Qué necesitas resolver</strong><ul>${groups.map(group=>`<li><a href="#${group.id}">${esc(group.title)}</a></li>`).join('')}</ul></nav>${groups.map(group=>`<section class="wrap blog-shelf" aria-labelledby="${group.id}"><h2 id="${group.id}">${esc(group.title)}</h2><ul class="blog-grid">${group.slugs.map(slug=>card(bySlug.get(slug))).join('')}</ul></section>`).join('')}`;
+}
+function related(g){
+ const slugs=relatedGuides[g.slug]??[];
+ if(!slugs.length)return '';
+ const bySlug=new Map(articles.map(a=>[a.slug,a]));
+ assert(slugs.every(slug=>bySlug.has(slug)&&slug!==g.slug),'Guía relacionada incorrecta');
+ return `<aside class="blog-contents" aria-label="Guías relacionadas"><strong>También te puede ayudar</strong><ul>${slugs.map(slug=>{const a=bySlug.get(slug);return `<li><a href="${blogArticleRoute(a)}">${esc(a.title)} →</a></li>`;}).join('')}</ul></aside>`;
 }
 function articleBody(g){
  const watch=g.watch?`<p><a href="${esc(g.watch.url)}">${esc(g.watch.label)} →</a></p>`:'';
+ const directos=g.directos?`<section class="blog-contents" aria-labelledby="directos-oficiales"><strong id="directos-oficiales">Ver la emisión oficial</strong><ul>${g.directos.map(x=>`<li><a href="${esc(x.url)}">${esc(x.label)} →</a></li>`).join('')}</ul><p>La disponibilidad puede variar según la programación y los derechos de emisión.</p></section>`:'';
  const help=g.help?`<p><a href="${esc(g.help.url)}">${esc(g.help.label)} →</a></p>`:'';
  const local=g.scope==='general'?'':g.casePhoto?`<aside class="blog-case" aria-labelledby="blog-caso">${picture(g)}<div><p class="blog-kicker">Trabajo de Antenas Rapid</p><h2 id="blog-caso">${esc(g.caseTitle)}</h2><p>${esc(g.case)}</p><a href="${g.town.path}#guia-rapid">Servicio de antenas en ${esc(g.town.name)} →</a></div></aside>`:
   g.photo?`<aside class="blog-case" aria-labelledby="blog-caso"><a href="${g.town.path}#galeria">${picture(g)}</a><div><p class="blog-kicker">Trabajo de Antenas Rapid</p><h2 id="blog-caso">${esc(g.town.name)}</h2><p>${esc(g.case)}</p><a href="${g.town.path}#galeria">Ver el trabajo y la ficha de ${esc(g.town.name)} →</a></div></aside>`:
   `<section class="blog-text" aria-labelledby="blog-local"><h2 id="blog-local">Si necesitas ayuda en ${esc(g.town.name)}</h2><p>Indica si antes veías CMM, si tienes antena propia o comunitaria y si alguien más del portal ha perdido el canal.</p><p><a href="${g.town.path}">Volver a la ficha de ${esc(g.town.name)} →</a></p></section>`;
- return `<article class="wrap blog-story"><p class="blog-kicker">${esc(g.category)} · Antenas Rapid</p><h1>${esc(g.title)}</h1><p class="blog-article-intro">${esc(g.intro)}</p>${watch}${g.casePhoto?local:''}<nav class="blog-contents" aria-label="En esta guía"><strong>En esta guía</strong><ol>${g.sections.map((s,i)=>`<li><a href="#paso-${i+1}">${esc(s.title)}</a></li>`).join('')}</ol></nav>${g.sections.map((s,i)=>`<section class="blog-text" id="paso-${i+1}"><h2>${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}${help}${g.casePhoto?'':local}<div class="blog-end"><a href="/blog/">← Todas las guías</a><a href="/#contacto">Consultar con Antenas Rapid →</a></div></article>`;
+ return `<article class="wrap blog-story"><p class="blog-kicker">${esc(g.category)} · Antenas Rapid</p><h1>${esc(g.title)}</h1><p class="blog-article-intro">${esc(g.intro)}</p>${watch}${directos}${g.casePhoto?local:''}<nav class="blog-contents" aria-label="En esta guía"><strong>En esta guía</strong><ol>${g.sections.map((s,i)=>`<li><a href="#paso-${i+1}">${esc(s.title)}</a></li>`).join('')}</ol></nav>${g.sections.map((s,i)=>`<section class="blog-text" id="paso-${i+1}"><h2>${esc(s.title)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}${help}${g.casePhoto?'':local}${related(g)}<div class="blog-end"><a href="/blog/">← Todas las guías</a><a href="/#contacto">Consultar con Antenas Rapid →</a></div></article>`;
 }
 function writePage(root,route,html){
  const file=path.join(root,route.slice(1),'index.html');
@@ -109,7 +147,7 @@ export function applyRapidBlog(root){
   const route=blogArticleRoute(g);
   writePage(root,route,layout({title:g.title+' | Antenas Rapid',description:g.description,route,header,article:g,body:articleBody(g)}));
  }
- const feature='<section class="section blog-home-link" id="guias-rapid"><div class="wrap"><p class="blog-kicker">Blog de Antenas Rapid</p><h2>Guías para resolver dudas antes de tocar la instalación</h2><p>En el blog encontrarás comprobaciones de señal, consejos para coordinar una obra y pautas para comunidades.</p><a href="/blog/">Ver las guías de Rapid →</a></div></section>';
+ const feature='<section class="section blog-home-link" id="guias-rapid"><div class="wrap"><p class="blog-kicker">Blog de Antenas Rapid</p><h2>Guías para resolver dudas antes de tocar la instalación</h2><p>En el blog encontrarás comprobaciones de señal, consejos para coordinar una obra y pautas para comunidades.</p><a href="/blog/">Ver las guías de Rapid →</a><a href="/blog/ver-canales-autonomicos-fuera-de-tu-comunidad/">Cómo ver los canales autonómicos fuera de tu comunidad →</a></div></section>';
  fs.writeFileSync(file,insertPanel(linkHeader(home),'guias-rapid',feature));
  const townGroups=Map.groupBy(articles.filter(g=>g.town),g=>g.town.file);
  for(const [townFile,group] of townGroups){

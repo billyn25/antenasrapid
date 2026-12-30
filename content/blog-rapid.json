@@ -1,5 +1,103 @@
 [
   {
+    "slug": "ver-canales-autonomicos-fuera-de-tu-comunidad",
+    "scope": "general",
+    "category": "Sintonización de televisión",
+    "label": "Canales autonómicos fuera de tu comunidad",
+    "title": "Cómo ver los canales autonómicos fuera de tu comunidad",
+    "description": "Cómo ver Canal Sur, Castilla-La Mancha TV, Telemadrid o ETB fuera de su comunidad: TDT, satélite en abierto, SAT-TDT y directos oficiales.",
+    "intro": "Si te has mudado o pasas unos días fuera de tu comunidad autónoma, no siempre podrás recuperar su canal regional con otra búsqueda de TDT. Antes de cambiar la antena, comprueba si el canal que buscas tiene un directo oficial por Internet o una versión disponible en abierto por satélite.",
+    "summary": "Encuentra la señal adecuada para ver tu televisión autonómica fuera de su zona habitual, sin confundir la TDT, el satélite y los directos de Internet.",
+    "directos": [
+      {
+        "label": "Castilla-La Mancha TV · CMMPlay",
+        "url": "https://www.cmmplay.es/live/469/Television"
+      },
+      {
+        "label": "Canal Sur · directo",
+        "url": "https://www.canalsur.es/television/directo-television/"
+      },
+      {
+        "label": "Telemadrid · directo",
+        "url": "https://www.telemadrid.es/emision-en-directo/"
+      },
+      {
+        "label": "ETB · directos de ETB ON",
+        "url": "https://etbon.eus/directos"
+      }
+    ],
+    "sections": [
+      {
+        "title": "1. Antes de resintonizar la TDT",
+        "paragraphs": [
+          "La antena terrestre recibe las señales que llegan a ese inmueble. En municipios limítrofes puede haber recepción de otra comunidad, pero no basta con seleccionar su nombre en el televisor: depende de la red emisora y de la señal real en la toma.",
+          "Si antes veías el canal en esa misma vivienda, anota si han desaparecido también otros canales y si sucede en varios televisores. Eso ayuda a separar una avería de antena de una diferencia de cobertura. Evita borrar la lista de canales repetidamente sin comprobar la instalación."
+        ]
+      },
+      {
+        "title": "2. Ver el canal por Internet desde otro lugar",
+        "paragraphs": [
+          "Prueba el directo oficial correspondiente en el navegador. Si puedes verlo ahí, ya tienes una vía que no necesita captar el canal autonómico por TDT. Algunos programas pueden tener restricciones de derechos y no coincidir con una emisión internacional.",
+          "CMMPlay permite acceder desde el navegador sin registro; sus aplicaciones móviles pueden pedir una cuenta. En una televisión compatible puedes enviar la imagen con Chromecast o AirPlay cuando el servicio y el equipo lo permitan. Otra opción es conectar un portátil al televisor mediante HDMI."
+        ]
+      },
+      {
+        "title": "3. Si tienes una parabólica: qué señal necesitas",
+        "paragraphs": [
+          "Una parabólica orientada a Astra 19,2° Este puede recibir canales libres de esa posición con un receptor compatible, pero no todos los canales regionales emiten allí en abierto. La versión internacional de un canal puede tener otra programación.",
+          "Por ejemplo, Canal Sur Andalucía dispone de señal libre en Astra. Comprueba el nombre exacto de servicio y la frecuencia de la guía específica. Que otro canal aparezca en una lista de satélite no significa que sea libre ni que lleguen todas las polaridades a la toma de una comunidad."
+        ]
+      },
+      {
+        "title": "4. ASTRA TV no es lo mismo que los canales libres",
+        "paragraphs": [
+          "ASTRA TV reúne canales de televisión mediante su propio sistema de acceso y condiciones de instalación. Su oferta autonómica está limitada a la comunidad del cliente. Comprueba las condiciones para tu domicilio antes de contratar o comprar un receptor.",
+          "SAT-TDT es una extensión complementaria de la cobertura terrestre para zonas de sombra a través de Hispasat. No es un paquete general para elegir cualquier canal autonómico: la activación del equipo y las emisiones regionales dependen de la zona y del servicio. Consulta si la vivienda reúne los requisitos."
+        ]
+      },
+      {
+        "title": "5. ¿Cómo elegir la solución para tu vivienda?",
+        "paragraphs": [
+          "Si tu objetivo es un programa concreto, empieza por el reproductor oficial del canal. Si lo quieres incorporar a la lista normal de la televisión, comprueba primero si la instalación es terrestre, de satélite individual o de satélite comunitario y si hay una emisión compatible.",
+          "Para consultar con un técnico, indica el canal exacto, tu municipio, si lo veías antes en esa vivienda y qué tomas tiene el televisor. Si es comunitaria, comenta también si los vecinos reciben el mismo canal. No necesitas cambiar la orientación de la antena ni abrir una cabecera para recoger estos datos."
+        ]
+      },
+      {
+        "title": "6. Si una emisión se corta o no aparece",
+        "paragraphs": [
+          "Si falla solo el directo de Internet, prueba otra página con la misma red o el reproductor oficial en otro dispositivo. Un corte allí no demuestra que la antena esté averiada. Si falla únicamente por satélite, compara otro canal de la misma instalación antes de resintonizar.",
+          "Cuando falta un canal terrestre que antes funcionaba, utiliza las comprobaciones de señal y consulta las frecuencias de referencia de tu localidad. La frecuencia planificada por provincia no certifica que llegue correctamente a tu toma."
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "name": "CMMPlay: preguntas frecuentes",
+        "url": "https://www.cmmplay.es/faq"
+      },
+      {
+        "name": "EITB: ETB1 y ETB2 en el entorno digital",
+        "url": "https://www.eitb.eus/es/grupo-eitb/detalle/10179457/etb1-y-etb2-culminan-su-adaptacion-al-entorno-digital-y-lanzan-sus-versiones-digitales-etb1-on-y-etb2-on/"
+      },
+      {
+        "name": "Telemadrid: dónde ver la emisión",
+        "url": "https://www.telemadrid.es/donde-ver-telemadrid/"
+      },
+      {
+        "name": "SES: servicios en Astra",
+        "url": "https://astra.de/tv-radio-mehr/senderuebersicht?filter%5Borbital_position%5D=19.20&filter%5Bquality%5D=&filter%5Bservice_type%5D=&layout=list&more_filters=no&page=3&text_search_input="
+      },
+      {
+        "name": "ASTRA TV: lista de canales",
+        "url": "https://www.astratv.es/lista-de-canales"
+      },
+      {
+        "name": "Ministerio: cobertura satelital TDT",
+        "url": "https://television.digital.gob.es/television-digital/tdt/sattdt"
+      }
+    ]
+  },
+  {
     "slug": "instalacion-antenas-tdt-satelite-torreta-nates-voto",
     "category": "Instalaciones de antenas",
     "label": "Torreta TDT y satélite en Nates",
@@ -313,86 +411,233 @@
     "description": "Cómo comprobar si una regleta está cortando la alimentación del amplificador de antena y qué contar al técnico sin desmontar nada.",
     "intro": "Si una televisión del dormitorio pierde la TDT justo al apagar la regleta del salón, el problema puede estar en la alimentación de la antena. Algunas instalaciones tienen una fuente de corriente junto a uno de los televisores: aunque parezca un accesorio de ese aparato, alimenta por el cable coaxial el amplificador que da señal a otras tomas.",
     "summary": "Si falla otra toma justo al apagar la regleta, averigua qué equipos se quedan sin corriente antes de resintonizar.",
-    "town": {"name":"Ciudad Rodrigo","path":"/antenas-salamanca/ciudad-rodrigo","file":"Antenas-Salamanca/ciudad-rodrigo.html","lead":"Si al apagar una regleta del salón se pierde la TDT en otro cuarto, fíjate en qué aparatos se apagan junto al televisor."},
-    "photo":"renovacion-antena-previo-fuente-ciudad-rodrigo.webp",
-    "case":"En este trabajo de Ciudad Rodrigo sustituimos la antena, el previo de mástil y la fuente de alimentación. La foto muestra el equipo exterior. No documenta un corte por regleta: ilustra que la parte exterior y su alimentación son elementos distintos.",
-    "sections":[
-      {"title":"Comprueba qué apagas exactamente","paragraphs":["Deja la regleta encendida y apaga el televisor del salón con su mando. En el otro televisor, elige un canal de TDT y deja la misma entrada seleccionada. Si sigue viéndose, pero pierde la señal al apagar normalmente la regleta, anota la diferencia. Si la regleta alimenta un equipo que no reconoces o no es seguro interrumpir, omite esa prueba.","Busca, sin mover muebles pesados ni retirar tapas, si hay una caja pequeña conectada a la corriente y al cable de antena. Si su etiqueta está a la vista, apunta la marca y la referencia. Una luz apagada ayuda a localizar qué dejó de recibir corriente, pero no demuestra por sí sola que la fuente esté averiada."]},
-      {"title":"Qué significa el resultado","paragraphs":["Si vuelve la señal en cuanto se restablece la corriente, conserva ese dato: permite comprobar primero la alimentación. Si solo falla el televisor conectado a la regleta, revisa si también se ha apagado su receptor externo; no es la misma pista que perder la TDT en otro cuarto con su televisor encendido.","Si la señal sigue mal con la regleta encendida o el fallo aparece sin que nadie toque nada, la prueba no confirma la causa. Anota si afecta a todas las tomas o solo a una. No cambies la fuente por otra que simplemente tenga el mismo conector: la tensión y la compatibilidad dependen del equipo."]},
-      {"title":"El dato que ahorra tiempo en la visita","paragraphs":["Facilita una secuencia concreta: «En el dormitorio veo el canal; apago el televisor del salón con el mando y sigue; apago la regleta y desaparece». Añade si la imagen vuelve al encenderla. Con esa pista se puede revisar qué alimenta la instalación y dónde se pierde la señal, sin empezar por borrar la lista de canales ni subir al tejado."]}
+    "town": {
+      "name": "Ciudad Rodrigo",
+      "path": "/antenas-salamanca/ciudad-rodrigo",
+      "file": "Antenas-Salamanca/ciudad-rodrigo.html",
+      "lead": "Si al apagar una regleta del salón se pierde la TDT en otro cuarto, fíjate en qué aparatos se apagan junto al televisor."
+    },
+    "photo": "renovacion-antena-previo-fuente-ciudad-rodrigo.webp",
+    "case": "En este trabajo de Ciudad Rodrigo sustituimos la antena, el previo de mástil y la fuente de alimentación. La foto muestra el equipo exterior. No documenta un corte por regleta: ilustra que la parte exterior y su alimentación son elementos distintos.",
+    "sections": [
+      {
+        "title": "Comprueba qué apagas exactamente",
+        "paragraphs": [
+          "Deja la regleta encendida y apaga el televisor del salón con su mando. En el otro televisor, elige un canal de TDT y deja la misma entrada seleccionada. Si sigue viéndose, pero pierde la señal al apagar normalmente la regleta, anota la diferencia. Si la regleta alimenta un equipo que no reconoces o no es seguro interrumpir, omite esa prueba.",
+          "Busca, sin mover muebles pesados ni retirar tapas, si hay una caja pequeña conectada a la corriente y al cable de antena. Si su etiqueta está a la vista, apunta la marca y la referencia. Una luz apagada ayuda a localizar qué dejó de recibir corriente, pero no demuestra por sí sola que la fuente esté averiada."
+        ]
+      },
+      {
+        "title": "Qué significa el resultado",
+        "paragraphs": [
+          "Si vuelve la señal en cuanto se restablece la corriente, conserva ese dato: permite comprobar primero la alimentación. Si solo falla el televisor conectado a la regleta, revisa si también se ha apagado su receptor externo; no es la misma pista que perder la TDT en otro cuarto con su televisor encendido.",
+          "Si la señal sigue mal con la regleta encendida o el fallo aparece sin que nadie toque nada, la prueba no confirma la causa. Anota si afecta a todas las tomas o solo a una. No cambies la fuente por otra que simplemente tenga el mismo conector: la tensión y la compatibilidad dependen del equipo."
+        ]
+      },
+      {
+        "title": "El dato que ahorra tiempo en la visita",
+        "paragraphs": [
+          "Facilita una secuencia concreta: «En el dormitorio veo el canal; apago el televisor del salón con el mando y sigue; apago la regleta y desaparece». Añade si la imagen vuelve al encenderla. Con esa pista se puede revisar qué alimenta la instalación y dónde se pierde la señal, sin empezar por borrar la lista de canales ni subir al tejado."
+        ]
+      }
     ],
-    "sources":[{"name":"Televés: cómo se alimentan los amplificadores de mástil","url":"https://www.televes.com/lm/distribucion-tv/filtrado-y-amplificacion/amplificadores-de-mastil.html"},{"name":"Televés: fuentes de alimentación y reparto a varias tomas","url":"https://www.televes.com/es/distribucion-tv/filtrado-y-amplificacion/fuentes-de-alimentacion-de-vivienda.html"}]
+    "sources": [
+      {
+        "name": "Televés: cómo se alimentan los amplificadores de mástil",
+        "url": "https://www.televes.com/lm/distribucion-tv/filtrado-y-amplificacion/amplificadores-de-mastil.html"
+      },
+      {
+        "name": "Televés: fuentes de alimentación y reparto a varias tomas",
+        "url": "https://www.televes.com/es/distribucion-tv/filtrado-y-amplificacion/fuentes-de-alimentacion-de-vivienda.html"
+      }
+    ]
   },
   {
-    "slug":"antena-antes-reformar-tejado",
-    "category":"Obras y mantenimiento",
-    "label":"Antes de una obra",
-    "title":"Vais a rehacer el tejado: qué acordar antes de mover la antena",
-    "description":"Un plan para coordinar al tejador y al antenista antes de mover el mástil, cerrar el paso del cable y devolver el servicio.",
-    "intro":"Si la obra del tejado obliga a quitar o mover el mástil, acordad con el tejador y el antenista qué se conserva, cuándo se interrumpe la televisión y dónde quedará la salida del cable. La conversación importante es antes de cerrar la cubierta, no cuando se retiran los andamios.",
-    "summary":"Decidid quién desmonta, por dónde pasa el cable y quién comprueba la señal antes de retirar el acceso de obra.",
-    "town":{"name":"Puebla de Sanabria","path":"/antenas-zamora/puebla-de-sanabria","file":"Antenas-Zamora/puebla-de-sanabria.html","lead":"Si la reforma de una cubierta obliga a mover el mástil, conviene acordar el nuevo soporte y el paso del cable mientras sigue abierto el acceso de obra."},
-    "photo":"antena-mastil-puebla-de-sanabria.webp",
-    "case":"En Puebla de Sanabria sustituimos mástil, antena y amplificador. La foto muestra la instalación anterior. No fue una obra de cubierta documentada: la imagen ayuda a reconocer qué elementos quedan en el exterior.",
-    "sections":[
-      {"title":"Antes de desmontar: inventario y corte previsto","paragraphs":["Pedid al antenista que identifique qué elementos dan servicio y a quién: TDT, satélite u otra instalación que comparta soporte, si la hay. Anotad qué equipos se conservan y qué tomas ya fallaban. Una foto hecha desde un lugar seguro y el nombre del responsable de la instalación son más útiles que dejarlo todo para el día de la retirada.","Acordad en qué jornada se quedará sin señal la vivienda o el edificio, quién la restablecerá y cómo se avisará a los vecinos. Si se plantea una solución temporal, que su viabilidad quede confirmada antes de anunciarla."]},
-      {"title":"Antes de cerrar: soporte, paso y acceso","paragraphs":["Dejad por escrito dónde se podrá fijar el nuevo soporte y quién rematará el paso del cable sin comprometer la impermeabilización. Evitad que una conexión que necesitará revisión quede enterrada tras el acabado. Si la ubicación cambia, el antenista debe comprobar que desde allí se puede recibir la señal prevista.","Si intervienen dos empresas, no deis por supuesto que una incluye el trabajo de la otra. Separad en el presupuesto retirar, recolocar, rematar, orientar y comprobar. El propietario no necesita subir a la cubierta ni manipular el mástil para preparar estas decisiones."]},
-      {"title":"Antes de retirar el acceso de obra: la entrega","paragraphs":["Acordad una comprobación conjunta mientras aún sea viable corregir un paso de cable o una fijación. Verificad con el técnico los servicios que existían antes y al menos una toma representativa; si hay varios ramales, fijad qué puntos se probarán. Guardad una foto o croquis sencillo del recorrido final, la ubicación de los equipos y qué parte queda a cargo de cada profesional.","Si aparece un fallo antes de cerrar la cubierta, no lo deis por resuelto porque una sola televisión encuentre canales. Avisad a quien coordina la obra y dejad el punto pendiente por escrito."]}
+    "slug": "antena-antes-reformar-tejado",
+    "category": "Obras y mantenimiento",
+    "label": "Antes de una obra",
+    "title": "Vais a rehacer el tejado: qué acordar antes de mover la antena",
+    "description": "Un plan para coordinar al tejador y al antenista antes de mover el mástil, cerrar el paso del cable y devolver el servicio.",
+    "intro": "Si la obra del tejado obliga a quitar o mover el mástil, acordad con el tejador y el antenista qué se conserva, cuándo se interrumpe la televisión y dónde quedará la salida del cable. La conversación importante es antes de cerrar la cubierta, no cuando se retiran los andamios.",
+    "summary": "Decidid quién desmonta, por dónde pasa el cable y quién comprueba la señal antes de retirar el acceso de obra.",
+    "town": {
+      "name": "Puebla de Sanabria",
+      "path": "/antenas-zamora/puebla-de-sanabria",
+      "file": "Antenas-Zamora/puebla-de-sanabria.html",
+      "lead": "Si la reforma de una cubierta obliga a mover el mástil, conviene acordar el nuevo soporte y el paso del cable mientras sigue abierto el acceso de obra."
+    },
+    "photo": "antena-mastil-puebla-de-sanabria.webp",
+    "case": "En Puebla de Sanabria sustituimos mástil, antena y amplificador. La foto muestra la instalación anterior. No fue una obra de cubierta documentada: la imagen ayuda a reconocer qué elementos quedan en el exterior.",
+    "sections": [
+      {
+        "title": "Antes de desmontar: inventario y corte previsto",
+        "paragraphs": [
+          "Pedid al antenista que identifique qué elementos dan servicio y a quién: TDT, satélite u otra instalación que comparta soporte, si la hay. Anotad qué equipos se conservan y qué tomas ya fallaban. Una foto hecha desde un lugar seguro y el nombre del responsable de la instalación son más útiles que dejarlo todo para el día de la retirada.",
+          "Acordad en qué jornada se quedará sin señal la vivienda o el edificio, quién la restablecerá y cómo se avisará a los vecinos. Si se plantea una solución temporal, que su viabilidad quede confirmada antes de anunciarla."
+        ]
+      },
+      {
+        "title": "Antes de cerrar: soporte, paso y acceso",
+        "paragraphs": [
+          "Dejad por escrito dónde se podrá fijar el nuevo soporte y quién rematará el paso del cable sin comprometer la impermeabilización. Evitad que una conexión que necesitará revisión quede enterrada tras el acabado. Si la ubicación cambia, el antenista debe comprobar que desde allí se puede recibir la señal prevista.",
+          "Si intervienen dos empresas, no deis por supuesto que una incluye el trabajo de la otra. Separad en el presupuesto retirar, recolocar, rematar, orientar y comprobar. El propietario no necesita subir a la cubierta ni manipular el mástil para preparar estas decisiones."
+        ]
+      },
+      {
+        "title": "Antes de retirar el acceso de obra: la entrega",
+        "paragraphs": [
+          "Acordad una comprobación conjunta mientras aún sea viable corregir un paso de cable o una fijación. Verificad con el técnico los servicios que existían antes y al menos una toma representativa; si hay varios ramales, fijad qué puntos se probarán. Guardad una foto o croquis sencillo del recorrido final, la ubicación de los equipos y qué parte queda a cargo de cada profesional.",
+          "Si aparece un fallo antes de cerrar la cubierta, no lo deis por resuelto porque una sola televisión encuentre canales. Avisad a quien coordina la obra y dejad el punto pendiente por escrito."
+        ]
+      }
     ],
-    "sources":[{"name":"BOE: reglamento de infraestructuras comunes de telecomunicaciones (anexo III)","url":"https://www.boe.es/buscar/act.php?id=BOE-A-2011-5834"}]
+    "sources": [
+      {
+        "name": "BOE: reglamento de infraestructuras comunes de telecomunicaciones (anexo III)",
+        "url": "https://www.boe.es/buscar/act.php?id=BOE-A-2011-5834"
+      }
+    ]
   },
   {
-    "slug":"cambio-central-antena-guardar-configuracion",
-    "category":"Comunidades de vecinos",
-    "label":"Cabeceras de TDT",
-    "title":"Qué conviene guardar antes de cambiar la central de antena de una comunidad",
-    "description":"Una ficha de relevo para el administrador: servicios que tiene el edificio, referencia de la central y configuración, si se puede recuperar.",
-    "intro":"Antes de sustituir la central de antena, pedid al técnico que deje constancia de qué servicios llegan a las viviendas y, si el equipo aún responde y lo permite, que guarde su configuración. Eso evita que la comunidad dependa de la memoria de una sola persona cuando haya que volver a intervenir.",
-    "summary":"Preparad una ficha de relevo para que el siguiente técnico sepa qué señales y ajustes existían antes de la intervención.",
-    "town":{"name":"Ocaña","path":"/antenas-toledo/ocana","file":"Antenas-Toledo/ocana.html","lead":"Si la comunidad va a sustituir una central programable, conviene dejar anotados los servicios que distribuye y preguntar si se pueden recuperar sus ajustes."},
-    "photo":"central-televes-avant-12-ocana.webp",
-    "case":"La foto de Ocaña muestra una central programable Televés AVANT 12 dentro del armario de televisión. No acredita que allí se exportara una configuración ni permite saber qué canales llegan a cada vivienda.",
-    "sections":[
-      {"title":"Primero: dejar por escrito qué hay que conservar","paragraphs":["Indicad si la instalación distribuye solo TDT o también tiene algún servicio adicional, y si todos los portales reciben lo mismo. Si un vecino recibe satélite por su propia parabólica, anotadlo aparte: eso no significa que el satélite pase por la central del edificio.","Pedid al técnico que anote modelo y referencia, qué entradas se utilizan y qué servicios deben mantenerse. Si la central ya no arranca, una foto del frontal o de las etiquetas y la última documentación disponible siguen siendo útiles. No pidáis a un vecino que abra el armario o desconecte cables para conseguirlas."]},
-      {"title":"Una copia de los ajustes no es una medición","paragraphs":["En equipos compatibles, el instalador puede guardar un archivo con la configuración. Por ejemplo, Televés documenta el guardado y la carga de configuraciones en su AVANT 12 mediante ASuite. Pedid la copia fechada e identificada con el equipo si se puede obtener, y guardadla con el parte del edificio.","Ese archivo refleja ajustes. No dice por sí mismo cómo se ve la televisión ni si la señal llega bien a la vivienda más alejada. Tampoco se debe cargar a ciegas en otro equipo: el instalador tiene que comprobar compatibilidad, señales y condiciones de recepción antes de reutilizarlo."]},
-      {"title":"Qué guardar junto al parte de la nueva central","paragraphs":["Dejad una ficha corta que pueda conservar el administrador: fecha, equipo retirado y equipo instalado, servicios mantenidos, dónde se midió y qué quedó pendiente. Si el mismo archivo describe la configuración nueva, marcad cuál es el anterior y cuál se dejó en servicio.","Si la antigua central no era legible, anotadlo en vez de dar por hecha la copia. La puesta en marcha se puede documentar con el inventario actual y con las comprobaciones que permita el acceso."]}
+    "slug": "cambio-central-antena-guardar-configuracion",
+    "category": "Comunidades de vecinos",
+    "label": "Cabeceras de TDT",
+    "title": "Qué conviene guardar antes de cambiar la central de antena de una comunidad",
+    "description": "Una ficha de relevo para el administrador: servicios que tiene el edificio, referencia de la central y configuración, si se puede recuperar.",
+    "intro": "Antes de sustituir la central de antena, pedid al técnico que deje constancia de qué servicios llegan a las viviendas y, si el equipo aún responde y lo permite, que guarde su configuración. Eso evita que la comunidad dependa de la memoria de una sola persona cuando haya que volver a intervenir.",
+    "summary": "Preparad una ficha de relevo para que el siguiente técnico sepa qué señales y ajustes existían antes de la intervención.",
+    "town": {
+      "name": "Ocaña",
+      "path": "/antenas-toledo/ocana",
+      "file": "Antenas-Toledo/ocana.html",
+      "lead": "Si la comunidad va a sustituir una central programable, conviene dejar anotados los servicios que distribuye y preguntar si se pueden recuperar sus ajustes."
+    },
+    "photo": "central-televes-avant-12-ocana.webp",
+    "case": "La foto de Ocaña muestra una central programable Televés AVANT 12 dentro del armario de televisión. No acredita que allí se exportara una configuración ni permite saber qué canales llegan a cada vivienda.",
+    "sections": [
+      {
+        "title": "Primero: dejar por escrito qué hay que conservar",
+        "paragraphs": [
+          "Indicad si la instalación distribuye solo TDT o también tiene algún servicio adicional, y si todos los portales reciben lo mismo. Si un vecino recibe satélite por su propia parabólica, anotadlo aparte: eso no significa que el satélite pase por la central del edificio.",
+          "Pedid al técnico que anote modelo y referencia, qué entradas se utilizan y qué servicios deben mantenerse. Si la central ya no arranca, una foto del frontal o de las etiquetas y la última documentación disponible siguen siendo útiles. No pidáis a un vecino que abra el armario o desconecte cables para conseguirlas."
+        ]
+      },
+      {
+        "title": "Una copia de los ajustes no es una medición",
+        "paragraphs": [
+          "En equipos compatibles, el instalador puede guardar un archivo con la configuración. Por ejemplo, Televés documenta el guardado y la carga de configuraciones en su AVANT 12 mediante ASuite. Pedid la copia fechada e identificada con el equipo si se puede obtener, y guardadla con el parte del edificio.",
+          "Ese archivo refleja ajustes. No dice por sí mismo cómo se ve la televisión ni si la señal llega bien a la vivienda más alejada. Tampoco se debe cargar a ciegas en otro equipo: el instalador tiene que comprobar compatibilidad, señales y condiciones de recepción antes de reutilizarlo."
+        ]
+      },
+      {
+        "title": "Qué guardar junto al parte de la nueva central",
+        "paragraphs": [
+          "Dejad una ficha corta que pueda conservar el administrador: fecha, equipo retirado y equipo instalado, servicios mantenidos, dónde se midió y qué quedó pendiente. Si el mismo archivo describe la configuración nueva, marcad cuál es el anterior y cuál se dejó en servicio.",
+          "Si la antigua central no era legible, anotadlo en vez de dar por hecha la copia. La puesta en marcha se puede documentar con el inventario actual y con las comprobaciones que permita el acceso."
+        ]
+      }
     ],
-    "sources":[{"name":"Televés: guardado y carga de configuraciones en una AVANT 12","url":"https://www.televes.com/es/532201-central-programable-avant-12-para-terrestre-32-filtros-digitales-y-programacion-mediante-asuite-bluetoothr.html"}]
+    "sources": [
+      {
+        "name": "Televés: guardado y carga de configuraciones en una AVANT 12",
+        "url": "https://www.televes.com/es/532201-central-programable-avant-12-para-terrestre-32-filtros-digitales-y-programacion-mediante-asuite-bluetoothr.html"
+      }
+    ]
   },
   {
-    "slug":"tdt-se-corta-cuando-llueve",
-    "category":"Averías de televisión",
-    "label":"Cortes con lluvia",
-    "title":"La TDT se corta cuando llueve: qué comprobar desde casa",
-    "description":"Si la TDT se pixela con la lluvia, compara tomas, canales y horarios para orientar la revisión del cable y la antena.",
-    "intro":"Si la TDT se pixela al llover y vuelve cuando escampa, apunta qué ocurre antes de tocar nada. Saber cuándo empieza el corte y a qué tomas afecta ayuda a decidir si conviene revisar primero el cable de una habitación o la instalación que comparten varios televisores.",
-    "summary":"Compara la misma emisión en dos tomas y anota si el corte coincide con lluvia, viento o las horas posteriores.",
-    "town":{"name":"Mieres","path":"/antenas-asturias/mieres","file":"Antenas-Asturias/mieres.html","lead":"Si los cortes de TDT coinciden con la lluvia, anota cuánto tarda en volver la imagen y comprueba si fallan varias tomas. Esos datos ayudan a orientar la revisión del cable exterior."},
-    "photo":"cambio-cable-exterior-tdt-mieres.webp",
-    "case":"En un trabajo de Antenas Rapid en Mieres sustituimos el cable por coaxial de exterior y revisamos la instalación de TDT. La foto muestra el mástil y el recorrido del cableado en la cubierta.",
-    "sections":[
-      {"title":"Comprueba qué televisores fallan a la vez","paragraphs":["Durante el corte, pon el mismo canal de TDT en dos televisores conectados a tomas distintas, si tienes esa posibilidad. Anota si ambas imágenes se congelan a la vez. Si falla solo una toma, puedes probar otro cable corto entre el televisor y la pared. En un edificio con antena colectiva, pregunta también a un vecino si le falla el mismo canal.","Guarda el canal en la lista y compara su imagen cuando vuelva el buen tiempo. Borrar la lista durante el corte puede dejar fuera servicios que el televisor no consigue detectar en ese momento."]},
-      {"title":"Anota cuándo empieza y cuándo se recupera la señal","paragraphs":["Indica si el corte empieza al caer las primeras gotas, tras un rato de lluvia o con las rachas de viento. Anota cuánto tarda en volver la imagen y qué canales fallan. Si puedes, guarda una foto del aviso del televisor y apunta la hora.","Ese patrón orienta la visita. El agua puede entrar por un conector expuesto o seguir el recorrido del cable hasta un equipo exterior. Una instalación con poca señal también puede fallar de forma intermitente. Para localizar el origen hace falta comprobar el estado de los elementos y medir la recepción."]},
-      {"title":"Qué pedir que revisen en la visita","paragraphs":["Entrega la lista de canales y tomas afectadas. Si el fallo se reproduce en varias tomas, pide que comprueben el tramo común, los conectores exteriores y, si lo hay, el amplificador de mástil. Conviene comparar la señal en la entrada de la instalación y en una toma afectada antes de decidir qué pieza cambiar.","Si se sustituye un tramo exterior, pide que revisen cómo se protege el conector y cómo evacúa el agua el cable antes de llegar al equipo. La revisión de la cubierta y el mástil corresponde al instalador."]}
+    "slug": "tdt-se-corta-cuando-llueve",
+    "category": "Averías de televisión",
+    "label": "Cortes con lluvia",
+    "title": "La TDT se corta cuando llueve: qué comprobar desde casa",
+    "description": "Si la TDT se pixela con la lluvia, compara tomas, canales y horarios para orientar la revisión del cable y la antena.",
+    "intro": "Si la TDT se pixela al llover y vuelve cuando escampa, apunta qué ocurre antes de tocar nada. Saber cuándo empieza el corte y a qué tomas afecta ayuda a decidir si conviene revisar primero el cable de una habitación o la instalación que comparten varios televisores.",
+    "summary": "Compara la misma emisión en dos tomas y anota si el corte coincide con lluvia, viento o las horas posteriores.",
+    "town": {
+      "name": "Mieres",
+      "path": "/antenas-asturias/mieres",
+      "file": "Antenas-Asturias/mieres.html",
+      "lead": "Si los cortes de TDT coinciden con la lluvia, anota cuánto tarda en volver la imagen y comprueba si fallan varias tomas. Esos datos ayudan a orientar la revisión del cable exterior."
+    },
+    "photo": "cambio-cable-exterior-tdt-mieres.webp",
+    "case": "En un trabajo de Antenas Rapid en Mieres sustituimos el cable por coaxial de exterior y revisamos la instalación de TDT. La foto muestra el mástil y el recorrido del cableado en la cubierta.",
+    "sections": [
+      {
+        "title": "Comprueba qué televisores fallan a la vez",
+        "paragraphs": [
+          "Durante el corte, pon el mismo canal de TDT en dos televisores conectados a tomas distintas, si tienes esa posibilidad. Anota si ambas imágenes se congelan a la vez. Si falla solo una toma, puedes probar otro cable corto entre el televisor y la pared. En un edificio con antena colectiva, pregunta también a un vecino si le falla el mismo canal.",
+          "Guarda el canal en la lista y compara su imagen cuando vuelva el buen tiempo. Borrar la lista durante el corte puede dejar fuera servicios que el televisor no consigue detectar en ese momento."
+        ]
+      },
+      {
+        "title": "Anota cuándo empieza y cuándo se recupera la señal",
+        "paragraphs": [
+          "Indica si el corte empieza al caer las primeras gotas, tras un rato de lluvia o con las rachas de viento. Anota cuánto tarda en volver la imagen y qué canales fallan. Si puedes, guarda una foto del aviso del televisor y apunta la hora.",
+          "Ese patrón orienta la visita. El agua puede entrar por un conector expuesto o seguir el recorrido del cable hasta un equipo exterior. Una instalación con poca señal también puede fallar de forma intermitente. Para localizar el origen hace falta comprobar el estado de los elementos y medir la recepción."
+        ]
+      },
+      {
+        "title": "Qué pedir que revisen en la visita",
+        "paragraphs": [
+          "Entrega la lista de canales y tomas afectadas. Si el fallo se reproduce en varias tomas, pide que comprueben el tramo común, los conectores exteriores y, si lo hay, el amplificador de mástil. Conviene comparar la señal en la entrada de la instalación y en una toma afectada antes de decidir qué pieza cambiar.",
+          "Si se sustituye un tramo exterior, pide que revisen cómo se protege el conector y cómo evacúa el agua el cable antes de llegar al equipo. La revisión de la cubierta y el mástil corresponde al instalador."
+        ]
+      }
     ],
-    "sources":[{"name":"Televés: entrada de agua por conexiones exteriores y recorrido del cable","url":"https://www.televes.com/es/faqs?page=5"}]
+    "sources": [
+      {
+        "name": "Televés: entrada de agua por conexiones exteriores y recorrido del cable",
+        "url": "https://www.televes.com/es/faqs?page=5"
+      }
+    ]
   },
   {
-    "slug":"satelite-pierde-canales-dos-televisores",
-    "category":"Recepción por satélite",
-    "label":"Dos receptores",
-    "title":"Al cambiar de canal por satélite en una habitación, la otra pierde señal",
-    "description":"Prueba dos receptores en la misma parabólica y averigua qué datos necesita el instalador para que cada habitación pueda elegir sus canales.",
-    "intro":"En el salón se ve bien el satélite. Cambias de canal en el dormitorio y la imagen del salón se corta. Si se repite al elegir los mismos canales, apunta esa combinación. Le dice al instalador mucho más sobre el reparto de la parabólica que una búsqueda nueva de canales.",
-    "summary":"Comprueba qué combinación de canales provoca el corte y qué opciones permiten usar dos receptores a la vez.",
-    "town":{"name":"Lekeitio","path":"/antenas-bizkaia/lekeitio","file":"Antenas-Bizkaia/lekeitio.html","lead":"Si quieres aprovechar una parabólica como la de la foto en dos habitaciones, comprueba cómo llega la señal a cada receptor antes de añadir la segunda toma."},
-    "photo":"antenas-tdt-parabolica-astra-lekeitio.webp",
-    "case":"En Lekeitio instalamos dos antenas terrestres y una parabólica orientada a Astra. En la foto se distingue el equipo de satélite. La prueba de las dos habitaciones se puede aplicar a otras instalaciones y depende de cómo se haya repartido la señal en el interior.",
-    "sections":[
-      {"title":"Deja un canal fijo en el salón y cambia solo el del dormitorio","paragraphs":["Elige en el salón un canal de satélite que normalmente se vea. En el dormitorio cambia entre dos canales que ya tengas guardados, manteniendo encendidos ambos receptores. Anota qué canal hace que se corte el del salón y si la imagen vuelve al regresar al anterior. Si es posible, prueba también al revés.","Fíjate en el aviso de pantalla. Un mensaje de falta de señal durante esa combinación orienta la revisión de la instalación. Si aparece «canal codificado» siempre, incluso cuando el segundo receptor está fuera de uso, conviene comprobar antes la suscripción o el equipo con el que se intenta ver el canal."]},
-      {"title":"Qué puede pasar cuando ambos receptores comparten una salida","paragraphs":["En una instalación convencional, el receptor pide a la pieza situada en el brazo de la parabólica, el LNB, una combinación de banda y polarización. Dos receptores conectados mediante un repartidor a la misma salida pueden funcionar mientras pidan la misma combinación. Si uno cambia a un canal que necesita otra, el otro puede quedarse sin señal.","Por eso hay instalaciones en las que las dos habitaciones parecen funcionar bien con una lista de canales concreta y el fallo aparece al cambiar de programa. Anota también si el corte empezó después de añadir una toma, un receptor o un repartidor."]},
-      {"title":"Qué solución pedir para ver canales distintos a la vez","paragraphs":["Si es una parabólica individual y se puede pasar otro coaxial, pide que comprueben si hay una salida independiente para cada receptor, por ejemplo con un LNB de dos salidas. En una instalación comunitaria, el instalador debe identificar primero qué tipo de distribución llega a la vivienda y qué partes puede adaptar.","Si solo se puede aprovechar un coaxial, pregunta si el sistema puede trabajar con SCR o Unicable. Depende de la compatibilidad de la instalación y de los receptores. En ese sistema cada sintonizador debe usar su propia banda de usuario. Para la prueba final, dejad los dos equipos funcionando y repetid la combinación que provocaba el fallo."]}
+    "slug": "satelite-pierde-canales-dos-televisores",
+    "category": "Recepción por satélite",
+    "label": "Dos receptores",
+    "title": "Al cambiar de canal por satélite en una habitación, la otra pierde señal",
+    "description": "Prueba dos receptores en la misma parabólica y averigua qué datos necesita el instalador para que cada habitación pueda elegir sus canales.",
+    "intro": "En el salón se ve bien el satélite. Cambias de canal en el dormitorio y la imagen del salón se corta. Si se repite al elegir los mismos canales, apunta esa combinación. Le dice al instalador mucho más sobre el reparto de la parabólica que una búsqueda nueva de canales.",
+    "summary": "Comprueba qué combinación de canales provoca el corte y qué opciones permiten usar dos receptores a la vez.",
+    "town": {
+      "name": "Lekeitio",
+      "path": "/antenas-bizkaia/lekeitio",
+      "file": "Antenas-Bizkaia/lekeitio.html",
+      "lead": "Si quieres aprovechar una parabólica como la de la foto en dos habitaciones, comprueba cómo llega la señal a cada receptor antes de añadir la segunda toma."
+    },
+    "photo": "antenas-tdt-parabolica-astra-lekeitio.webp",
+    "case": "En Lekeitio instalamos dos antenas terrestres y una parabólica orientada a Astra. En la foto se distingue el equipo de satélite. La prueba de las dos habitaciones se puede aplicar a otras instalaciones y depende de cómo se haya repartido la señal en el interior.",
+    "sections": [
+      {
+        "title": "Deja un canal fijo en el salón y cambia solo el del dormitorio",
+        "paragraphs": [
+          "Elige en el salón un canal de satélite que normalmente se vea. En el dormitorio cambia entre dos canales que ya tengas guardados, manteniendo encendidos ambos receptores. Anota qué canal hace que se corte el del salón y si la imagen vuelve al regresar al anterior. Si es posible, prueba también al revés.",
+          "Fíjate en el aviso de pantalla. Un mensaje de falta de señal durante esa combinación orienta la revisión de la instalación. Si aparece «canal codificado» siempre, incluso cuando el segundo receptor está fuera de uso, conviene comprobar antes la suscripción o el equipo con el que se intenta ver el canal."
+        ]
+      },
+      {
+        "title": "Qué puede pasar cuando ambos receptores comparten una salida",
+        "paragraphs": [
+          "En una instalación convencional, el receptor pide a la pieza situada en el brazo de la parabólica, el LNB, una combinación de banda y polarización. Dos receptores conectados mediante un repartidor a la misma salida pueden funcionar mientras pidan la misma combinación. Si uno cambia a un canal que necesita otra, el otro puede quedarse sin señal.",
+          "Por eso hay instalaciones en las que las dos habitaciones parecen funcionar bien con una lista de canales concreta y el fallo aparece al cambiar de programa. Anota también si el corte empezó después de añadir una toma, un receptor o un repartidor."
+        ]
+      },
+      {
+        "title": "Qué solución pedir para ver canales distintos a la vez",
+        "paragraphs": [
+          "Si es una parabólica individual y se puede pasar otro coaxial, pide que comprueben si hay una salida independiente para cada receptor, por ejemplo con un LNB de dos salidas. En una instalación comunitaria, el instalador debe identificar primero qué tipo de distribución llega a la vivienda y qué partes puede adaptar.",
+          "Si solo se puede aprovechar un coaxial, pregunta si el sistema puede trabajar con SCR o Unicable. Depende de la compatibilidad de la instalación y de los receptores. En ese sistema cada sintonizador debe usar su propia banda de usuario. Para la prueba final, dejad los dos equipos funcionando y repetid la combinación que provocaba el fallo."
+        ]
+      }
     ],
-    "sources":[{"name":"Televés: selección de banda y polarización con varios receptores satélite","url":"https://www.televes.com/es/faqs?url=por-que-no-pueden-coexistir-varios-receptores-satelite-totalmente-funcionales-en-una-instalacion-de-tv"},{"name":"Televés: distribución dCSS y asignación de bandas de usuario","url":"https://www.televes.com/es/servicios/descargas/informa/infoteleves-154-junio-2016"}]
+    "sources": [
+      {
+        "name": "Televés: selección de banda y polarización con varios receptores satélite",
+        "url": "https://www.televes.com/es/faqs?url=por-que-no-pueden-coexistir-varios-receptores-satelite-totalmente-funcionales-en-una-instalacion-de-tv"
+      },
+      {
+        "name": "Televés: distribución dCSS y asignación de bandas de usuario",
+        "url": "https://www.televes.com/es/servicios/descargas/informa/infoteleves-154-junio-2016"
+      }
+    ]
   }
 ]

@@ -18,7 +18,7 @@ test('catálogo original: rutas únicas y fotos atribuidas al trabajo correcto',
 });
 
 test('guía general: sin ficha ni foto; los enlaces de directo se autorizan por destino exacto',()=>{
- const guide=guides.find(g=>g.scope==='general');
+ const guide=guides.find(g=>g.scope==='general'&&g.watch);
  assert.ok(guide);
  const {watch,...withoutWatch}=guide;
  assert.doesNotThrow(()=>validateBlog([withoutWatch]));
@@ -52,6 +52,7 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
  write('Antenas-Burgos/lerma.html',fiche);
  applyRapidBlog(root);
  const catalogue=read('blog/index.html');
+ for(const id of ['buscar-canal','averia-senal','obra-comunidad','cobertura-movil']){assert.ok(catalogue.includes('href="#'+id+'"'));assert.ok(catalogue.includes('id="'+id+'"'));}
  assert.match(catalogue,/<h1>Guías de antenas y televisión<\/h1>/);
  assert.match(catalogue,/<a href="\/#servicios">/);
  assert.doesNotMatch(catalogue.split("<footer")[0],/href="tel:/);
@@ -70,9 +71,10 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
    assert.ok(article.includes('href="'+g.town.path+(g.casePhoto?'#guia-rapid':g.photo?'#galeria':'')+'"'));
   }else{
    const editorial=article.split('<article')[1];
-   assert.doesNotMatch(editorial,/Alcalá|CMM|blog-case|blog-local/);
+   assert.doesNotMatch(editorial,/blog-case|blog-local/);
+   if(!g.directos) assert.doesNotMatch(editorial,/Alcalá|CMM/);
    assert.ok(editorial.includes('href="/#contacto"'));
-   assert.ok(!read('index.html').includes('href="'+route+'"'));
+   assert.equal(read('index.html').includes('href="'+route+'"'),Boolean(g.directos));
    for(const local of guides.filter(g=>g.town)) assert.equal(read(local.town.file).includes(route),related.get(local.town.file)===g.slug);
   }
   if(g.casePhoto){
@@ -84,6 +86,16 @@ test('publicación: enlaces específicos, misma ficha y mismo formulario, sin di
   if(g.help){
    assert.ok(article.includes('href="'+g.help.url+'"'));
    assert.throws(()=>validateBlog([{...g,help:{...g.help,url:'https://example.com'}}]),/no autorizado/);
+  }
+  if(g.directos){
+   assert.equal(g.directos.length,4);
+   for(const d of g.directos)assert.ok(article.includes('href="'+d.url+'"'));
+   assert.throws(()=>validateBlog([{...g,directos:g.directos.map((d,i)=>i===0?{...d,url:'https://example.com/'}:d)}]),/no autorizado/);
+   assert.throws(()=>validateBlog([{...g,directos:[...g.directos.slice(0,3),g.directos[0]]}]),/no autorizado/);
+   for(const slug of ['ver-castilla-la-mancha-tv-alcala-de-henares','sintonizar-canal-sur-andalucia-astra']){
+    assert.ok(article.includes('href="/blog/'+slug+'/"'));
+    assert.ok(read('blog/'+slug+'/index.html').includes('href="'+route+'"'));
+   }
   }
   if(g.watch){
    assert.ok(article.includes('href="'+g.watch.url+'"'));
